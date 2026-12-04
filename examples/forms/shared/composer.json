@@ -1,0 +1,53 @@
+{
+    "name": "laminas-howto/forms-shared",
+    "description": "Forms shared by the Mezzio and laminas-mvc examples",
+    "license": "BSD-3-Clause",
+    "type": "library",
+    "require": {
+        "php": "~8.4.0",
+        "laminas/laminas-filter": "^2.43",
+        "laminas/laminas-form": "^3.25",
+        "laminas/laminas-inputfilter": "^2.36",
+        "laminas/laminas-validator": "^2.65"
+    },
+    "require-dev": {
+        "laminas/laminas-i18n": "^2.33",
+        "laminas/laminas-servicemanager": "^3.25",
+        "laminas/laminas-view": "^2.44",
+        "peptolab/peptolab-qa-tools": "^0.2",
+        "phpunit/phpunit": "^13.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "LaminasHowto\\Forms\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "LaminasHowto\\FormsTest\\": "tests/"
+        }
+    },
+    "scripts": {
+        "check": [
+            "@cs-check",
+            "@static-analysis",
+            "@test"
+        ],
+        "cs-check": [
+            "mago format --check",
+            "mago lint"
+        ],
+        "cs-fix": [
+            "mago format",
+            "mago lint --fix"
+        ],
+        "static-analysis": "mago analyze --minimum-fail-level warning",
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "laminas/laminas-component-installer": false
+        }
+    }
+}

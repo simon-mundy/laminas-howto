@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * The shortest way to render a field, for comparison with the field partial
+ *
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var LaminasHowto\Forms\Contact\ContactForm $form
+ */
+
+$form->prepare();
+?>
+<?= $this->form()->openTag($form) ?>
+    <?= $this->formElement($form->get('csrf')) ?>
+    <?= $this->formRow($form->get('name')) ?>
+    <?= $this->formRow($form->get('email')) ?>
+    <?= $this->formRow($form->get('message')) ?>
+    <?= $this->formElement($form->get('send')) ?>
+<?= $this->form()->closeTag() ?>

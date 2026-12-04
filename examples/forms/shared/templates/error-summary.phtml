@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var Laminas\Form\FormInterface $form
+ */
+
+$errors = $form->getMessages();
+
+if ($errors === []) {
+    return;
+}
+?>
+<div class="error-summary" role="alert" tabindex="-1" autofocus aria-labelledby="error-summary-title">
+    <h2 id="error-summary-title">There is a problem</h2>
+    <ul>
+        <?php foreach ($errors as $name => $messages): ?>
+            <?php $element = $form->get((string) $name); ?>
+            <?php foreach ($messages as $message): ?>
+                <li>
+                    <?php if ($element->getAttribute('type') === 'hidden'): ?>
+                        <?= $this->escapeHtml($message) ?>
+                    <?php else: ?>
+                        <a href="#<?= $this->escapeHtmlAttr($element->getAttribute('id')) ?>"><?= $this->escapeHtml($message) ?></a>
+                    <?php endif; ?>
+                </li>
+            <?php endforeach; ?>
+        <?php endforeach; ?>
+    </ul>
+</div>

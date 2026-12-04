@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App;
+
+/**
+ * Settings every form needs. Each example adds its own provider
+ *
+ * @api
+ */
+final class ConfigProvider
+{
+    /** @return array<string, mixed> */
+    public function __invoke(): array
+    {
+        return [
+            'session'   => [
+                'cookie_httponly' => true,
+                'cookie_samesite' => 'Lax',
+            ],
+            'templates' => [
+                'layout' => 'layout::default',
+                'paths'  => [
+                    'demo'   => [__DIR__ . '/../../vendor/laminas-howto/forms-shared/demo'],
+                    'error'  => [__DIR__ . '/../../templates/error'],
+                    'forms'  => [__DIR__ . '/../../vendor/laminas-howto/forms-shared/templates'],
+                    'layout' => [__DIR__ . '/../../templates/layout'],
+                ],
+            ],
+        ];
+    }
+}

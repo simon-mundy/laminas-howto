@@ -1,0 +1,37 @@
+# Laminas How-To
+
+Tested, accessible examples for Laminas and Mezzio. The first topic is forms.
+
+| Path | Contents |
+|---|---|
+| `docs/` | The written tutorial, in Markdown |
+| `examples/forms/shared/` | Forms and form templates used by both apps |
+| `examples/forms/mezzio/` | Mezzio application |
+| `examples/forms/mvc/` | laminas-mvc application |
+| `examples/forms/assets/` | SCSS source for the stylesheet both apps use |
+| `e2e/` | Browser and accessibility tests |
+
+## Requirements
+
+PHP 8.4 with `intl`, Composer, [Mago](https://mago.carthage.software/), Node and [uv](https://docs.astral.sh/uv/).
+
+## Check everything
+
+```bash
+bin/check
+```
+
+If `php` on your `PATH` is not 8.4, set `PHP_BINARY`, for example `PHP_BINARY=/opt/homebrew/opt/php@8.4/bin/php bin/check`. The `composer` commands below also need PHP 8.4 first on your `PATH`.
+
+Before the first run, install the browsers with `cd e2e && npm ci && npx playwright install`.
+
+## Run an example
+
+```bash
+cd examples/forms/mezzio && composer install && composer serve   # http://127.0.0.1:8081/contact and /login
+cd examples/forms/mvc && composer install && composer serve      # http://127.0.0.1:8082/contact and /login
+```
+
+## Licence
+
+BSD-3-Clause.

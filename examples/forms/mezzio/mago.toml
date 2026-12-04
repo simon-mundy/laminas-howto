@@ -1,0 +1,14 @@
+extends = "vendor/peptolab/peptolab-qa-tools/mago.toml"
+php-version = "8.4.0"
+
+[source]
+paths = ["src","tests","config","public"]
+includes = ["vendor"]
+
+[linter.rules]
+too-many-methods = { exclude = ["tests/"] }
+literal-named-argument = { exclude = ["tests/"] }
+
+[analyzer]
+excludes = ["tests"]
+unchecked-exceptions = ["Laminas\\Form\\Exception\\ExceptionInterface", "Random\\RandomException", "Psr\\Container\\ContainerExceptionInterface", "Psr\\Container\\NotFoundExceptionInterface"]

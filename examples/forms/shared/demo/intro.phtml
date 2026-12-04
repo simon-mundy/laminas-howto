@@ -1,0 +1,27 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Explains each running demo. It is not part of any example, so the tutorial does not list it
+ *
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ */
+
+$children = $this->viewModel()->getRoot()?->getChildren() ?? [];
+$page = $children === [] ? null : $children[0]->getTemplate();
+
+$intro = match ($page) {
+    'forms::contact' => 'Demo of a contact form: filtering, validation and accessible errors. Nothing is sent.',
+    'forms::login' => 'Demo of a sign-in form. Try sam@example.com with the password "correct horse battery staple". '
+        . 'Nobody is really signed in.',
+    default => null,
+};
+
+if ($intro === null) {
+    return;
+}
+?>
+<aside class="demo-note" aria-label="About this demo">
+    <p><?= $this->escapeHtml($intro) ?></p>
+</aside>

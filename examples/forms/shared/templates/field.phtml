@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var Laminas\Form\ElementInterface $element
+ */
+
+$id = (string) $element->getAttribute('id');
+$hint = $element->getOption('hint');
+$hasErrors = $element->getMessages() !== [];
+$describedBy = [];
+
+if ($hint !== null) {
+    $describedBy[] = $id . '-hint';
+}
+
+if ($hasErrors) {
+    $describedBy[] = $id . '-error';
+    $element->setAttribute('aria-invalid', 'true');
+}
+
+if ($describedBy !== []) {
+    $element->setAttribute('aria-describedby', implode(' ', $describedBy));
+}
+?>
+<div class="field">
+    <?= $this->formLabel($element) ?>
+    <?php if ($hint !== null): ?>
+        <p class="hint" id="<?= $this->escapeHtmlAttr($id) ?>-hint"><?= $this->escapeHtml($hint) ?></p>
+    <?php endif; ?>
+    <?= $this->formElementErrors($element, ['class' => 'error', 'id' => $id . '-error']) ?>
+    <?= $this->formElement($element) ?>
+</div>

@@ -1,0 +1,20 @@
+# Laminas How-To
+
+Practical examples for Laminas and Mezzio. Every PHP and template listing on this site is pulled from a file that the test suite runs.
+
+Start with [Forms](forms/index.md).
+
+## Tested with
+
+| Component | Version |
+|---|---|
+| PHP | 8.4 |
+| laminas-form | 3.25 |
+| laminas-validator | 2.65 |
+| laminas-filter | 2.43 |
+| laminas-view | 2.44 |
+| laminas-servicemanager | 3.25 |
+| Mezzio | 3.29 |
+| laminas-mvc | 3.8 |
+
+`laminas-form` 3.25 requires `laminas-validator` 2 and `laminas-servicemanager` 3, even though newer majors of both exist. Check you are reading the documentation for the versions above. `laminas-mvc` 3.8 does not support PHP 8.5.

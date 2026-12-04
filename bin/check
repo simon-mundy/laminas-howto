@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# Use PHP_BINARY when the php on PATH is not 8.4
+if [ -n "${PHP_BINARY:-}" ]; then
+    PATH="$(dirname "$PHP_BINARY"):$PATH"
+    export PATH
+fi
+
+php -r 'exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 4 ? 0 : 1);' || { echo "PHP 8.4 is required. Set PHP_BINARY to its path."; exit 1; }
+
+for project in shared mezzio mvc; do
+    echo "== $project"
+    (cd "examples/forms/$project" && composer install --no-interaction --no-progress --quiet && composer check)
+done
+
+echo "== styles"
+(cd examples/forms/assets && npm ci --no-fund --no-audit --silent && npm run --silent check && bash bin/test-install.sh >/dev/null)
+
+echo "== browser"
+(cd e2e && npm ci --no-fund --no-audit --silent && npx playwright test)
+
+echo "== docs"
+python3 -I bin/check-docs.py
+uvx --from zensical==0.1.5 zensical build --clean

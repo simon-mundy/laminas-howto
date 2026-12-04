@@ -1,0 +1,128 @@
+# 2. Sign-in form
+
+You will add a password field and a checkbox, and handle credentials that are well formed but wrong.
+
+**Assumes you have done** [chapter 0](00-setup.md) and [chapter 1](01-contact.md).
+
+=== "Form"
+
+    ```php title="shared/src/Login/LoginForm.php"
+    --8<-- "examples/forms/shared/src/Login/LoginForm.php"
+    ```
+
+=== "Setup"
+
+
+    The form does not check credentials. The handler or controller asks a one-method interface:
+
+    ```php title="shared/src/Login/CredentialCheckerInterface.php"
+    --8<-- "examples/forms/shared/src/Login/CredentialCheckerInterface.php"
+    ```
+
+    Bind it to your user storage. This stand-in lets you try the example as `sam@example.com` with the password `correct horse battery staple`:
+
+    ```php title="shared/src/Login/DemoCredentialChecker.php"
+    --8<-- "examples/forms/shared/src/Login/DemoCredentialChecker.php"
+    ```
+
+
+    **Mezzio**
+
+    ```php title="mezzio/src/App/Handler/LoginHandlerFactory.php"
+    --8<-- "examples/forms/mezzio/src/App/Handler/LoginHandlerFactory.php"
+    ```
+
+    ```php title="mezzio/src/App/LoginConfigProvider.php"
+    --8<-- "examples/forms/mezzio/src/App/LoginConfigProvider.php"
+    ```
+
+    Add the provider to `config/config.php`, and register the route:
+
+    ```php title="mezzio/config/routes/login.php"
+    --8<-- "examples/forms/mezzio/config/routes/login.php"
+    ```
+
+    **laminas-mvc**
+
+    ```php title="mvc/module/Application/src/Controller/LoginControllerFactory.php"
+    --8<-- "examples/forms/mvc/module/Application/src/Controller/LoginControllerFactory.php"
+    ```
+
+    Merge this file into your module configuration, as `Module` does in [chapter 0](00-setup.md):
+
+    ```php title="mvc/module/Application/config/login.config.php"
+    --8<-- "examples/forms/mvc/module/Application/config/login.config.php"
+    ```
+
+=== "Template"
+
+    ```php+html title="shared/templates/login.phtml"
+    --8<-- "examples/forms/shared/templates/login.phtml"
+    ```
+
+    A checkbox needs its own partial, with the control before its label:
+
+    ```php+html title="shared/templates/checkbox.phtml"
+    --8<-- "examples/forms/shared/templates/checkbox.phtml"
+    ```
+
+=== "Handler (Mezzio)"
+
+    ```php title="mezzio/src/App/Handler/LoginHandler.php"
+    --8<-- "examples/forms/mezzio/src/App/Handler/LoginHandler.php"
+    ```
+
+=== "LoginController (MVC)"
+
+    ```php title="mvc/module/Application/src/Controller/LoginController.php"
+    --8<-- "examples/forms/mvc/module/Application/src/Controller/LoginController.php"
+    ```
+
+## How it works
+
+**Two kinds of failure.** The input filter rejects input that cannot be right, such as a missing password. Only valid input reaches your credential check, and `rejectCredentials()` puts a failure back on the form, so it appears in the same error summary.
+
+**One message for both mistakes.** Saying "no such account" tells a stranger who has an account. The demo checker also verifies a password even when the account is unknown, so the two cases take a similar time. Do the same in yours.
+
+**Leave the password alone.** No `StringTrim` and no length rule: spaces may be part of it, and an old password must keep working when your rules change. Store only hashes made with `password_hash()`.
+
+**The password is never sent back.** The `Password` element empties itself when the form is prepared, while the email address stays filled in.
+
+**Help password managers.** `autocomplete="username"` and `autocomplete="current-password"` let browsers fill both fields, and nothing blocks pasting. This helps you meet WCAG 2.2 "Accessible Authentication".
+
+**An unticked box sends nothing.** The `Checkbox` element renders a hidden field first, so you always receive `'1'` or `'0'`.
+
+## Before you use this for real
+
+The comments in the handler and controller mark the work this example leaves out:
+
+- Limit repeated attempts, per account and per IP address.
+- Regenerate the session ID when someone signs in, to prevent session fixation.
+- Honour "Keep me signed in".
+- Serve the page over HTTPS and mark the session cookie `Secure`. See [Set up sessions](../prerequisites/sessions.md).
+
+The redirect always goes to a fixed route. If you add a "return to" parameter, accept only paths on your own site.
+
+## Further opportunities
+
+None of these are built or tested here. Add the ones your site needs.
+
+| Opportunity | Where | How |
+|---|---|---|
+| Slow down guessing | Credential checker or middleware | Add growing delays or a short lock. Take care that an attacker cannot lock other people out |
+| Restrict by IP address | Middleware or dispatch listener | Useful for administration areas. Behind a proxy, trust `X-Forwarded-For` only when your own proxy set it |
+| Add a second factor | After the credentials are accepted, before signing in | Ask for a one-time code on a second page |
+| Offer passkeys | A separate WebAuthn flow | Add `webauthn` to the `autocomplete` value of the email field |
+| Upgrade old hashes | Credential checker | After a successful check, use `password_needs_rehash()` and save a new hash |
+| Remember people safely | Where the "Honour $data['remember']" comment is | Issue a random, long-lived token, store only its hash, and revoke it when the password changes |
+| Keep an audit trail | Handler or controller | Record time, address and outcome, never the password |
+| Warn about unfamiliar sign-ins | After signing in | Email the account holder when a new device is used |
+| Return to the requested page | Handler or controller | Accept only paths on your own site |
+| Skip the form when signed in | Before the form is created | Redirect people who already have a session |
+| Let people see what they type | Template and a little JavaScript | Add a "Show password" button that switches the input type |
+
+## Common mistakes
+
+- Using `autocomplete="off"`, which gets in the way of password managers.
+- Setting `maxlength` on the password field, which silently cuts off a pasted password.
+- Logging the submitted data. Mark password parameters with `#[SensitiveParameter]` to keep them out of stack traces.

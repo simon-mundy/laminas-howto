@@ -1,0 +1,11 @@
+@use "tokens" as *;
+
+/* Only for the running demos: leave this file out of your own stylesheet */
+.demo-note {
+    max-width: $measure;
+    margin: 0 auto $space;
+    padding: 0 $space;
+    color: var(--muted);
+    border: $border dashed var(--control-border);
+    border-radius: $radius;
+}
