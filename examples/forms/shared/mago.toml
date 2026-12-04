@@ -9,6 +9,8 @@ includes = ["vendor"]
 too-many-methods = { exclude = ["tests/"] }
 literal-named-argument = { exclude = ["tests/"] }
 no-literal-password = { exclude = ["tests/"] }
+# A data object takes one argument for each field it holds
+excessive-parameter-list = { exclude = ["src/Profile/Profile.php"] }
 
 [analyzer]
 excludes = ["tests"]

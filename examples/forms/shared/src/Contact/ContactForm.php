@@ -15,7 +15,11 @@ use Laminas\Validator\StringLength;
 use LaminasHowto\Forms\Csrf\AbstractCsrfProtectedForm;
 use Override;
 
-/** @api */
+/**
+ * @api
+ *
+ * @extends AbstractCsrfProtectedForm<array<string, mixed>>
+ */
 final class ContactForm extends AbstractCsrfProtectedForm implements InputFilterProviderInterface
 {
     #[Override]

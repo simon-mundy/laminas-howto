@@ -19,13 +19,14 @@ final class DemoEmailAvailabilityTest extends TestCase
         return [
             'the demo account'     => ['sam@example.com', false],
             'in different letters' => ['Sam@Example.com', false],
+            'another demo account' => ['pat@example.com', false],
             'anyone else'          => ['alex@example.com', true],
         ];
     }
 
     #[Test]
     #[DataProvider('addresses')]
-    public function treatsOnlyTheDemoAccountAsTaken(string $email, bool $available): void
+    public function treatsOnlyTheDemoAccountsAsTaken(string $email, bool $available): void
     {
         static::assertSame($available, new DemoEmailAvailability()->isAvailable($email));
     }

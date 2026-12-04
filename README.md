@@ -28,8 +28,8 @@ Before the first run, install the browsers with `cd e2e && npm ci && npx playwri
 ## Run an example
 
 ```bash
-cd examples/forms/mezzio && composer install && composer serve   # http://127.0.0.1:8081/contact and /login, /register
-cd examples/forms/mvc && composer install && composer serve      # http://127.0.0.1:8082/contact and /login, /register
+cd examples/forms/mezzio && composer install && composer serve   # http://127.0.0.1:8081/contact and /login, /register, /profile
+cd examples/forms/mvc && composer install && composer serve      # http://127.0.0.1:8082/contact and /login, /register, /profile
 ```
 
 ## Licence

@@ -21,6 +21,8 @@ use Override;
  * choosing a password belong to registration.
  *
  * @api
+ *
+ * @extends AbstractCsrfProtectedForm<array<string, mixed>>
  */
 final class LoginForm extends AbstractCsrfProtectedForm implements InputFilterProviderInterface
 {

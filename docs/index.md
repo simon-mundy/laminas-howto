@@ -13,6 +13,8 @@ Start with [Forms](forms/index.md).
 | laminas-validator | 2.65 |
 | laminas-filter | 2.43 |
 | laminas-view | 2.44 |
+| laminas-hydrator | 4.19 |
+| laminas-uri | 2.14 |
 | laminas-servicemanager | 3.25 |
 | Mezzio | 3.29 |
 | laminas-mvc | 3.8 |

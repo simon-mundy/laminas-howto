@@ -6,18 +6,21 @@ namespace LaminasHowto\Forms\Register;
 
 use Override;
 
-use function strcasecmp;
+use function in_array;
+use function strtolower;
 
 /**
- * Treats sam@example.com as taken, so that the example can be tried. Replace it with your user storage
+ * Treats two addresses as taken, so that the examples can be tried. Replace it with your user storage
  *
  * @api
  */
 final class DemoEmailAvailability implements EmailAvailabilityInterface
 {
+    private const array TAKEN = ['pat@example.com', 'sam@example.com'];
+
     #[Override]
     public function isAvailable(string $email): bool
     {
-        return 0 !== strcasecmp($email, 'sam@example.com');
+        return ! in_array(strtolower($email), self::TAKEN, strict: true);
     }
 }

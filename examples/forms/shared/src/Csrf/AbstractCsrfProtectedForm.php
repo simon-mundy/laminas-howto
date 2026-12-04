@@ -15,7 +15,9 @@ use Override;
  *
  * @api
  *
- * @extends Form<array<string, mixed>>
+ * @template TData
+ *
+ * @extends Form<TData>
  */
 abstract class AbstractCsrfProtectedForm extends Form
 {

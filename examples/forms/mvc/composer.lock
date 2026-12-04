@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "dbc32df9da44cadeacb181f1b5a14a19",
+    "content-hash": "bfa2babf24bbcb347631738107da5379",
     "packages": [
         {
             "name": "brick/varexporter",
@@ -61,12 +61,14 @@
             "dist": {
                 "type": "path",
                 "url": "../shared",
-                "reference": "754be1009632dd87ec327c86c6b00363a75069a8"
+                "reference": "9fdde8dad7cdd71c8bf5a3267532871d2ddc556c"
             },
             "require": {
                 "laminas/laminas-filter": "^2.43",
                 "laminas/laminas-form": "^3.25",
+                "laminas/laminas-hydrator": "^4.16",
                 "laminas/laminas-inputfilter": "^2.36",
+                "laminas/laminas-uri": "^2.13",
                 "laminas/laminas-validator": "^2.65",
                 "php": "~8.4.0",
                 "psr/container": "^1.1 || ^2.0"

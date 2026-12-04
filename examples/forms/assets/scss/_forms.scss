@@ -32,6 +32,27 @@ textarea {
     resize: vertical;
 }
 
+/* Safari ignores the height of a native select, so draw our own arrow instead */
+select {
+    appearance: none;
+    padding-inline-end: $space * 2.5;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--text) 50%),
+        linear-gradient(135deg, var(--text) 50%, transparent 50%);
+    background-repeat: no-repeat;
+    background-position:
+        right $space * 1.35 center,
+        right $space center;
+    background-size: $space * 0.35 $space * 0.35;
+}
+
+/* Background images are removed in forced colours, so use the native control there */
+@media (forced-colors: active) {
+    select {
+        appearance: auto;
+    }
+}
+
 .checkbox {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -55,6 +76,34 @@ textarea {
         align-items: center;
         min-height: $target;
         font-weight: 400;
+    }
+}
+
+/* A group of radio buttons: the fieldset and legend name the question */
+.radios {
+    min-inline-size: 0;
+    margin-inline: 0;
+    padding: 0;
+    border: 0;
+
+    legend {
+        padding: 0;
+        font-weight: 600;
+    }
+
+    label {
+        display: flex;
+        gap: $space * 0.75;
+        align-items: center;
+        min-height: $target;
+        font-weight: 400;
+    }
+
+    input[type="radio"] {
+        width: 1.5rem;
+        height: 1.5rem;
+        margin: 0;
+        accent-color: var(--accent);
     }
 }
 

@@ -16,6 +16,8 @@ Assumes you have a working Mezzio or laminas-mvc application on PHP 8.4 with the
     --8<-- "examples/forms/mvc/bin/install.sh"
     ```
 
+`laminas-hydrator` and `laminas-uri` are first needed in [chapter 4](04-profile.md), to bind objects and to check web addresses.
+
 In the current Mezzio skeleton this downgrades `mezzio-template` from 3 to 2, which `mezzio-laminasviewrenderer` 2 needs. The newest `laminas-mvc-skeleton` (2.4.0) does not accept PHP 8.4, so these steps assume an existing MVC application.
 
 Composer may warn that `laminas-json` is abandoned, and for MVC also `laminas-config` and `laminas-loader`. They are required by the libraries above.

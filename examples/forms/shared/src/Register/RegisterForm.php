@@ -26,6 +26,8 @@ use Override;
  * It needs a service, so register RegisterFormFactory with the form element manager.
  *
  * @api
+ *
+ * @extends AbstractCsrfProtectedForm<array<string, mixed>>
  */
 final class RegisterForm extends AbstractCsrfProtectedForm implements InputFilterProviderInterface
 {

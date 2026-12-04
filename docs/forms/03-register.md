@@ -30,7 +30,7 @@ You will give a form a dependency, check a value against your data, compare two 
     --8<-- "examples/forms/shared/src/Register/RegisterFormFactory.php"
     ```
 
-    This stand-in treats `sam@example.com` as taken. Replace it with a query against your user storage:
+    This stand-in treats `sam@example.com` and `pat@example.com` as taken. Replace it with a query against your user storage:
 
     ```php title="shared/src/Register/DemoEmailAvailability.php"
     --8<-- "examples/forms/shared/src/Register/DemoEmailAvailability.php"
