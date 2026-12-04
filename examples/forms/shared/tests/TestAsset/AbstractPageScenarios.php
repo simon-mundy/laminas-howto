@@ -15,7 +15,7 @@ use const LIBXML_NOERROR;
  */
 abstract class AbstractPageScenarios extends TestCase
 {
-    /** @return array{status: int, location: string, body: string} */
+    /** @return array{status: int, location: string, referrer: string, body: string} */
     abstract protected function request(string $method, string $path, array $post = []): array;
 
     protected function attribute(string $body, string $selector, string $attribute): string

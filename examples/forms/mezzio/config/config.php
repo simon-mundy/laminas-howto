@@ -26,6 +26,7 @@ return new ConfigAggregator([
     App\ContactConfigProvider::class,
     App\HelloConfigProvider::class,
     App\LoginConfigProvider::class,
+    App\PasswordConfigProvider::class,
     App\ProfileConfigProvider::class,
     App\RegisterConfigProvider::class,
 ])->getMergedConfig();

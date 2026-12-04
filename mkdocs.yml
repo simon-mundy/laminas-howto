@@ -13,6 +13,7 @@ nav:
       - "2. Sign-in form": forms/02-login.md
       - "3. Registration form": forms/03-register.md
       - "4. Edit profile form": forms/04-profile.md
+      - "5. Password forms": forms/05-passwords.md
       - Styling forms (front end): forms/styling.md
   - Prerequisites:
       - Set up a Mezzio handler: prerequisites/mezzio/handler.md

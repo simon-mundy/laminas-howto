@@ -10,7 +10,7 @@ You will give a form a dependency, check a value against your data, compare two 
     --8<-- "examples/forms/shared/src/Register/RegisterForm.php"
     ```
 
-    The password rules live in an input filter of their own, so that other forms can use them again. A base class adds the two fields and attaches it:
+    The password rules live in an input filter of their own, because [chapter 5](05-passwords.md) uses them again. A base class adds the two fields and attaches it:
 
     ```php title="shared/src/Password/NewPasswordInputFilter.php"
     --8<-- "examples/forms/shared/src/Password/NewPasswordInputFilter.php"

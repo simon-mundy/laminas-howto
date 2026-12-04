@@ -42,8 +42,8 @@ final class NewPasswordInputFilter extends InputFilter
                             'min'      => self::MIN,
                             'max'      => self::MAX,
                             'messages' => [
-                                StringLength::TOO_SHORT => 'Your password must be at least 15 characters',
-                                StringLength::TOO_LONG  => 'Your password must be 128 characters or fewer',
+                                StringLength::TOO_SHORT => 'Your password must be at least %min% characters',
+                                StringLength::TOO_LONG  => 'Your password must be %max% characters or fewer',
                             ],
                         ],
                     ],

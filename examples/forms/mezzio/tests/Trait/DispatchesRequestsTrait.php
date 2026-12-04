@@ -10,11 +10,13 @@ use Laminas\ServiceManager\ServiceManager;
 use Mezzio\Application;
 use Mezzio\Session\SessionPersistenceInterface;
 
+use function parse_str;
+
 trait DispatchesRequestsTrait
 {
     private Application $app;
 
-    /** @return array{status: int, location: string, body: string} */
+    /** @return array{status: int, location: string, referrer: string, body: string} */
     protected function request(string $method, string $path, array $post = []): array
     {
         $request = new ServerRequest(
@@ -22,11 +24,13 @@ trait DispatchesRequestsTrait
             method: $method,
         );
 
-        $response = $this->app->handle($request->withParsedBody($post));
+        parse_str($request->getUri()->getQuery(), $query);
+        $response = $this->app->handle($request->withQueryParams($query)->withParsedBody($post));
 
         return [
             'status'   => $response->getStatusCode(),
             'location' => $response->getHeaderLine('Location'),
+            'referrer' => $response->getHeaderLine('Referrer-Policy'),
             'body'     => (string) $response->getBody(),
         ];
     }

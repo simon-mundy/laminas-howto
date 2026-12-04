@@ -19,6 +19,11 @@ $intro = match ($page) {
         . 'No account is created.',
     'forms::profile' => 'Demo of editing a profile. pat@example.com belongs to someone else. '
         . 'Nothing is saved, so the original details return.',
+    'forms::forgot-password' => 'Demo of asking for a reset link. Every address gets the same answer, and nothing is emailed.',
+    'forms::reset-password' => 'Demo of choosing a new password after following a reset link. Nothing is changed.',
+    'forms::reset-expired' => 'Demo of a reset link that is wrong or out of date.',
+    'forms::change-password' => 'Demo of changing a password. The current one is "correct horse battery staple". '
+        . 'Nothing is changed.',
     default => null,
 };
 
@@ -28,4 +33,7 @@ if ($intro === null) {
 ?>
 <aside class="demo-note" aria-label="About this demo">
     <p><?= $this->escapeHtml($intro) ?></p>
+    <?php if ($page === 'forms::forgot-password' || $page === 'forms::reset-expired'): ?>
+        <p><a href="/reset-password?token=demo-reset-token">Open a working demo reset link</a></p>
+    <?php endif; ?>
 </aside>

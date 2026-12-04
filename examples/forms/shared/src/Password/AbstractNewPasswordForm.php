@@ -7,6 +7,8 @@ namespace LaminasHowto\Forms\Password;
 use Laminas\Form\Element\Password;
 use LaminasHowto\Forms\Csrf\AbstractCsrfProtectedForm;
 
+use function sprintf;
+
 /**
  * Base class for forms in which someone chooses a password
  *
@@ -23,13 +25,14 @@ abstract class AbstractNewPasswordForm extends AbstractCsrfProtectedForm
 {
     protected function addNewPasswordFields(string $label, string $confirmLabel): void
     {
+        $hint = sprintf('At least %d characters. A few unrelated words work well.', NewPasswordInputFilter::MIN);
         $inputFilters = $this->getFormFactory()->getInputFilterFactory()->getInputFilterManager();
         $this->setInputFilter($inputFilters->get(NewPasswordInputFilter::class));
 
         $this->add([
             'name'       => 'password',
             'type'       => Password::class,
-            'options'    => ['label' => $label, 'hint' => 'At least 15 characters. A few unrelated words work well.'],
+            'options'    => ['label' => $label, 'hint' => $hint],
             'attributes' => [
                 'id'           => 'password',
                 'required'     => true,

@@ -10,6 +10,7 @@ use Laminas\Mvc\Application;
 use Laminas\Session\Container;
 use Laminas\Stdlib\Parameters;
 
+use function parse_str;
 use function session_destroy;
 use function session_status;
 
@@ -17,7 +18,7 @@ use const PHP_SESSION_ACTIVE;
 
 trait RunsApplicationTrait
 {
-    /** @return array{status: int, location: string, body: string} */
+    /** @return array{status: int, location: string, referrer: string, body: string} */
     protected function request(string $method, string $path, array $post = []): array
     {
         $config = require __DIR__ . '/../../config/application.config.php';
@@ -31,11 +32,14 @@ trait RunsApplicationTrait
         $request->setUri("http://localhost{$path}");
         $request->setBaseUrl('');
         $request->setPost(new Parameters($post));
+        parse_str($request->getUri()->getQuery() ?? '', $query);
+        $request->setQuery(new Parameters($query));
         $application->run();
 
         /** @var Response $response */
         $response = $application->getMvcEvent()->getResponse();
         $location = $response->getHeaders()->get('Location');
+        $referrer = $response->getHeaders()->get('Referrer-Policy');
 
         $error = $application->getMvcEvent()->getParam('exception');
 
@@ -46,6 +50,7 @@ trait RunsApplicationTrait
         return [
             'status'   => $response->getStatusCode(),
             'location' => false === $location ? '' : $location->getFieldValue(),
+            'referrer' => false === $referrer ? '' : $referrer->getFieldValue(),
             'body'     => $response->getContent(),
         ];
     }
