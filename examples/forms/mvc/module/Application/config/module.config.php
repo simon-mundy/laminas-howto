@@ -24,13 +24,14 @@ return [
         'not_found_template' => 'error/404',
         'exception_template' => 'error/index',
         'template_map'       => [
-            'layout/layout' => __DIR__ . '/../view/layout/layout.phtml',
-            'error/404'     => __DIR__ . '/../view/error/404.phtml',
-            'error/index'   => __DIR__ . '/../view/error/index.phtml',
-            'demo::intro'   => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/demo/intro.phtml',
+            'layout/layout'   => __DIR__ . '/../view/layout/layout.phtml',
+            'error/404'       => __DIR__ . '/../view/error/404.phtml',
+            'error/index'     => __DIR__ . '/../view/error/index.phtml',
+            'demo::intro'     => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/demo/intro.phtml',
+            'forms::checkbox' => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/checkbox.phtml',
             'forms::error-summary' =>
                 __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/error-summary.phtml',
-            'forms::field'  => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/field.phtml',
+            'forms::field'    => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/field.phtml',
         ],
     ],
 ];

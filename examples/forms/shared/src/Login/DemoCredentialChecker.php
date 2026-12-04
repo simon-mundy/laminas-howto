@@ -8,6 +8,7 @@ use Override;
 use SensitiveParameter;
 
 use function password_verify;
+use function strcasecmp;
 
 /**
  * Accepts a single hard-coded account, so that the example can be tried. Replace it with your user storage
@@ -28,6 +29,6 @@ final class DemoCredentialChecker implements CredentialCheckerInterface
         // Always verify, so that response times do not reveal which accounts exist
         $matches = password_verify($password, self::PASSWORD_HASH);
 
-        return $matches && self::EMAIL === $email;
+        return $matches && 0 === strcasecmp($email, self::EMAIL);
     }
 }

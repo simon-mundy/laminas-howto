@@ -1,0 +1,142 @@
+# 3. Registration form
+
+You will give a form a dependency, check a value against your data, compare two fields and require a ticked box.
+
+**Assumes you have done** [chapter 0](00-setup.md) and [chapter 2](02-login.md).
+
+=== "Form"
+
+    ```php title="shared/src/Register/RegisterForm.php"
+    --8<-- "examples/forms/shared/src/Register/RegisterForm.php"
+    ```
+
+=== "Setup"
+
+    The form asks one question of your data, through a one-method interface:
+
+    ```php title="shared/src/Register/EmailAvailabilityInterface.php"
+    --8<-- "examples/forms/shared/src/Register/EmailAvailabilityInterface.php"
+    ```
+
+    A small validator turns the answer into an error message:
+
+    ```php title="shared/src/Register/EmailAvailableValidator.php"
+    --8<-- "examples/forms/shared/src/Register/EmailAvailableValidator.php"
+    ```
+
+    The form receives the interface in its constructor, so it needs a factory:
+
+    ```php title="shared/src/Register/RegisterFormFactory.php"
+    --8<-- "examples/forms/shared/src/Register/RegisterFormFactory.php"
+    ```
+
+    This stand-in treats `sam@example.com` as taken. Replace it with a query against your user storage:
+
+    ```php title="shared/src/Register/DemoEmailAvailability.php"
+    --8<-- "examples/forms/shared/src/Register/DemoEmailAvailability.php"
+    ```
+
+    **Mezzio**
+
+    ```php title="mezzio/src/App/Handler/RegisterHandlerFactory.php"
+    --8<-- "examples/forms/mezzio/src/App/Handler/RegisterHandlerFactory.php"
+    ```
+
+    ```php title="mezzio/src/App/RegisterConfigProvider.php"
+    --8<-- "examples/forms/mezzio/src/App/RegisterConfigProvider.php"
+    ```
+
+    Add the provider to `config/config.php`, and register the route:
+
+    ```php title="mezzio/config/routes/register.php"
+    --8<-- "examples/forms/mezzio/config/routes/register.php"
+    ```
+
+    **laminas-mvc**
+
+    ```php title="mvc/module/Application/src/Controller/RegisterControllerFactory.php"
+    --8<-- "examples/forms/mvc/module/Application/src/Controller/RegisterControllerFactory.php"
+    ```
+
+    Merge this file into your module configuration, as `Module` does in [chapter 0](00-setup.md):
+
+    ```php title="mvc/module/Application/config/register.config.php"
+    --8<-- "examples/forms/mvc/module/Application/config/register.config.php"
+    ```
+
+=== "Template"
+
+    ```php+html title="shared/templates/register.phtml"
+    --8<-- "examples/forms/shared/templates/register.phtml"
+    ```
+
+    It uses the checkbox partial from [chapter 2](02-login.md). Register it under `forms::checkbox` if you skipped that chapter:
+
+    ```php+html title="shared/templates/checkbox.phtml"
+    --8<-- "examples/forms/shared/templates/checkbox.phtml"
+    ```
+
+=== "Handler (Mezzio)"
+
+    ```php title="mezzio/src/App/Handler/RegisterHandler.php"
+    --8<-- "examples/forms/mezzio/src/App/Handler/RegisterHandler.php"
+    ```
+
+=== "RegisterController (MVC)"
+
+    ```php title="mvc/module/Application/src/Controller/RegisterController.php"
+    --8<-- "examples/forms/mvc/module/Application/src/Controller/RegisterController.php"
+    ```
+
+## How it works
+
+**Forms with dependencies go in `form_elements`.** Register a factory there and the `FormElementManager` builds the form, then calls `init()` as usual.
+
+**Adding to an element's own rules.** The `Email` element already trims and checks the format. The input filter adds to those rules instead of replacing them. This field needs two different messages, so it cannot use `error_message`, which would hide "already uses this email address":
+
+- the format message is set on the element's own validator
+- `NotEmpty` has a higher `priority`, so a blank field reports once
+- the availability validator skips anything the format validator rejects, so your storage is only asked about real addresses
+
+**Why not the `Callback` validator?** It catches exceptions and reports them as invalid input, so a database outage would look like a bad email address.
+
+**The database has the last word.** Two people can register the same address at the same moment. Put a unique index on the column and handle the failure when saving.
+
+**This reveals who has an account.** Chapter 2 avoids that. Saying "already taken" is friendly and common, but if membership of your site is sensitive, respond the same way for every address and explain by email instead.
+
+**Length, not complexity.** The rules follow [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b/authenticators): at least 15 characters when a password is the only factor, no demands for symbols or digits, and room for at least 64. Length is counted in characters, not bytes. Nothing is trimmed or cut off.
+
+**Two password fields.** WCAG 2.2 "Redundant Entry" generally forbids asking for the same thing twice, but [allows it when creating a password that is not displayed](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry). `autocomplete="new-password"` lets a password manager fill both.
+
+**An unticked box still sends a value.** The `Checkbox` element accepts `'0'`, and `required` does not mean ticked. The `InArray` rule accepts only `'1'`.
+
+## Before you use this for real
+
+- Hash the password with `password_hash($password, PASSWORD_ARGON2ID)`. The default, bcrypt, ignores everything after 72 bytes. Check that your PHP build offers Argon2id.
+- Reject common and breached passwords. NIST requires it, and this example does not do it.
+- Confirm the email address before trusting the account.
+- Limit how often one visitor can register, which also slows down guessing which addresses are taken.
+- Link to your terms next to the checkbox, outside its label, and record which version was accepted.
+
+## Further opportunities
+
+None of these are built or tested here. Add the ones your site needs.
+
+| Opportunity | Where | How |
+|---|---|---|
+| Check passwords against a blocklist | Input filter | Add a validator to `password`, using a local list or a breach-checking service |
+| Hide which addresses are taken | Handler or controller | Always answer "Check your email", then send either a confirmation or a "you already have an account" message |
+| Show the password | Template and a little JavaScript | A "Show password" button can replace the second field |
+| Stop automated sign-ups | Form or middleware | A hidden "honeypot" field, a challenge service, or limits per IP address |
+| Block disposable addresses | Input filter | Add a validator that checks the domain against a list |
+| Offer passkeys | A separate WebAuthn flow | Let people register without a password |
+| Sign in straight away | Where the "Create the account here" comment is | Regenerate the session ID first, as in chapter 2 |
+| Ask for more later | A profile page | Keep registration short, and collect the rest after sign-up |
+
+## Common mistakes
+
+- Forgetting the `form_elements` factory. The manager then calls `new RegisterForm()` with the form name, and you get a `TypeError` saying a string was given where `EmailAvailabilityInterface` was expected.
+- Registering that factory under `dependencies` or `service_manager`. The `FormElementManager` does not look there.
+- Using `error_message` on a field that can fail for more than one reason.
+- Adding `maxlength` to a password field.
+- Relying on the `required` attribute for the terms checkbox.

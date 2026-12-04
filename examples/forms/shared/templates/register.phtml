@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var LaminasHowto\Forms\Register\RegisterForm $form
+ * @var string|null $status
+ */
+
+$form->prepare();
+$this->headTitle($form->getMessages() === [] ? 'Create an account' : 'Error: Create an account', 'SET');
+?>
+<?= $this->partial('forms::error-summary', ['form' => $form]) ?>
+
+<h1>Create an account</h1>
+
+<?php if ($status !== null): ?>
+    <p role="status" tabindex="-1" autofocus><?= $this->escapeHtml($status) ?></p>
+<?php endif; ?>
+
+<p>All fields are required. <a href="/login">Sign in</a> if you already have an account.</p>
+
+<?= $this->form()->openTag($form) ?>
+    <?= $this->formElement($form->get('csrf')) ?>
+    <?= $this->partial('forms::field', ['element' => $form->get('name')]) ?>
+    <?= $this->partial('forms::field', ['element' => $form->get('email')]) ?>
+    <?= $this->partial('forms::field', ['element' => $form->get('password')]) ?>
+    <?= $this->partial('forms::field', ['element' => $form->get('password_confirm')]) ?>
+    <?= $this->partial('forms::checkbox', ['element' => $form->get('terms')]) ?>
+    <?= $this->formElement($form->get('register')) ?>
+<?= $this->form()->closeTag() ?>

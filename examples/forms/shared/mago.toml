@@ -12,4 +12,4 @@ no-literal-password = { exclude = ["tests/"] }
 
 [analyzer]
 excludes = ["tests"]
-unchecked-exceptions = ["Laminas\\Form\\Exception\\ExceptionInterface", "Random\\RandomException"]
+unchecked-exceptions = ["Laminas\\Form\\Exception\\ExceptionInterface", "Random\\RandomException", "Psr\\Container\\ContainerExceptionInterface", "Psr\\Container\\NotFoundExceptionInterface"]

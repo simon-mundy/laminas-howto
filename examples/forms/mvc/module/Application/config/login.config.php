@@ -36,8 +36,7 @@ return [
     ],
     'view_manager'    => [
         'template_map' => [
-            'forms::checkbox' => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/checkbox.phtml',
-            'forms::login'    => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/login.phtml',
+            'forms::login' => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/login.phtml',
         ],
     ],
 ];

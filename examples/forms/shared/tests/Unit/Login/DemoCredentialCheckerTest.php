@@ -19,6 +19,7 @@ final class DemoCredentialCheckerTest extends TestCase
     {
         return [
             'the demo account' => ['sam@example.com', 'correct horse battery staple', true],
+            'any letter case'  => ['Sam@Example.com', 'correct horse battery staple', true],
             'wrong password'   => ['sam@example.com', 'wrong', false],
             'unknown account'  => ['alex@example.com', 'correct horse battery staple', false],
         ];

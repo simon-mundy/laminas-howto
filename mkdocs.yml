@@ -11,6 +11,7 @@ nav:
       - "0. Wire up laminas-form": forms/00-setup.md
       - "1. Contact form": forms/01-contact.md
       - "2. Sign-in form": forms/02-login.md
+      - "3. Registration form": forms/03-register.md
       - Styling forms (front end): forms/styling.md
   - Prerequisites:
       - Set up a Mezzio handler: prerequisites/mezzio/handler.md

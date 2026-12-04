@@ -179,14 +179,15 @@
             "dist": {
                 "type": "path",
                 "url": "../shared",
-                "reference": "8204afe2451da490b1b7eb94b8a94d2090333512"
+                "reference": "754be1009632dd87ec327c86c6b00363a75069a8"
             },
             "require": {
                 "laminas/laminas-filter": "^2.43",
                 "laminas/laminas-form": "^3.25",
                 "laminas/laminas-inputfilter": "^2.36",
                 "laminas/laminas-validator": "^2.65",
-                "php": "~8.4.0"
+                "php": "~8.4.0",
+                "psr/container": "^1.1 || ^2.0"
             },
             "require-dev": {
                 "laminas/laminas-i18n": "^2.33",

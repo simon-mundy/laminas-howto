@@ -127,7 +127,7 @@ Copy the compiled CSS and link it from your layout, as described in [Styling for
 
 ## Accessible field and error templates
 
-Every form reuses these two partials.
+Forms reuse these partials. The checkbox partial is first needed in [chapter 2](02-login.md).
 
 === "Field"
 
@@ -139,4 +139,10 @@ Every form reuses these two partials.
 
     ```php+html title="shared/templates/error-summary.phtml"
     --8<-- "examples/forms/shared/templates/error-summary.phtml"
+    ```
+
+=== "Checkbox"
+
+    ```php+html title="shared/templates/checkbox.phtml"
+    --8<-- "examples/forms/shared/templates/checkbox.phtml"
     ```
