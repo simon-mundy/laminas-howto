@@ -7,16 +7,14 @@ namespace LaminasHowto\Forms\Register;
 use Laminas\Filter\StringTrim;
 use Laminas\Form\Element\Checkbox;
 use Laminas\Form\Element\Email;
-use Laminas\Form\Element\Password;
 use Laminas\Form\Element\Submit;
 use Laminas\Form\Element\Text;
 use Laminas\InputFilter\InputFilterProviderInterface;
 use Laminas\Validator\AbstractValidator;
-use Laminas\Validator\Identical;
 use Laminas\Validator\InArray;
 use Laminas\Validator\NotEmpty;
 use Laminas\Validator\StringLength;
-use LaminasHowto\Forms\Csrf\AbstractCsrfProtectedForm;
+use LaminasHowto\Forms\Password\AbstractNewPasswordForm;
 use LogicException;
 use Override;
 
@@ -27,16 +25,10 @@ use Override;
  *
  * @api
  *
- * @extends AbstractCsrfProtectedForm<array<string, mixed>>
+ * @extends AbstractNewPasswordForm<array<string, mixed>>
  */
-final class RegisterForm extends AbstractCsrfProtectedForm implements InputFilterProviderInterface
+final class RegisterForm extends AbstractNewPasswordForm implements InputFilterProviderInterface
 {
-    public const int PASSWORD_MIN = 15;
-
-    public const int PASSWORD_MAX = 128;
-
-    private const string FIELD_TO_MATCH = 'password';
-
     private const string EMAIL_FORMAT = 'Enter an email address in the format name@example.com';
 
     public function __construct(
@@ -65,42 +57,12 @@ final class RegisterForm extends AbstractCsrfProtectedForm implements InputFilte
                 ],
             ],
             // The Email element already trims and checks the format, so these rules are added to its own
-            'email'            => [
+            'email' => [
                 'required'   => true,
                 'validators' => [
                     // A high priority puts this ahead of the element's format validator
                     [...$this->notEmpty(self::EMAIL_FORMAT), 'priority' => 100],
                     new EmailAvailableValidator($this->emails, $this->email()->getEmailValidator()),
-                ],
-            ],
-            'password'         => [
-                'required'   => true,
-                'validators' => [
-                    $this->notEmpty('Enter a password'),
-                    [
-                        'name'    => StringLength::class,
-                        'options' => [
-                            'min'      => self::PASSWORD_MIN,
-                            'max'      => self::PASSWORD_MAX,
-                            'messages' => [
-                                StringLength::TOO_SHORT => 'Your password must be at least 15 characters',
-                                StringLength::TOO_LONG  => 'Your password must be 128 characters or fewer',
-                            ],
-                        ],
-                    ],
-                ],
-            ],
-            'password_confirm' => [
-                'required'   => true,
-                'validators' => [
-                    $this->notEmpty('Type your password again'),
-                    [
-                        'name'    => Identical::class,
-                        'options' => [
-                            'token'    => self::FIELD_TO_MATCH,
-                            'messages' => [Identical::NOT_SAME => 'The passwords do not match'],
-                        ],
-                    ],
                 ],
             ],
             // An unticked box submits "0", which the Checkbox element accepts. Only "1" means agreement
@@ -143,27 +105,7 @@ final class RegisterForm extends AbstractCsrfProtectedForm implements InputFilte
             $format->setMessage(self::EMAIL_FORMAT);
         }
 
-        $this->add([
-            'name'       => 'password',
-            'type'       => Password::class,
-            'options'    => [
-                'label' => 'Password',
-                'hint'  => 'At least 15 characters. A few unrelated words work well.',
-            ],
-            'attributes' => [
-                'id'           => 'password',
-                'required'     => true,
-                'minlength'    => self::PASSWORD_MIN,
-                'autocomplete' => 'new-password',
-            ],
-        ]);
-
-        $this->add([
-            'name'       => 'password_confirm',
-            'type'       => Password::class,
-            'options'    => ['label' => 'Type your password again'],
-            'attributes' => ['id' => 'password_confirm', 'required' => true, 'autocomplete' => 'new-password'],
-        ]);
+        $this->addNewPasswordFields('Password', 'Type your password again');
 
         $this->add([
             'name'       => 'terms',

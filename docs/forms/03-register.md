@@ -10,6 +10,16 @@ You will give a form a dependency, check a value against your data, compare two 
     --8<-- "examples/forms/shared/src/Register/RegisterForm.php"
     ```
 
+    The password rules live in an input filter of their own, so that other forms can use them again. A base class adds the two fields and attaches it:
+
+    ```php title="shared/src/Password/NewPasswordInputFilter.php"
+    --8<-- "examples/forms/shared/src/Password/NewPasswordInputFilter.php"
+    ```
+
+    ```php title="shared/src/Password/AbstractNewPasswordForm.php"
+    --8<-- "examples/forms/shared/src/Password/AbstractNewPasswordForm.php"
+    ```
+
 === "Setup"
 
     The form asks one question of your data, through a one-method interface:
@@ -98,6 +108,8 @@ You will give a form a dependency, check a value against your data, compare two 
 - `NotEmpty` has a higher `priority`, so a blank field reports once
 - the availability validator skips anything the format validator rejects, so your storage is only asked about real addresses
 
+**Rules in two places, one input filter.** `setInputFilter()` supplies the password rules, and the form's own `getInputFilterSpecification()` is added to them. Fetching the filter from the input filter plugin manager calls its `init()` and gives each form a fresh copy. `Identical` can still see `password`, because both fields are in the same filter.
+
 **Why not the `Callback` validator?** It catches exceptions and reports them as invalid input, so a database outage would look like a bad email address.
 
 **The database has the last word.** Two people can register the same address at the same moment. Put a unique index on the column and handle the failure when saving.
@@ -138,5 +150,6 @@ None of these are built or tested here. Add the ones your site needs.
 - Forgetting the `form_elements` factory. The manager then calls `new RegisterForm()` with the form name, and you get a `TypeError` saying a string was given where `EmailAvailabilityInterface` was expected.
 - Registering that factory under `dependencies` or `service_manager`. The `FormElementManager` does not look there.
 - Using `error_message` on a field that can fail for more than one reason.
+- Creating the input filter with `new NewPasswordInputFilter()`. `init()` is not called, so it has no rules.
 - Adding `maxlength` to a password field.
 - Relying on the `required` attribute for the terms checkbox.
