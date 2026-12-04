@@ -101,15 +101,13 @@ The comments in the handler and controller mark the work this example leaves out
 - Honour "Keep me signed in".
 - Serve the page over HTTPS and mark the session cookie `Secure`. See [Set up sessions](../prerequisites/sessions.md).
 
-The redirect always goes to a fixed route. If you add a "return to" parameter, accept only paths on your own site.
-
 ## Further opportunities
 
 None of these are built or tested here. Add the ones your site needs.
 
 | Opportunity | Where | How |
 |---|---|---|
-| Slow down guessing | Credential checker or middleware | Add growing delays or a short lock. Take care that an attacker cannot lock other people out |
+| Go beyond a basic attempt limit | Credential checker or middleware | Add growing delays or a short lock. Take care that an attacker cannot lock other people out |
 | Restrict by IP address | Middleware or dispatch listener | Useful for administration areas. Behind a proxy, trust `X-Forwarded-For` only when your own proxy set it |
 | Add a second factor | After the credentials are accepted, before signing in | Ask for a one-time code on a second page |
 | Offer passkeys | A separate WebAuthn flow | Add `webauthn` to the `autocomplete` value of the email field |
@@ -117,7 +115,7 @@ None of these are built or tested here. Add the ones your site needs.
 | Remember people safely | Where the "Honour $data['remember']" comment is | Issue a random, long-lived token, store only its hash, and revoke it when the password changes |
 | Keep an audit trail | Handler or controller | Record time, address and outcome, never the password |
 | Warn about unfamiliar sign-ins | After signing in | Email the account holder when a new device is used |
-| Return to the requested page | Handler or controller | Accept only paths on your own site |
+| Return to the requested page | Handler or controller | The examples redirect to a fixed route. If you take a "return to" value from the request, accept only paths on your own site |
 | Skip the form when signed in | Before the form is created | Redirect people who already have a session |
 | Let people see what they type | Template and a little JavaScript | Add a "Show password" button that switches the input type |
 

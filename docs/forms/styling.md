@@ -97,6 +97,7 @@ npx sass --watch --no-source-map scss/app.scss:public/css/app.css
 | `.field` | The field partial from [chapter 0](00-setup.md) |
 | `.hint` | The element's `hint` option, printed by the field partial |
 | `.error` | `formElementErrors`, given this class by the field partial |
+| `.checkbox` | Added to `.field` by the checkbox partial from [chapter 2](02-login.md) |
 | `[aria-invalid="true"]` | Set on the element by the field partial |
 | `.error-summary` | The error summary partial |
 | `.skip-link` | The layout |
@@ -107,6 +108,6 @@ Because the error styles follow `aria-invalid`, what people see and what assisti
 
 - Text, borders and errors have their own colours for light and dark mode.
 - Keyboard focus always has a visible outline.
-- Inputs and buttons are at least 44 pixels tall.
+- Inputs and buttons are at least 44 pixels tall. A checkbox is 24 pixels, with a label 44 pixels tall.
 - Invalid fields have a bar and a message, not only a colour change.
 - The layout fits a 320 pixel wide screen.

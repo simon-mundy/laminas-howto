@@ -9,9 +9,11 @@ async function expectNoViolations(page) {
     expect(violations).toEqual([]);
 }
 
+/** Submits invalid input and waits for the page that reports it */
 async function submitWithoutBrowserValidation(page, button) {
     await page.locator('form').evaluate((form) => { form.noValidate = true; });
     await page.getByRole('button', { name: button }).click();
+    await expect(page.getByRole('alert')).toBeVisible();
 }
 
 async function expectTargetAndFocus(page, control) {
