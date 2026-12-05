@@ -107,6 +107,8 @@ Each form class has its own token, so opening the sign-in page does not expire a
     --8<-- "examples/forms/shared/src/Csrf/AbstractCsrfProtectedForm.php"
     ```
 
+**Lists where one value belongs.** A request can send `name[]=x` where a field expects text. `laminas-form` cannot print that back, so the page fails or shows "Array". The base form treats such a value as not sent, and a required field shows its usual message. Checkbox groups, multiple selects, file fields, CAPTCHAs and date selects still receive lists. Fields inside fieldsets are not checked, so tidy those yourself, as [chapter 6](06-order-lines.md) does. A form that does not extend this class, such as a search form, needs the same care.
+
 ### Framework adapter
 
 === "Mezzio"

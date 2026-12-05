@@ -21,7 +21,6 @@ use Traversable;
 
 use function array_key_exists;
 use function count;
-use function is_string;
 use function iterator_to_array;
 use function sprintf;
 
@@ -179,7 +178,6 @@ final class OrderForm extends AbstractCsrfProtectedForm implements InputFilterPr
 
         parent::setData([
             ...$data,
-            'reference'  => is_string($data['reference'] ?? null) ? $data['reference'] : '',
             'lines'      => $lines->rows,
             'line_count' => $lines->submitted,
         ]);

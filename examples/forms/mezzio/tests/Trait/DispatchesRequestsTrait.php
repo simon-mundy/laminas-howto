@@ -10,7 +10,10 @@ use Laminas\ServiceManager\ServiceManager;
 use Mezzio\Application;
 use Mezzio\Session\SessionPersistenceInterface;
 
+use function error_reporting;
 use function parse_str;
+
+use const E_ALL;
 
 trait DispatchesRequestsTrait
 {
@@ -25,7 +28,15 @@ trait DispatchesRequestsTrait
         );
 
         parse_str($request->getUri()->getQuery(), $query);
-        $response = $this->app->handle($request->withQueryParams($query)->withParsedBody($post));
+
+        // PHPUnit masks warnings during a test, so Mezzio's error handler would drop them instead of failing
+        $level = error_reporting(E_ALL);
+
+        try {
+            $response = $this->app->handle($request->withQueryParams($query)->withParsedBody($post));
+        } finally {
+            error_reporting($level);
+        }
 
         return [
             'status'   => $response->getStatusCode(),

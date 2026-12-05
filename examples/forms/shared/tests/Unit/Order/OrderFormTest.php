@@ -203,7 +203,7 @@ final class OrderFormTest extends TestCase
         $this->form->setData([...$this->input([]), 'reference' => ['x'], 'lines' => 'zzz']);
 
         static::assertFalse($this->form->isValid());
-        static::assertSame('', $this->form->get('reference')->getValue());
+        static::assertSame('PO-1', $this->form->get('reference')->getValue());
     }
 
     #[Test]
