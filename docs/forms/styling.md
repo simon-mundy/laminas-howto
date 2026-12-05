@@ -100,6 +100,9 @@ npx sass --watch --no-source-map scss/app.scss:public/css/app.css
 | `.checkbox` | Added to `.field` by the checkbox partial, first used in [chapter 2](02-login.md) |
 | `[aria-invalid="true"]` | Set on the element by the field partial |
 | `.radios` | The radio group partial from [chapter 4](04-profile.md) |
+| `.line` | The repeated fieldset in [chapter 6](06-order-lines.md) |
+| `.secondary` | Buttons that change a form without sending it, in [chapter 6](06-order-lines.md) |
+| `.visually-hidden` | The extra save button in [chapter 6](06-order-lines.md) |
 | `.error-summary` | The error summary partial |
 | `.skip-link` | The layout |
 

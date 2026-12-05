@@ -29,6 +29,12 @@ a {
     outline-offset: 2px;
 }
 
+/* Present for the browser, but not shown */
+.visually-hidden {
+    position: absolute;
+    left: -999rem;
+}
+
 /* Off screen until a keyboard user reaches it */
 .skip-link {
     position: absolute;

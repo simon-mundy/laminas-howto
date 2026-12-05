@@ -107,6 +107,29 @@ select {
     }
 }
 
+/* A repeating group of fields, such as one line of an order */
+.line {
+    min-inline-size: 0;
+    margin: 0 0 $space * 1.5;
+    padding: $space;
+    border: $border solid var(--control-border);
+    border-radius: $radius;
+
+    legend {
+        padding-inline: $space * 0.5;
+        font-weight: 600;
+    }
+}
+
+button {
+    min-height: $target;
+    padding: $space * 0.5 $space * 1.5;
+    font: inherit;
+    border: $border solid var(--accent);
+    border-radius: $radius;
+    cursor: pointer;
+}
+
 input[type="submit"] {
     width: auto;
     padding-inline: $space * 1.5;
@@ -115,4 +138,13 @@ input[type="submit"] {
     background: var(--accent);
     border-color: var(--accent);
     cursor: pointer;
+}
+
+/* A button that changes the form rather than sending it */
+button.secondary,
+input[type="submit"].secondary {
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--background);
+    border-color: var(--accent);
 }
