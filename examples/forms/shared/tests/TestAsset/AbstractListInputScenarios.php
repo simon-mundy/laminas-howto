@@ -24,6 +24,7 @@ abstract class AbstractListInputScenarios extends AbstractPageScenarios
             '/change-password'                       => ['csrf', 'current_password', 'password', 'save'],
             '/profile' => ['csrf', 'name', 'email', 'country', 'website', 'bio', 'contact', 'save'],
             '/order'   => ['csrf', 'reference', 'line_count', 'save'],
+            '/avatar'  => ['csrf', 'avatar', 'upload'],
         ];
 
         foreach ($pages as $path => $fields) {

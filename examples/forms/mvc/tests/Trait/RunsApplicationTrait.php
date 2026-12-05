@@ -9,7 +9,9 @@ use Laminas\Http\Response;
 use Laminas\Mvc\Application;
 use Laminas\Session\Container;
 use Laminas\Stdlib\Parameters;
+use LaminasHowto\FormsTest\TestAsset\FakeUpload;
 
+use function array_map;
 use function parse_str;
 use function session_destroy;
 use function session_status;
@@ -19,7 +21,7 @@ use const PHP_SESSION_ACTIVE;
 trait RunsApplicationTrait
 {
     /** @return array{status: int, location: string, referrer: string, body: string} */
-    protected function request(string $method, string $path, array $post = []): array
+    protected function request(string $method, string $path, array $post = [], array $files = []): array
     {
         $config = require __DIR__ . '/../../config/application.config.php';
         $config['module_listener_options']['config_glob_paths'][] = __DIR__ . '/../config/testing.config.php';
@@ -32,6 +34,7 @@ trait RunsApplicationTrait
         $request->setUri("http://localhost{$path}");
         $request->setBaseUrl('');
         $request->setPost(new Parameters($post));
+        $request->setFiles(new Parameters($this->uploads($files)));
         parse_str($request->getUri()->getQuery() ?? '', $query);
         $request->setQuery(new Parameters($query));
         $application->run();
@@ -63,5 +66,13 @@ trait RunsApplicationTrait
 
         $_SESSION = [];
         Container::setDefaultManager(null);
+    }
+
+    private function uploads(array $files): array
+    {
+        return array_map(
+            fn(mixed $file): mixed => $file instanceof FakeUpload ? $file->toPhpArray() : $this->uploads($file),
+            $files,
+        );
     }
 }

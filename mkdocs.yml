@@ -15,6 +15,7 @@ nav:
       - "4. Edit profile form": forms/04-profile.md
       - "5. Password forms": forms/05-passwords.md
       - "6. Order lines": forms/06-order-lines.md
+      - "7. Photo upload": forms/07-avatar-upload.md
       - Styling forms (front end): forms/styling.md
   - Prerequisites:
       - Set up a Mezzio handler: prerequisites/mezzio/handler.md

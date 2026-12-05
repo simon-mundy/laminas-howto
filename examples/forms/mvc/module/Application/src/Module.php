@@ -15,7 +15,17 @@ final class Module
         $config = [];
 
         // The shared settings first, then one file for each example
-        foreach (['module', 'hello', 'contact', 'login', 'register', 'profile', 'password', 'order'] as $name) {
+        foreach ([
+            'module',
+            'hello',
+            'contact',
+            'login',
+            'register',
+            'profile',
+            'password',
+            'order',
+            'avatar',
+        ] as $name) {
             /** @var array<array-key, mixed> $part */
             $part   = require __DIR__ . "/../config/{$name}.config.php";
             $config = ArrayUtils::merge($config, $part);

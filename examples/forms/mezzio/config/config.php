@@ -23,6 +23,7 @@ return new ConfigAggregator([
     Mezzio\Session\ConfigProvider::class,
     Mezzio\Session\Ext\ConfigProvider::class,
     App\ConfigProvider::class,
+    App\AvatarConfigProvider::class,
     App\ContactConfigProvider::class,
     App\HelloConfigProvider::class,
     App\LoginConfigProvider::class,

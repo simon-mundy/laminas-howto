@@ -34,11 +34,13 @@ final class AbstractCsrfProtectedFormTest extends TestCase
     {
         $multiple = new Select('field');
         $multiple->setAttribute('multiple', true);
+        $files = new File('field');
+        $files->setAttribute('multiple', true);
 
         return [
             'checkboxes'      => [new MultiCheckbox('field')],
             'multiple select' => [$multiple],
-            'file'            => [new File('field')],
+            'multiple files'  => [$files],
             'captcha'         => [new Captcha('field')],
         ];
     }
@@ -57,6 +59,7 @@ final class AbstractCsrfProtectedFormTest extends TestCase
             'select'   => [new Select('field')],
             'button'   => [new Submit('field')],
             'emails'   => [$emails],
+            'one file' => [new File('field')],
         ];
     }
 
@@ -81,6 +84,18 @@ final class AbstractCsrfProtectedFormTest extends TestCase
         $form->setData(['field' => ['x']]);
 
         static::assertSame(['x'], $form->get('field')->getValue());
+    }
+
+    #[Test]
+    public function keepsOneFileInTheShapeOfPhpUploads(): void
+    {
+        $form = new UninitialisedForm();
+        $form->add(new File('field'));
+        $upload = ['name' => 'photo.png', 'tmp_name' => '/tmp/x', 'error' => 0];
+
+        $form->setData(['field' => $upload]);
+
+        static::assertSame($upload, $form->get('field')->getValue());
     }
 
     #[Test]

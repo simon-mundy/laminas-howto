@@ -16,6 +16,7 @@ use LogicException;
 use Override;
 use Traversable;
 
+use function array_is_list;
 use function is_array;
 use function iterator_to_array;
 
@@ -23,7 +24,8 @@ use function iterator_to_array;
  * Base class for forms submitted with POST
  *
  * Subclasses must call parent::init(). A list sent to a field that takes one value is treated as
- * not sent, because laminas-form cannot redisplay it. Fields inside fieldsets are not checked.
+ * not sent, because the page cannot redisplay it and the code reading it expects one value. Fields
+ * inside fieldsets are not checked.
  *
  * @api
  *
@@ -63,7 +65,10 @@ abstract class AbstractCsrfProtectedForm extends Form
         foreach ($this->getElements() as $element) {
             $name = (string) $element->getName();
 
-            if (! is_array($data[$name] ?? null) || $this->takesList($element)) {
+            /** @var mixed $value */
+            $value = $data[$name] ?? null;
+
+            if (! is_array($value) || $this->takesList($element, $value)) {
                 continue;
             }
 
@@ -75,19 +80,23 @@ abstract class AbstractCsrfProtectedForm extends Form
         return $this;
     }
 
-    private function takesList(ElementInterface $element): bool
+    /** @param array<array-key, mixed> $value */
+    private function takesList(ElementInterface $element, array $value): bool
     {
+        $multiple = (bool) $element->getAttribute('multiple');
+
+        // One file from $_FILES is itself an array, so only a list means several files
+        if ($element instanceof File) {
+            return $multiple || ! array_is_list($value);
+        }
+
         // Radio buttons extend MultiCheckbox, but only one of them can be chosen
         if ($element instanceof MultiCheckbox) {
             return ! $element instanceof Radio;
         }
 
         return (
-            $element instanceof File
-                || $element instanceof Captcha
-                || $element instanceof MonthSelect
-                || $element instanceof Select
-                && (bool) $element->getAttribute('multiple')
+            $element instanceof Captcha || $element instanceof MonthSelect || $element instanceof Select && $multiple
         );
     }
 }

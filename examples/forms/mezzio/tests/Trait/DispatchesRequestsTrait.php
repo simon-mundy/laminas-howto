@@ -6,10 +6,13 @@ namespace AppTest\Trait;
 
 use AppTest\TestAsset\InMemorySessionPersistence;
 use Laminas\Diactoros\ServerRequest;
+use Laminas\Diactoros\UploadedFile;
 use Laminas\ServiceManager\ServiceManager;
+use LaminasHowto\FormsTest\TestAsset\FakeUpload;
 use Mezzio\Application;
 use Mezzio\Session\SessionPersistenceInterface;
 
+use function array_map;
 use function error_reporting;
 use function parse_str;
 
@@ -20,7 +23,7 @@ trait DispatchesRequestsTrait
     private Application $app;
 
     /** @return array{status: int, location: string, referrer: string, body: string} */
-    protected function request(string $method, string $path, array $post = []): array
+    protected function request(string $method, string $path, array $post = [], array $files = []): array
     {
         $request = new ServerRequest(
             uri: "http://localhost{$path}",
@@ -28,12 +31,13 @@ trait DispatchesRequestsTrait
         );
 
         parse_str($request->getUri()->getQuery(), $query);
+        $request = $request->withQueryParams($query)->withParsedBody($post)->withUploadedFiles($this->uploads($files));
 
         // PHPUnit masks warnings during a test, so Mezzio's error handler would drop them instead of failing
         $level = error_reporting(E_ALL);
 
         try {
-            $response = $this->app->handle($request->withQueryParams($query)->withParsedBody($post));
+            $response = $this->app->handle($request);
         } finally {
             error_reporting($level);
         }
@@ -58,5 +62,12 @@ trait DispatchesRequestsTrait
         $this->app = new ServiceManager($dependencies)->get(Application::class);
         (require __DIR__ . '/../../config/pipeline.php')($this->app);
         (require __DIR__ . '/../../config/routes.php')($this->app);
+    }
+
+    private function uploads(array $files): array
+    {
+        return array_map(fn(mixed $file): mixed => $file instanceof FakeUpload
+            ? new UploadedFile('' === $file->path ? null : $file->path, $file->size(), $file->error, 'photo.png')
+            : $this->uploads($file), $files);
     }
 }

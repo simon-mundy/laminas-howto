@@ -13,7 +13,7 @@ module.exports = defineConfig({
         })),
     ),
     webServer: Object.entries(apps).map(([name, port]) => ({
-        command: `${php} -d display_errors=1 -S 127.0.0.1:${port} -t public`,
+        command: `${php} -d display_errors=1 -d display_startup_errors=0 -d upload_max_filesize=2M -d post_max_size=8M -S 127.0.0.1:${port} -t public`,
         cwd: `../examples/forms/${name}`,
         url: `http://127.0.0.1:${port}/hello`,
         reuseExistingServer: false,

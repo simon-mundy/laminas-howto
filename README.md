@@ -13,7 +13,7 @@ Tested, accessible examples for Laminas and Mezzio. The first topic is forms.
 
 ## Requirements
 
-PHP 8.4 with `intl`, Composer, [Mago](https://mago.carthage.software/), Node and [uv](https://docs.astral.sh/uv/).
+PHP 8.4 with `intl` and `fileinfo`, Composer, [Mago](https://mago.carthage.software/), Node and [uv](https://docs.astral.sh/uv/).
 
 ## Check everything
 
@@ -28,8 +28,8 @@ Before the first run, install the browsers with `cd e2e && npm ci && npx playwri
 ## Run an example
 
 ```bash
-cd examples/forms/mezzio && composer install && composer serve   # http://127.0.0.1:8081/contact and /login, /register, /profile, /forgot-password, /change-password, /order
-cd examples/forms/mvc && composer install && composer serve      # http://127.0.0.1:8082/contact and /login, /register, /profile, /forgot-password, /change-password, /order
+cd examples/forms/mezzio && composer install && composer serve   # http://127.0.0.1:8081/contact and /login, /register, /profile, /forgot-password, /change-password, /order, /avatar
+cd examples/forms/mvc && composer install && composer serve      # http://127.0.0.1:8082/contact and /login, /register, /profile, /forgot-password, /change-password, /order, /avatar
 ```
 
 ## Licence

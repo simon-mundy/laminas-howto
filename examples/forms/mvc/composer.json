@@ -38,7 +38,7 @@
     "scripts": {
         "serve": [
             "Composer\\Config::disableProcessTimeout",
-            "@php -S 127.0.0.1:8082 -t public"
+            "@php -d display_startup_errors=0 -S 127.0.0.1:8082 -t public"
         ],
         "check": [
             "@cs-check",
