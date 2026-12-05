@@ -79,8 +79,9 @@ select {
     }
 }
 
-/* A group of radio buttons: the fieldset and legend name the question */
-.radios {
+/* A group of radio buttons or checkboxes: the fieldset and legend name the question */
+.radios,
+.checkboxes {
     min-inline-size: 0;
     margin-inline: 0;
     padding: 0;
@@ -99,7 +100,8 @@ select {
         font-weight: 400;
     }
 
-    input[type="radio"] {
+    input[type="radio"],
+    input[type="checkbox"] {
         width: 1.5rem;
         height: 1.5rem;
         margin: 0;

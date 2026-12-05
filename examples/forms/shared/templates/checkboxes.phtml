@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var Laminas\Form\Element\MultiCheckbox $element
+ */
+
+$id = (string) $element->getAttribute('id');
+$hasErrors = $element->getMessages() !== [];
+
+if ($hasErrors) {
+    $element->setAttribute('aria-invalid', 'true');
+}
+?>
+<fieldset class="field checkboxes"<?= $hasErrors ? ' aria-describedby="' . $this->escapeHtmlAttr($id) . '-error"' : '' ?>>
+    <legend><?= $this->escapeHtml($element->getLabel()) ?></legend>
+    <?= $this->formElementErrors($element, ['class' => 'error', 'id' => $id . '-error']) ?>
+    <?= $this->formMultiCheckbox($element) ?>
+</fieldset>

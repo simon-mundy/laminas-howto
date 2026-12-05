@@ -25,6 +25,7 @@ final class Module
             'password',
             'order',
             'avatar',
+            'search',
         ] as $name) {
             /** @var array<array-key, mixed> $part */
             $part   = require __DIR__ . "/../config/{$name}.config.php";

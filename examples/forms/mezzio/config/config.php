@@ -31,4 +31,5 @@ return new ConfigAggregator([
     App\PasswordConfigProvider::class,
     App\ProfileConfigProvider::class,
     App\RegisterConfigProvider::class,
+    App\SearchConfigProvider::class,
 ])->getMergedConfig();
