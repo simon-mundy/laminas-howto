@@ -69,6 +69,8 @@ The shared settings are set up here. Each later chapter then adds its own config
     --8<-- "examples/forms/mvc/module/Application/src/Module.php"
     ```
 
+**Tell laminas-view the page is HTML5.** The layout's `<!DOCTYPE html>` is not enough. Without the `doctype` setting, the view helpers write older markup, including `action=""` on forms, which HTML5 does not allow, and `required="required"`. Mezzio reads it from `view_helper_config`, and laminas-mvc from `view_manager`.
+
 In Mezzio the order matters: session first, then flash messages and CSRF. See [Set up sessions](../prerequisites/sessions.md).
 
 The `demo` template path and `demo::intro` template print the note at the top of each running example. Leave them, and the matching line in the layout, out of your own application.

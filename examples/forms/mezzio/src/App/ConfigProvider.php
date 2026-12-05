@@ -15,11 +15,12 @@ final class ConfigProvider
     public function __invoke(): array
     {
         return [
-            'session'   => [
+            'view_helper_config' => ['doctype' => 'HTML5'],
+            'session'            => [
                 'cookie_httponly' => true,
                 'cookie_samesite' => 'Lax',
             ],
-            'templates' => [
+            'templates'          => [
                 'layout' => 'layout::default',
                 'paths'  => [
                     'demo'   => [__DIR__ . '/../../vendor/laminas-howto/forms-shared/demo'],

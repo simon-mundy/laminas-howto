@@ -21,6 +21,7 @@ return [
         'type' => SessionArrayStorage::class,
     ],
     'view_manager'    => [
+        'doctype'            => 'HTML5',
         'not_found_template' => 'error/404',
         'exception_template' => 'error/index',
         'template_map'       => [

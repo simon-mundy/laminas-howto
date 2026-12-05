@@ -122,6 +122,15 @@ abstract class AbstractContactScenarios extends AbstractPageScenarios
         static::assertNotSame('', $this->token($page['body']));
     }
 
+    #[Test]
+    public function writesHtml5Markup(): void
+    {
+        $body = $this->request('GET', '/contact')['body'];
+
+        static::assertFalse($this->element($body, 'form')->hasAttribute('action'));
+        static::assertSame('', $this->attribute($body, '#name', 'required'));
+    }
+
     /** @return array<string, string> */
     private function input(#[SensitiveParameter] string $token, string $message = 'I would like to know more.'): array
     {
