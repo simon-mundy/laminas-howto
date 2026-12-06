@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\Forms\Password;
+namespace App\Forms\Password;
 
 use Laminas\InputFilter\InputFilter;
 use Laminas\Validator\Identical;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\FormsTest\TestAsset;
+namespace AppTest\Forms\TestAsset;
 
 use function filesize;
 

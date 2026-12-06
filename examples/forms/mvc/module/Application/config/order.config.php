@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Application;
 
+use App\Forms\Order\DemoOrderProvider;
+use App\Forms\Order\OrderProviderInterface;
 use Laminas\Router\Http\Literal;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use PracticalCode\Forms\Order\DemoOrderProvider;
-use PracticalCode\Forms\Order\OrderProviderInterface;
 
 return [
     'router'          => [
@@ -36,7 +36,7 @@ return [
     ],
     'view_manager'    => [
         'template_map' => [
-            'forms::order' => __DIR__ . '/../../../vendor/practical-code/forms-shared/templates/order.phtml',
+            'forms::order' => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/order.phtml',
         ],
     ],
 ];

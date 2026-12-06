@@ -2,8 +2,11 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\Forms\Profile;
+namespace App\Forms\Profile;
 
+use App\Forms\Csrf\AbstractCsrfProtectedForm;
+use App\Forms\Register\EmailAvailabilityInterface;
+use App\Forms\Register\EmailAvailableValidator;
 use Laminas\Filter\StringTrim;
 use Laminas\Filter\ToNull;
 use Laminas\Form\Element\Email;
@@ -21,9 +24,6 @@ use Laminas\Validator\Regex;
 use Laminas\Validator\StringLength;
 use LogicException;
 use Override;
-use PracticalCode\Forms\Csrf\AbstractCsrfProtectedForm;
-use PracticalCode\Forms\Register\EmailAvailabilityInterface;
-use PracticalCode\Forms\Register\EmailAvailableValidator;
 
 /**
  * Edits a Profile object. Bind one before validating

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Application;
 
+use App\Forms\Search\DemoProductCatalogue;
+use App\Forms\Search\ProductCatalogueInterface;
 use Laminas\Router\Http\Literal;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use PracticalCode\Forms\Search\DemoProductCatalogue;
-use PracticalCode\Forms\Search\ProductCatalogueInterface;
 
 return [
     'router'          => [
@@ -36,9 +36,9 @@ return [
     ],
     'view_manager'    => [
         'template_map' => [
-            'forms::search'     => __DIR__ . '/../../../vendor/practical-code/forms-shared/templates/search.phtml',
-            'forms::checkbox'   => __DIR__ . '/../../../vendor/practical-code/forms-shared/templates/checkbox.phtml',
-            'forms::checkboxes' => __DIR__ . '/../../../vendor/practical-code/forms-shared/templates/checkboxes.phtml',
+            'forms::search'     => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/search.phtml',
+            'forms::checkbox'   => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/checkbox.phtml',
+            'forms::checkboxes' => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/checkboxes.phtml',
         ],
     ],
 ];

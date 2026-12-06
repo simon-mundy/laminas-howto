@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f441b6904ab962825a23a9c47e5f179a",
+    "content-hash": "5e950f0b93fe551f0fdefb6d615239da",
     "packages": [
         {
             "name": "laminas/laminas-escaper",

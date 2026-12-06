@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\Forms\Order;
+namespace App\Forms\Order;
 
+use App\Forms\Csrf\AbstractCsrfProtectedForm;
 use Laminas\Filter\StringTrim;
 use Laminas\Form\Element\Collection;
 use Laminas\Form\Element\Hidden;
@@ -16,7 +17,6 @@ use Laminas\Validator\NotEmpty;
 use Laminas\Validator\StringLength;
 use LogicException;
 use Override;
-use PracticalCode\Forms\Csrf\AbstractCsrfProtectedForm;
 use Traversable;
 
 use function array_key_exists;

@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace App;
 
+use App\Forms\Profile\DemoProfileProvider;
+use App\Forms\Profile\ProfileForm;
+use App\Forms\Profile\ProfileFormFactory;
+use App\Forms\Profile\ProfileProviderInterface;
+use App\Forms\Register\DemoEmailAvailability;
+use App\Forms\Register\EmailAvailabilityInterface;
 use App\Handler\ProfileHandler;
 use App\Handler\ProfileHandlerFactory;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use PracticalCode\Forms\Profile\DemoProfileProvider;
-use PracticalCode\Forms\Profile\ProfileForm;
-use PracticalCode\Forms\Profile\ProfileFormFactory;
-use PracticalCode\Forms\Profile\ProfileProviderInterface;
-use PracticalCode\Forms\Register\DemoEmailAvailability;
-use PracticalCode\Forms\Register\EmailAvailabilityInterface;
 
 /** @api */
 final class ProfileConfigProvider

@@ -2,8 +2,13 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\FormsTest\Unit\Profile;
+namespace AppTest\Forms\Unit\Profile;
 
+use App\Forms\Profile\Profile;
+use App\Forms\Profile\ProfileForm;
+use App\Forms\Register\EmailAvailableValidator;
+use AppTest\Forms\TestAsset\FakeCsrfGuard;
+use AppTest\Forms\TestAsset\SpyEmailAvailability;
 use Laminas\Form\Element;
 use Laminas\Form\Element\Url;
 use LogicException;
@@ -11,11 +16,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use PracticalCode\Forms\Profile\Profile;
-use PracticalCode\Forms\Profile\ProfileForm;
-use PracticalCode\Forms\Register\EmailAvailableValidator;
-use PracticalCode\FormsTest\TestAsset\FakeCsrfGuard;
-use PracticalCode\FormsTest\TestAsset\SpyEmailAvailability;
 
 use function array_keys;
 use function array_values;

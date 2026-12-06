@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Handler;
 
+use App\Forms\Search\ProductCatalogueInterface;
 use Laminas\Form\FormElementManager;
 use Mezzio\Template\TemplateRendererInterface;
-use PracticalCode\Forms\Search\ProductCatalogueInterface;
 use Psr\Container\ContainerInterface;
 
 /** @api */

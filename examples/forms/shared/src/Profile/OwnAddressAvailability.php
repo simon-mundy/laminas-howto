@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\Forms\Profile;
+namespace App\Forms\Profile;
 
+use App\Forms\Register\EmailAvailabilityInterface;
 use Override;
-use PracticalCode\Forms\Register\EmailAvailabilityInterface;
 
 use function strcasecmp;
 

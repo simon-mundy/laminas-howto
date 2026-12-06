@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\FormsTest\Unit\Order;
+namespace AppTest\Forms\Unit\Order;
 
+use App\Forms\Order\Line;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use PracticalCode\Forms\Order\Line;
 
 #[Group('unit')]
 final class LineTest extends TestCase

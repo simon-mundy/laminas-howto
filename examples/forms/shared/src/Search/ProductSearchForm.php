@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\Forms\Search;
+namespace App\Forms\Search;
 
 use Laminas\Filter\StringTrim;
 use Laminas\Form\Element\Checkbox;

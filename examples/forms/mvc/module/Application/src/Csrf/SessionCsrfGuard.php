@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Application\Csrf;
 
+use App\Forms\Csrf\CsrfGuardInterface;
 use Laminas\Session\Container;
 use Override;
-use PracticalCode\Forms\Csrf\CsrfGuardInterface;
 use SensitiveParameter;
 
 use function bin2hex;

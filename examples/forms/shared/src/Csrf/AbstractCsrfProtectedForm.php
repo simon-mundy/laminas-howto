@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\Forms\Csrf;
+namespace App\Forms\Csrf;
 
 use Laminas\Form\Element\Captcha;
 use Laminas\Form\Element\File;

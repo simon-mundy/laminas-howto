@@ -25,7 +25,7 @@ return [
     ],
     'view_manager' => [
         'template_map' => [
-            'forms::contact' => __DIR__ . '/../../../vendor/practical-code/forms-shared/templates/contact.phtml',
+            'forms::contact' => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/contact.phtml',
         ],
     ],
 ];

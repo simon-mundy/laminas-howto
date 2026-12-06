@@ -1,4 +1,4 @@
-# practical-code
+# laminas-howto
 
 Tested, accessible how-to examples for Laminas and Mezzio.
 

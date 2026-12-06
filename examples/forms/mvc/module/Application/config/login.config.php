@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Application;
 
+use App\Forms\Login\CredentialCheckerInterface;
+use App\Forms\Login\DemoCredentialChecker;
 use Laminas\Router\Http\Literal;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use PracticalCode\Forms\Login\CredentialCheckerInterface;
-use PracticalCode\Forms\Login\DemoCredentialChecker;
 
 return [
     'router'          => [
@@ -36,7 +36,7 @@ return [
     ],
     'view_manager'    => [
         'template_map' => [
-            'forms::login' => __DIR__ . '/../../../vendor/practical-code/forms-shared/templates/login.phtml',
+            'forms::login' => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/login.phtml',
         ],
     ],
 ];

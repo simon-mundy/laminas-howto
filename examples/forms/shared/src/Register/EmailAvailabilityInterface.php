@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\Forms\Register;
+namespace App\Forms\Register;
 
 /** @api */
 interface EmailAvailabilityInterface

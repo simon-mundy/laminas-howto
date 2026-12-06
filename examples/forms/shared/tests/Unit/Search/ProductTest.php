@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\FormsTest\Unit\Search;
+namespace AppTest\Forms\Unit\Search;
 
+use App\Forms\Search\Product;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use PracticalCode\Forms\Search\Product;
 
 #[Group('unit')]
 final class ProductTest extends TestCase

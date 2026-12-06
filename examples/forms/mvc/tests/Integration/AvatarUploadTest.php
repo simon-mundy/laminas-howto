@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace ApplicationTest\Integration;
 
 use ApplicationTest\Trait\RunsApplicationTrait;
+use AppTest\Forms\TestAsset\AbstractPageScenarios;
+use AppTest\Forms\TestAsset\FakeUpload;
+use AppTest\Forms\Trait\CreatesImagesTrait;
 use Override;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\Attributes\Test;
-use PracticalCode\FormsTest\TestAsset\AbstractPageScenarios;
-use PracticalCode\FormsTest\TestAsset\FakeUpload;
-use PracticalCode\FormsTest\Trait\CreatesImagesTrait;
 
 use const UPLOAD_ERR_OK;
 

@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\FormsTest\Unit\Csrf;
+namespace AppTest\Forms\Unit\Csrf;
 
+use AppTest\Forms\TestAsset\FakeCsrfGuard;
+use AppTest\Forms\TestAsset\UninitialisedForm;
 use ArrayIterator;
 use Laminas\Form\Element;
 use Laminas\Form\Element\Captcha;
@@ -23,8 +25,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use PracticalCode\FormsTest\TestAsset\FakeCsrfGuard;
-use PracticalCode\FormsTest\TestAsset\UninitialisedForm;
 
 #[Group('unit')]
 final class AbstractCsrfProtectedFormTest extends TestCase

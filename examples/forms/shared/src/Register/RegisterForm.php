@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\Forms\Register;
+namespace App\Forms\Register;
 
+use App\Forms\Password\AbstractNewPasswordForm;
 use Laminas\Filter\StringTrim;
 use Laminas\Form\Element\Checkbox;
 use Laminas\Form\Element\Email;
@@ -16,7 +17,6 @@ use Laminas\Validator\NotEmpty;
 use Laminas\Validator\StringLength;
 use LogicException;
 use Override;
-use PracticalCode\Forms\Password\AbstractNewPasswordForm;
 
 /**
  * Collects the details for a new account

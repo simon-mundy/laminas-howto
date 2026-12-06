@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\FormsTest\Unit\Login;
+namespace AppTest\Forms\Unit\Login;
 
+use App\Forms\Login\LoginForm;
+use AppTest\Forms\TestAsset\FakeCsrfGuard;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use PracticalCode\Forms\Login\LoginForm;
-use PracticalCode\FormsTest\TestAsset\FakeCsrfGuard;
 use SensitiveParameter;
 
 use function array_values;

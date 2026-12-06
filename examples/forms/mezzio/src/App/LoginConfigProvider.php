@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App;
 
+use App\Forms\Login\CredentialCheckerInterface;
+use App\Forms\Login\DemoCredentialChecker;
 use App\Handler\LoginHandler;
 use App\Handler\LoginHandlerFactory;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use PracticalCode\Forms\Login\CredentialCheckerInterface;
-use PracticalCode\Forms\Login\DemoCredentialChecker;
 
 /** @api */
 final class LoginConfigProvider

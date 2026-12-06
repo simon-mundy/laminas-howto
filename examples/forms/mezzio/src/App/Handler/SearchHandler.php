@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Handler;
 
+use App\Forms\Search\ProductCatalogueInterface;
+use App\Forms\Search\ProductSearchForm;
 use Laminas\Diactoros\Response\HtmlResponse;
 use Laminas\Form\FormElementManager;
 use Mezzio\Template\TemplateRendererInterface;
 use Override;
-use PracticalCode\Forms\Search\ProductCatalogueInterface;
-use PracticalCode\Forms\Search\ProductSearchForm;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;

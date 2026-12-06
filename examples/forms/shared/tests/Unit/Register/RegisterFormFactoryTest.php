@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\FormsTest\Unit\Register;
+namespace AppTest\Forms\Unit\Register;
 
+use App\Forms\Register\EmailAvailabilityInterface;
+use App\Forms\Register\RegisterFormFactory;
+use AppTest\Forms\TestAsset\FakeCsrfGuard;
+use AppTest\Forms\TestAsset\SpyEmailAvailability;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use PracticalCode\Forms\Register\EmailAvailabilityInterface;
-use PracticalCode\Forms\Register\RegisterFormFactory;
-use PracticalCode\FormsTest\TestAsset\FakeCsrfGuard;
-use PracticalCode\FormsTest\TestAsset\SpyEmailAvailability;
 use Psr\Container\ContainerInterface;
 
 #[Group('unit')]

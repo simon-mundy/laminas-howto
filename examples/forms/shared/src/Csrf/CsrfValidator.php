@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\Forms\Csrf;
+namespace App\Forms\Csrf;
 
 use Laminas\Validator\AbstractValidator;
 use Override;

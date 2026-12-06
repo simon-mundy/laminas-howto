@@ -1,5 +1,5 @@
 {
-    "name": "practical-code-forms-styles",
+    "name": "laminas-howto-forms-styles",
     "private": true,
     "scripts": {
         "build": "bash build.sh ../mezzio/public/css/app.css ../mvc/public/css/app.css",

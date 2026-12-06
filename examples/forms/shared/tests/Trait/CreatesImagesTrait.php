@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\FormsTest\Trait;
+namespace AppTest\Forms\Trait;
 
 use function file_put_contents;
 use function max;

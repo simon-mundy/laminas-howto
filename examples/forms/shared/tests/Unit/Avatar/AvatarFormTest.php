@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\FormsTest\Unit\Avatar;
+namespace AppTest\Forms\Unit\Avatar;
 
+use App\Forms\Avatar\AvatarForm;
+use AppTest\Forms\TestAsset\FakeCsrfGuard;
 use Override;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use PracticalCode\Forms\Avatar\AvatarForm;
-use PracticalCode\FormsTest\TestAsset\FakeCsrfGuard;
 
 use const UPLOAD_ERR_NO_FILE;
 

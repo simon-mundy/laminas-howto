@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App;
 
+use App\Forms\Order\DemoOrderProvider;
+use App\Forms\Order\OrderProviderInterface;
 use App\Handler\OrderHandler;
 use App\Handler\OrderHandlerFactory;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use PracticalCode\Forms\Order\DemoOrderProvider;
-use PracticalCode\Forms\Order\OrderProviderInterface;
 
 /** @api */
 final class OrderConfigProvider

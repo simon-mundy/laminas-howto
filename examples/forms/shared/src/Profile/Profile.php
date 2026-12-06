@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\Forms\Profile;
+namespace App\Forms\Profile;
 
 /**
  * What a person can change about their own account
