@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Application\Controller;
 
+use App\Forms\Avatar\AvatarForm;
+use App\Forms\Csrf\CsrfGuardInterface;
 use Laminas\Form\FormElementManager;
 use Laminas\Http\Request;
 use Laminas\Http\Response;
@@ -11,8 +13,6 @@ use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\Mvc\Plugin\FlashMessenger\FlashMessenger;
 use Laminas\Stdlib\Parameters;
 use Laminas\View\Model\ViewModel;
-use PracticalCode\Forms\Avatar\AvatarForm;
-use PracticalCode\Forms\Csrf\CsrfGuardInterface;
 
 /** @api */
 final class AvatarController extends AbstractActionController

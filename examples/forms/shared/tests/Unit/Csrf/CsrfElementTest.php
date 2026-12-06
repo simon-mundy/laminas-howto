@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\FormsTest\Unit\Csrf;
+namespace AppTest\Forms\Unit\Csrf;
 
+use App\Forms\Csrf\CsrfElement;
+use AppTest\Forms\TestAsset\FakeCsrfGuard;
 use LogicException;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use PracticalCode\Forms\Csrf\CsrfElement;
-use PracticalCode\FormsTest\TestAsset\FakeCsrfGuard;
 
 #[Group('unit')]
 final class CsrfElementTest extends TestCase

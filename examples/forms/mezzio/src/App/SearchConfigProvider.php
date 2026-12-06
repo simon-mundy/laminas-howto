@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App;
 
+use App\Forms\Search\DemoProductCatalogue;
+use App\Forms\Search\ProductCatalogueInterface;
 use App\Handler\SearchHandler;
 use App\Handler\SearchHandlerFactory;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use PracticalCode\Forms\Search\DemoProductCatalogue;
-use PracticalCode\Forms\Search\ProductCatalogueInterface;
 
 /** @api */
 final class SearchConfigProvider

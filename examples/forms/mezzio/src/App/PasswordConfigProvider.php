@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 namespace App;
 
+use App\Forms\Login\CredentialCheckerInterface;
+use App\Forms\Login\DemoCredentialChecker;
+use App\Forms\Password\DemoResetTokenLookup;
+use App\Forms\Password\ResetTokenLookupInterface;
+use App\Forms\Profile\DemoProfileProvider;
+use App\Forms\Profile\ProfileProviderInterface;
 use App\Handler\ChangePasswordHandler;
 use App\Handler\ChangePasswordHandlerFactory;
 use App\Handler\ForgotPasswordHandler;
@@ -11,12 +17,6 @@ use App\Handler\ForgotPasswordHandlerFactory;
 use App\Handler\ResetPasswordHandler;
 use App\Handler\ResetPasswordHandlerFactory;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use PracticalCode\Forms\Login\CredentialCheckerInterface;
-use PracticalCode\Forms\Login\DemoCredentialChecker;
-use PracticalCode\Forms\Password\DemoResetTokenLookup;
-use PracticalCode\Forms\Password\ResetTokenLookupInterface;
-use PracticalCode\Forms\Profile\DemoProfileProvider;
-use PracticalCode\Forms\Profile\ProfileProviderInterface;
 
 /** @api */
 final class PasswordConfigProvider

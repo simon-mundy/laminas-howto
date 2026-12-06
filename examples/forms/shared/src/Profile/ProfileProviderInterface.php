@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\Forms\Profile;
+namespace App\Forms\Profile;
 
 /** @api */
 interface ProfileProviderInterface

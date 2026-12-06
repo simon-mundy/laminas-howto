@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\FormsTest\TestAsset;
+namespace AppTest\Forms\TestAsset;
 
+use App\Forms\Register\EmailAvailabilityInterface;
 use Override;
-use PracticalCode\Forms\Register\EmailAvailabilityInterface;
 
 /**
  * Records every lookup and treats one address as taken

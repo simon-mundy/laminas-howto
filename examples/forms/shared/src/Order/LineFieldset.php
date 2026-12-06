@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\Forms\Order;
+namespace App\Forms\Order;
 
 use Laminas\Filter\StringTrim;
 use Laminas\Form\Element\Button;

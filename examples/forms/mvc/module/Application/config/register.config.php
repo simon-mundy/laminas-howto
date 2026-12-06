@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Application;
 
+use App\Forms\Register\DemoEmailAvailability;
+use App\Forms\Register\EmailAvailabilityInterface;
+use App\Forms\Register\RegisterForm;
+use App\Forms\Register\RegisterFormFactory;
 use Laminas\Router\Http\Literal;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use PracticalCode\Forms\Register\DemoEmailAvailability;
-use PracticalCode\Forms\Register\EmailAvailabilityInterface;
-use PracticalCode\Forms\Register\RegisterForm;
-use PracticalCode\Forms\Register\RegisterFormFactory;
 
 return [
     'router'          => [
@@ -44,7 +44,7 @@ return [
     ],
     'view_manager'  => [
         'template_map' => [
-            'forms::register' => __DIR__ . '/../../../vendor/practical-code/forms-shared/templates/register.phtml',
+            'forms::register' => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/register.phtml',
         ],
     ],
 ];

@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\Forms\Avatar;
+namespace App\Forms\Avatar;
 
+use App\Forms\Csrf\AbstractCsrfProtectedForm;
 use Laminas\Form\Element\File;
 use Laminas\Form\Element\Submit;
 use Laminas\InputFilter\FileInput;
@@ -13,7 +14,6 @@ use Laminas\Validator\File\MimeType;
 use Laminas\Validator\File\Size;
 use Laminas\Validator\File\UploadFile;
 use Override;
-use PracticalCode\Forms\Csrf\AbstractCsrfProtectedForm;
 
 use function array_is_list;
 use function is_array;

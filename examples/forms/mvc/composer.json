@@ -1,5 +1,5 @@
 {
-    "name": "practical-code/forms-mvc",
+    "name": "laminas-howto/forms-mvc",
     "license": "BSD-3-Clause",
     "type": "project",
     "repositories": [
@@ -9,7 +9,7 @@
         }
     ],
     "require": {
-        "practical-code/forms-shared": "@dev",
+        "laminas-howto/forms-shared": "@dev",
         "laminas/laminas-form": "^3.25",
         "laminas/laminas-hydrator": "^4.16",
         "laminas/laminas-i18n": "^2.33",
@@ -32,7 +32,7 @@
     "autoload-dev": {
         "psr-4": {
             "ApplicationTest\\": "tests/",
-            "PracticalCode\\FormsTest\\": "../shared/tests/"
+            "AppTest\\Forms\\": "../shared/tests/"
         }
     },
     "scripts": {

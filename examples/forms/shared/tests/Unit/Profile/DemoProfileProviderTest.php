@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\FormsTest\Unit\Profile;
+namespace AppTest\Forms\Unit\Profile;
 
+use App\Forms\Profile\DemoProfileProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use PracticalCode\Forms\Profile\DemoProfileProvider;
 
 #[Group('unit')]
 final class DemoProfileProviderTest extends TestCase

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace ApplicationTest\Trait;
 
+use AppTest\Forms\TestAsset\FakeUpload;
 use Laminas\Http\PhpEnvironment\Request;
 use Laminas\Http\Response;
 use Laminas\Mvc\Application;
 use Laminas\Session\Container;
 use Laminas\Stdlib\Parameters;
-use PracticalCode\FormsTest\TestAsset\FakeUpload;
 
 use function array_map;
 use function parse_str;

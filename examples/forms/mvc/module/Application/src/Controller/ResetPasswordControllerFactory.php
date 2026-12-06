@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Application\Controller;
 
+use App\Forms\Csrf\CsrfGuardInterface;
+use App\Forms\Password\ResetTokenLookupInterface;
 use Laminas\Form\FormElementManager;
-use PracticalCode\Forms\Csrf\CsrfGuardInterface;
-use PracticalCode\Forms\Password\ResetTokenLookupInterface;
 use Psr\Container\ContainerInterface;
 
 /** @api */

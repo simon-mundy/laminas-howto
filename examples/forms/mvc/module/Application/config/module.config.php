@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Application;
 
+use App\Forms\Csrf\CsrfGuardInterface;
 use Laminas\Session\Storage\SessionArrayStorage;
-use PracticalCode\Forms\Csrf\CsrfGuardInterface;
 
 return [
     'service_manager' => [
@@ -28,11 +28,11 @@ return [
             'layout/layout'   => __DIR__ . '/../view/layout/layout.phtml',
             'error/404'       => __DIR__ . '/../view/error/404.phtml',
             'error/index'     => __DIR__ . '/../view/error/index.phtml',
-            'demo::intro'     => __DIR__ . '/../../../vendor/practical-code/forms-shared/demo/intro.phtml',
-            'forms::checkbox' => __DIR__ . '/../../../vendor/practical-code/forms-shared/templates/checkbox.phtml',
+            'demo::intro'     => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/demo/intro.phtml',
+            'forms::checkbox' => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/checkbox.phtml',
             'forms::error-summary' =>
-                __DIR__ . '/../../../vendor/practical-code/forms-shared/templates/error-summary.phtml',
-            'forms::field'    => __DIR__ . '/../../../vendor/practical-code/forms-shared/templates/field.phtml',
+                __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/error-summary.phtml',
+            'forms::field'    => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/field.phtml',
         ],
     ],
 ];

@@ -2,6 +2,8 @@
 
 You will edit an order that has any number of lines, using a fieldset repeated by a `Collection`. People can add and remove lines without JavaScript.
 
+**Try it:** [Mezzio](https://mezzio.practical-code.dev/order) · [laminas-mvc](https://mvc.practical-code.dev/order)
+
 **Assumes you have done** [chapter 0](00-setup.md) and [chapter 4](04-profile.md).
 
 === "Form"

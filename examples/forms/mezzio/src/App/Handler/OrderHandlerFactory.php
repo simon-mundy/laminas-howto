@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Handler;
 
+use App\Forms\Order\OrderProviderInterface;
 use Laminas\Form\FormElementManager;
 use Mezzio\Template\TemplateRendererInterface;
-use PracticalCode\Forms\Order\OrderProviderInterface;
 use Psr\Container\ContainerInterface;
 
 /** @api */

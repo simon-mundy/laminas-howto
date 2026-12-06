@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\FormsTest\TestAsset;
+namespace AppTest\Forms\TestAsset;
 
-use PracticalCode\Forms\Csrf\AbstractCsrfProtectedForm;
+use App\Forms\Csrf\AbstractCsrfProtectedForm;
 
 final class UninitialisedForm extends AbstractCsrfProtectedForm {}

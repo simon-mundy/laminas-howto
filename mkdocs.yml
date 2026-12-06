@@ -1,5 +1,6 @@
 site_name: Practical Code
 site_description: Tested, accessible examples for Laminas and Mezzio
+site_url: https://practical-code.dev/
 docs_dir: docs
 exclude_docs: |
   agents/

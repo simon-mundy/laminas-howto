@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace AppTest\Trait;
 
+use AppTest\Forms\TestAsset\FakeUpload;
 use AppTest\TestAsset\InMemorySessionPersistence;
 use Laminas\Diactoros\ServerRequest;
 use Laminas\Diactoros\UploadedFile;
 use Laminas\ServiceManager\ServiceManager;
 use Mezzio\Application;
 use Mezzio\Session\SessionPersistenceInterface;
-use PracticalCode\FormsTest\TestAsset\FakeUpload;
 
 use function array_map;
 use function error_reporting;

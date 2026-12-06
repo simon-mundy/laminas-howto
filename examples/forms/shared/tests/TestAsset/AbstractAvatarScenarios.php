@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\FormsTest\TestAsset;
+namespace AppTest\Forms\TestAsset;
 
+use App\Forms\Csrf\CsrfValidator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
-use PracticalCode\Forms\Csrf\CsrfValidator;
 
 use const UPLOAD_ERR_INI_SIZE;
 use const UPLOAD_ERR_NO_FILE;

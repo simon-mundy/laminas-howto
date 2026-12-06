@@ -33,10 +33,22 @@ $intro = match ($page) {
 if ($intro === null) {
     return;
 }
+
+$chapter = match ($page) {
+    'forms::contact' => '01-contact',
+    'forms::login' => '02-login',
+    'forms::register' => '03-register',
+    'forms::profile' => '04-profile',
+    'forms::forgot-password', 'forms::reset-password', 'forms::reset-expired', 'forms::change-password' => '05-passwords',
+    'forms::order' => '06-order-lines',
+    'forms::avatar' => '07-avatar-upload',
+    'forms::search' => '08-search',
+};
 ?>
 <aside class="demo-note" aria-label="About this demo">
     <p><?= $this->escapeHtml($intro) ?></p>
     <?php if ($page === 'forms::forgot-password' || $page === 'forms::reset-expired'): ?>
         <p><a href="/reset-password?token=demo-reset-token">Open a working demo reset link</a></p>
     <?php endif; ?>
+    <p><a href="https://practical-code.dev/forms/<?= $chapter ?>/">Read how this form is built</a></p>
 </aside>

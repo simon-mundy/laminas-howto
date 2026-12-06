@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\Forms\Login;
+namespace App\Forms\Login;
 
+use App\Forms\Csrf\AbstractCsrfProtectedForm;
 use Laminas\Filter\StringTrim;
 use Laminas\Form\Element\Checkbox;
 use Laminas\Form\Element\Email;
@@ -12,7 +13,6 @@ use Laminas\Form\Element\Submit;
 use Laminas\InputFilter\InputFilterProviderInterface;
 use Laminas\Validator\NotEmpty;
 use Override;
-use PracticalCode\Forms\Csrf\AbstractCsrfProtectedForm;
 
 /**
  * Collects sign-in details without judging the password

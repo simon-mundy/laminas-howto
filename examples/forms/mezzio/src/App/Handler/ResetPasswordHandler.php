@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Handler;
 
 use App\Csrf\MezzioCsrfGuard;
+use App\Forms\Password\ResetPasswordForm;
+use App\Forms\Password\ResetTokenLookupInterface;
 use Laminas\Diactoros\Response\HtmlResponse;
 use Laminas\Diactoros\Response\RedirectResponse;
 use Laminas\Form\FormElementManager;
@@ -14,8 +16,6 @@ use Mezzio\Flash\FlashMessageMiddleware;
 use Mezzio\Flash\FlashMessagesInterface;
 use Mezzio\Template\TemplateRendererInterface;
 use Override;
-use PracticalCode\Forms\Password\ResetPasswordForm;
-use PracticalCode\Forms\Password\ResetTokenLookupInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;

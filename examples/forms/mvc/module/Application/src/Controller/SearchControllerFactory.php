@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Application\Controller;
 
+use App\Forms\Search\ProductCatalogueInterface;
 use Laminas\Form\FormElementManager;
-use PracticalCode\Forms\Search\ProductCatalogueInterface;
 use Psr\Container\ContainerInterface;
 
 /** @api */

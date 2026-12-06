@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Application\Controller;
 
+use App\Forms\Search\ProductCatalogueInterface;
+use App\Forms\Search\ProductSearchForm;
 use Laminas\Form\FormElementManager;
 use Laminas\Http\Request;
 use Laminas\Http\Response;
 use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\Stdlib\Parameters;
 use Laminas\View\Model\ViewModel;
-use PracticalCode\Forms\Search\ProductCatalogueInterface;
-use PracticalCode\Forms\Search\ProductSearchForm;
 
 /** @api */
 final class SearchController extends AbstractActionController

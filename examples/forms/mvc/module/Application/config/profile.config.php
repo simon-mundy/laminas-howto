@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Application;
 
+use App\Forms\Profile\DemoProfileProvider;
+use App\Forms\Profile\ProfileForm;
+use App\Forms\Profile\ProfileFormFactory;
+use App\Forms\Profile\ProfileProviderInterface;
+use App\Forms\Register\DemoEmailAvailability;
+use App\Forms\Register\EmailAvailabilityInterface;
 use Laminas\Router\Http\Literal;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use PracticalCode\Forms\Profile\DemoProfileProvider;
-use PracticalCode\Forms\Profile\ProfileForm;
-use PracticalCode\Forms\Profile\ProfileFormFactory;
-use PracticalCode\Forms\Profile\ProfileProviderInterface;
-use PracticalCode\Forms\Register\DemoEmailAvailability;
-use PracticalCode\Forms\Register\EmailAvailabilityInterface;
 
 return [
     'router'          => [
@@ -47,8 +47,8 @@ return [
     ],
     'view_manager'    => [
         'template_map' => [
-            'forms::profile' => __DIR__ . '/../../../vendor/practical-code/forms-shared/templates/profile.phtml',
-            'forms::radios'  => __DIR__ . '/../../../vendor/practical-code/forms-shared/templates/radios.phtml',
+            'forms::profile' => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/profile.phtml',
+            'forms::radios'  => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/radios.phtml',
         ],
     ],
 ];

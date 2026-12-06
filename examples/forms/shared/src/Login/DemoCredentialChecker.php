@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\Forms\Login;
+namespace App\Forms\Login;
 
 use Override;
 use SensitiveParameter;

@@ -2,6 +2,8 @@
 
 You will build a search form for a list of products: a name, some categories, a stock filter and a sort order. It is sent with `GET`, so every search has its own address.
 
+**Try it:** [Mezzio](https://mezzio.practical-code.dev/search) · [laminas-mvc](https://mvc.practical-code.dev/search)
+
 **Assumes you have done** [chapter 0](00-setup.md) and [chapter 4](04-profile.md).
 
 === "Form"

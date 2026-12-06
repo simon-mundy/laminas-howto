@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Csrf;
 
+use App\Forms\Csrf\CsrfGuardInterface;
 use Mezzio\Csrf\CsrfGuardInterface as MezzioGuardInterface;
 use Override;
-use PracticalCode\Forms\Csrf\CsrfGuardInterface;
 use SensitiveParameter;
 
 /** @api */

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\Forms\Profile;
+namespace App\Forms\Profile;
 
-use PracticalCode\Forms\Register\EmailAvailabilityInterface;
+use App\Forms\Register\EmailAvailabilityInterface;
 use Psr\Container\ContainerInterface;
 
 /** @api */

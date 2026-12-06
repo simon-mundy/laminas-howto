@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App;
 
+use App\Forms\Register\DemoEmailAvailability;
+use App\Forms\Register\EmailAvailabilityInterface;
+use App\Forms\Register\RegisterForm;
+use App\Forms\Register\RegisterFormFactory;
 use App\Handler\RegisterHandler;
 use App\Handler\RegisterHandlerFactory;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use PracticalCode\Forms\Register\DemoEmailAvailability;
-use PracticalCode\Forms\Register\EmailAvailabilityInterface;
-use PracticalCode\Forms\Register\RegisterForm;
-use PracticalCode\Forms\Register\RegisterFormFactory;
 
 /** @api */
 final class RegisterConfigProvider

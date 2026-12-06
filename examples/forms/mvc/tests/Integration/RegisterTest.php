@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace ApplicationTest\Integration;
 
 use ApplicationTest\Trait\RunsApplicationTrait;
+use AppTest\Forms\TestAsset\AbstractRegisterScenarios;
 use Override;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use PracticalCode\FormsTest\TestAsset\AbstractRegisterScenarios;
 
 #[Group('integration')]
 #[Group('handler')]

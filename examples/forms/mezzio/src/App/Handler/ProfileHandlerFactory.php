@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Handler;
 
+use App\Forms\Profile\ProfileProviderInterface;
 use Laminas\Form\FormElementManager;
 use Mezzio\Template\TemplateRendererInterface;
-use PracticalCode\Forms\Profile\ProfileProviderInterface;
 use Psr\Container\ContainerInterface;
 
 /** @api */

@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace ApplicationTest\Integration;
 
 use ApplicationTest\Trait\RunsApplicationTrait;
+use AppTest\Forms\TestAsset\AbstractResetPasswordScenarios;
 use Override;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use PracticalCode\FormsTest\TestAsset\AbstractResetPasswordScenarios;
 
 #[Group('integration')]
 #[Group('handler')]

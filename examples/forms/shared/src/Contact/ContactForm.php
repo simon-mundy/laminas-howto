@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\Forms\Contact;
+namespace App\Forms\Contact;
 
+use App\Forms\Csrf\AbstractCsrfProtectedForm;
 use Laminas\Filter\StringTrim;
 use Laminas\Form\Element\Email;
 use Laminas\Form\Element\Submit;
@@ -13,7 +14,6 @@ use Laminas\InputFilter\InputFilterProviderInterface;
 use Laminas\Validator\NotEmpty;
 use Laminas\Validator\StringLength;
 use Override;
-use PracticalCode\Forms\Csrf\AbstractCsrfProtectedForm;
 
 /**
  * @api

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\FormsTest\TestAsset;
+namespace AppTest\Forms\TestAsset;
 
+use App\Forms\Login\LoginForm;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
-use PracticalCode\Forms\Login\LoginForm;
 use SensitiveParameter;
 
 /**

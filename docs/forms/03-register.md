@@ -2,6 +2,8 @@
 
 You will give a form a dependency, check a value against your data, compare two fields and require a ticked box.
 
+**Try it:** [Mezzio](https://mezzio.practical-code.dev/register) · [laminas-mvc](https://mvc.practical-code.dev/register)
+
 **Assumes you have done** [chapter 0](00-setup.md) and [chapter 2](02-login.md).
 
 === "Form"

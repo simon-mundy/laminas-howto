@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace AppTest\Integration;
 
+use AppTest\Forms\TestAsset\AbstractListInputScenarios;
 use AppTest\Trait\DispatchesRequestsTrait;
 use Override;
 use PHPUnit\Framework\Attributes\Group;
-use PracticalCode\FormsTest\TestAsset\AbstractListInputScenarios;
 
 #[Group('integration')]
 #[Group('handler')]

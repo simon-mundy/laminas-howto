@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Application\Controller;
 
+use App\Forms\Csrf\CsrfGuardInterface;
+use App\Forms\Profile\Profile;
+use App\Forms\Profile\ProfileForm;
+use App\Forms\Profile\ProfileProviderInterface;
 use Laminas\Form\FormElementManager;
 use Laminas\Http\Request;
 use Laminas\Http\Response;
@@ -11,10 +15,6 @@ use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\Mvc\Plugin\FlashMessenger\FlashMessenger;
 use Laminas\Stdlib\Parameters;
 use Laminas\View\Model\ViewModel;
-use PracticalCode\Forms\Csrf\CsrfGuardInterface;
-use PracticalCode\Forms\Profile\Profile;
-use PracticalCode\Forms\Profile\ProfileForm;
-use PracticalCode\Forms\Profile\ProfileProviderInterface;
 
 /** @api */
 final class ProfileController extends AbstractActionController

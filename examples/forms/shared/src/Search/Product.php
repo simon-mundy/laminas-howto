@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\Forms\Search;
+namespace App\Forms\Search;
 
 use function intdiv;
 use function sprintf;

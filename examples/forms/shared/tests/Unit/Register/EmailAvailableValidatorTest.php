@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\FormsTest\Unit\Register;
+namespace AppTest\Forms\Unit\Register;
 
+use App\Forms\Register\EmailAvailableValidator;
+use AppTest\Forms\TestAsset\SpyEmailAvailability;
 use Laminas\Validator\ValidatorInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use PracticalCode\Forms\Register\EmailAvailableValidator;
-use PracticalCode\FormsTest\TestAsset\SpyEmailAvailability;
 
 use function array_values;
 

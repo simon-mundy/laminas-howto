@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace PracticalCode\FormsTest\TestAsset;
+namespace AppTest\Forms\TestAsset;
 
+use App\Forms\Csrf\CsrfGuardInterface;
 use Override;
-use PracticalCode\Forms\Csrf\CsrfGuardInterface;
 use SensitiveParameter;
 
 use function hash_equals;
