@@ -69,6 +69,8 @@ The shared settings are set up here. Each later chapter then adds its own config
     --8<-- "examples/forms/mvc/module/Application/src/Module.php"
     ```
 
+**Starting from the Mezzio skeleton?** Merge these listings into the files it gave you, and do not replace them. In `config/pipeline.php`, add the session, flash and CSRF lines after `ErrorHandler` and leave the skeleton's other middleware, such as the URL helper, where it is. In `src/App/ConfigProvider.php`, add the `view_helper_config` and `session` settings, the `layout` name and the `forms` template path to what is already there. Point the `forms` path at the directory where you copied the templates, and leave out the `demo` path.
+
 **Tell laminas-view the page is HTML5.** The layout's `<!DOCTYPE html>` is not enough. Without the `doctype` setting, the view helpers write older markup, including `action=""` on forms, which HTML5 does not allow, and `required="required"`. Mezzio reads it from `view_helper_config`, and laminas-mvc from `view_manager`.
 
 In Mezzio the order matters: session first, then flash messages and CSRF. See [Set up sessions](../prerequisites/sessions.md).
