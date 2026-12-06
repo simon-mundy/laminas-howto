@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\Forms\Search;
+namespace PracticalCode\Forms\Search;
 
 use Override;
 

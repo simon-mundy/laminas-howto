@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Handler;
 
 use Laminas\Form\FormElementManager;
-use LaminasHowto\Forms\Password\ResetTokenLookupInterface;
 use Mezzio\Template\TemplateRendererInterface;
+use PracticalCode\Forms\Password\ResetTokenLookupInterface;
 use Psr\Container\ContainerInterface;
 
 /** @api */

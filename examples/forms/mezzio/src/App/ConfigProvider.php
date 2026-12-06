@@ -23,9 +23,9 @@ final class ConfigProvider
             'templates'          => [
                 'layout' => 'layout::default',
                 'paths'  => [
-                    'demo'   => [__DIR__ . '/../../vendor/laminas-howto/forms-shared/demo'],
+                    'demo'   => [__DIR__ . '/../../vendor/practical-code/forms-shared/demo'],
                     'error'  => [__DIR__ . '/../../templates/error'],
-                    'forms'  => [__DIR__ . '/../../vendor/laminas-howto/forms-shared/templates'],
+                    'forms'  => [__DIR__ . '/../../vendor/practical-code/forms-shared/templates'],
                     'layout' => [__DIR__ . '/../../templates/layout'],
                 ],
             ],

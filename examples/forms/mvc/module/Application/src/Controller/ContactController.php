@@ -11,8 +11,8 @@ use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\Mvc\Plugin\FlashMessenger\FlashMessenger;
 use Laminas\Stdlib\Parameters;
 use Laminas\View\Model\ViewModel;
-use LaminasHowto\Forms\Contact\ContactForm;
-use LaminasHowto\Forms\Csrf\CsrfGuardInterface;
+use PracticalCode\Forms\Contact\ContactForm;
+use PracticalCode\Forms\Csrf\CsrfGuardInterface;
 
 /** @api */
 final class ContactController extends AbstractActionController

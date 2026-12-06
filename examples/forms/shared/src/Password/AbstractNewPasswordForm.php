@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\Forms\Password;
+namespace PracticalCode\Forms\Password;
 
 use Laminas\Form\Element\Password;
-use LaminasHowto\Forms\Csrf\AbstractCsrfProtectedForm;
+use PracticalCode\Forms\Csrf\AbstractCsrfProtectedForm;
 
 use function sprintf;
 

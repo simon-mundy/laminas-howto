@@ -11,8 +11,8 @@ use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\Mvc\Plugin\FlashMessenger\FlashMessenger;
 use Laminas\Stdlib\Parameters;
 use Laminas\View\Model\ViewModel;
-use LaminasHowto\Forms\Csrf\CsrfGuardInterface;
-use LaminasHowto\Forms\Password\ForgotPasswordForm;
+use PracticalCode\Forms\Csrf\CsrfGuardInterface;
+use PracticalCode\Forms\Password\ForgotPasswordForm;
 
 /** @api */
 final class ForgotPasswordController extends AbstractActionController

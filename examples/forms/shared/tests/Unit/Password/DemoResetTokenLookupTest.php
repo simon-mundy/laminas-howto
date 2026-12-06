@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Unit\Password;
+namespace PracticalCode\FormsTest\Unit\Password;
 
-use LaminasHowto\Forms\Password\DemoResetTokenLookup;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use PracticalCode\Forms\Password\DemoResetTokenLookup;
 use SensitiveParameter;
 
 #[Group('unit')]

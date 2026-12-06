@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bfa2babf24bbcb347631738107da5379",
+    "content-hash": "b15fe4f501d94c963647c32b8100daed",
     "packages": [
         {
             "name": "brick/varexporter",
@@ -54,71 +54,6 @@
                 }
             ],
             "time": "2025-02-20T17:42:39+00:00"
-        },
-        {
-            "name": "laminas-howto/forms-shared",
-            "version": "dev-main",
-            "dist": {
-                "type": "path",
-                "url": "../shared",
-                "reference": "9fdde8dad7cdd71c8bf5a3267532871d2ddc556c"
-            },
-            "require": {
-                "laminas/laminas-filter": "^2.43",
-                "laminas/laminas-form": "^3.25",
-                "laminas/laminas-hydrator": "^4.16",
-                "laminas/laminas-inputfilter": "^2.36",
-                "laminas/laminas-uri": "^2.13",
-                "laminas/laminas-validator": "^2.65",
-                "php": "~8.4.0",
-                "psr/container": "^1.1 || ^2.0"
-            },
-            "require-dev": {
-                "laminas/laminas-i18n": "^2.33",
-                "laminas/laminas-servicemanager": "^3.25",
-                "laminas/laminas-view": "^2.44",
-                "peptolab/peptolab-qa-tools": "^0.2",
-                "phpunit/phpunit": "^13.5"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "LaminasHowto\\Forms\\": "src/"
-                }
-            },
-            "autoload-dev": {
-                "psr-4": {
-                    "LaminasHowto\\FormsTest\\": "tests/"
-                }
-            },
-            "scripts": {
-                "check": [
-                    "@cs-check",
-                    "@static-analysis",
-                    "@test"
-                ],
-                "cs-check": [
-                    "mago format --check",
-                    "mago lint"
-                ],
-                "cs-fix": [
-                    "mago format",
-                    "mago lint --fix"
-                ],
-                "static-analysis": [
-                    "mago analyze --minimum-fail-level warning"
-                ],
-                "test": [
-                    "phpunit"
-                ]
-            },
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "description": "Forms shared by the Mezzio and laminas-mvc examples",
-            "transport-options": {
-                "relative": true
-            }
         },
         {
             "name": "laminas/laminas-config",
@@ -1814,6 +1749,71 @@
                 "source": "https://github.com/nikic/PHP-Parser/tree/v5.10.0"
             },
             "time": "2026-11-28T17:47:43+00:00"
+        },
+        {
+            "name": "practical-code/forms-shared",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../shared",
+                "reference": "47cb8851312f08f6aaba120c17341295f2f1e4c2"
+            },
+            "require": {
+                "laminas/laminas-filter": "^2.43",
+                "laminas/laminas-form": "^3.25",
+                "laminas/laminas-hydrator": "^4.16",
+                "laminas/laminas-inputfilter": "^2.36",
+                "laminas/laminas-uri": "^2.13",
+                "laminas/laminas-validator": "^2.65",
+                "php": "~8.4.0",
+                "psr/container": "^1.1 || ^2.0"
+            },
+            "require-dev": {
+                "laminas/laminas-i18n": "^2.33",
+                "laminas/laminas-servicemanager": "^3.25",
+                "laminas/laminas-view": "^2.44",
+                "peptolab/peptolab-qa-tools": "^0.2",
+                "phpunit/phpunit": "^13.5"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "PracticalCode\\Forms\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "PracticalCode\\FormsTest\\": "tests/"
+                }
+            },
+            "scripts": {
+                "check": [
+                    "@cs-check",
+                    "@static-analysis",
+                    "@test"
+                ],
+                "cs-check": [
+                    "mago format --check",
+                    "mago lint"
+                ],
+                "cs-fix": [
+                    "mago format",
+                    "mago lint --fix"
+                ],
+                "static-analysis": [
+                    "mago analyze --minimum-fail-level warning"
+                ],
+                "test": [
+                    "phpunit"
+                ]
+            },
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "description": "Forms shared by the Mezzio and laminas-mvc examples",
+            "transport-options": {
+                "relative": true
+            }
         },
         {
             "name": "psr/container",
@@ -3964,7 +3964,7 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "laminas-howto/forms-shared": 20
+        "practical-code/forms-shared": 20
     },
     "prefer-stable": false,
     "prefer-lowest": false,

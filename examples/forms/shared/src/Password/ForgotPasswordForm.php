@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\Forms\Password;
+namespace PracticalCode\Forms\Password;
 
 use Laminas\Filter\StringTrim;
 use Laminas\Form\Element\Email;
 use Laminas\Form\Element\Submit;
 use Laminas\InputFilter\InputFilterProviderInterface;
-use LaminasHowto\Forms\Csrf\AbstractCsrfProtectedForm;
 use Override;
+use PracticalCode\Forms\Csrf\AbstractCsrfProtectedForm;
 
 /**
  * Asks where to send a password reset link

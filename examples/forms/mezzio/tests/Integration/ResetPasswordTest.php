@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace AppTest\Integration;
 
 use AppTest\Trait\DispatchesRequestsTrait;
-use LaminasHowto\FormsTest\TestAsset\AbstractResetPasswordScenarios;
 use Override;
 use PHPUnit\Framework\Attributes\Group;
+use PracticalCode\FormsTest\TestAsset\AbstractResetPasswordScenarios;
 
 #[Group('integration')]
 #[Group('handler')]

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Unit\Contact;
+namespace PracticalCode\FormsTest\Unit\Contact;
 
-use LaminasHowto\Forms\Contact\ContactForm;
-use LaminasHowto\FormsTest\TestAsset\FakeCsrfGuard;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use PracticalCode\Forms\Contact\ContactForm;
+use PracticalCode\FormsTest\TestAsset\FakeCsrfGuard;
 
 use function array_keys;
 use function array_values;

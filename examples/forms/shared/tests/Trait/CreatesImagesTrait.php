@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Trait;
+namespace PracticalCode\FormsTest\Trait;
 
 use function file_put_contents;
 use function max;

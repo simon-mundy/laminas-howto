@@ -11,12 +11,12 @@ use App\Handler\ForgotPasswordHandlerFactory;
 use App\Handler\ResetPasswordHandler;
 use App\Handler\ResetPasswordHandlerFactory;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use LaminasHowto\Forms\Login\CredentialCheckerInterface;
-use LaminasHowto\Forms\Login\DemoCredentialChecker;
-use LaminasHowto\Forms\Password\DemoResetTokenLookup;
-use LaminasHowto\Forms\Password\ResetTokenLookupInterface;
-use LaminasHowto\Forms\Profile\DemoProfileProvider;
-use LaminasHowto\Forms\Profile\ProfileProviderInterface;
+use PracticalCode\Forms\Login\CredentialCheckerInterface;
+use PracticalCode\Forms\Login\DemoCredentialChecker;
+use PracticalCode\Forms\Password\DemoResetTokenLookup;
+use PracticalCode\Forms\Password\ResetTokenLookupInterface;
+use PracticalCode\Forms\Profile\DemoProfileProvider;
+use PracticalCode\Forms\Profile\ProfileProviderInterface;
 
 /** @api */
 final class PasswordConfigProvider

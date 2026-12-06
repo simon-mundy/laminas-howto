@@ -12,9 +12,9 @@ use Laminas\Mvc\Controller\Plugin\Params;
 use Laminas\Mvc\Plugin\FlashMessenger\FlashMessenger;
 use Laminas\Stdlib\Parameters;
 use Laminas\View\Model\ViewModel;
-use LaminasHowto\Forms\Csrf\CsrfGuardInterface;
-use LaminasHowto\Forms\Password\ResetPasswordForm;
-use LaminasHowto\Forms\Password\ResetTokenLookupInterface;
+use PracticalCode\Forms\Csrf\CsrfGuardInterface;
+use PracticalCode\Forms\Password\ResetPasswordForm;
+use PracticalCode\Forms\Password\ResetTokenLookupInterface;
 
 use function is_string;
 

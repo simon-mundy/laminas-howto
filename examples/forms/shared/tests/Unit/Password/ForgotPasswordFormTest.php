@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Unit\Password;
+namespace PracticalCode\FormsTest\Unit\Password;
 
-use LaminasHowto\Forms\Password\ForgotPasswordForm;
-use LaminasHowto\FormsTest\TestAsset\FakeCsrfGuard;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use PracticalCode\Forms\Password\ForgotPasswordForm;
+use PracticalCode\FormsTest\TestAsset\FakeCsrfGuard;
 
 use function array_values;
 

@@ -7,12 +7,12 @@ namespace App;
 use App\Handler\ProfileHandler;
 use App\Handler\ProfileHandlerFactory;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use LaminasHowto\Forms\Profile\DemoProfileProvider;
-use LaminasHowto\Forms\Profile\ProfileForm;
-use LaminasHowto\Forms\Profile\ProfileFormFactory;
-use LaminasHowto\Forms\Profile\ProfileProviderInterface;
-use LaminasHowto\Forms\Register\DemoEmailAvailability;
-use LaminasHowto\Forms\Register\EmailAvailabilityInterface;
+use PracticalCode\Forms\Profile\DemoProfileProvider;
+use PracticalCode\Forms\Profile\ProfileForm;
+use PracticalCode\Forms\Profile\ProfileFormFactory;
+use PracticalCode\Forms\Profile\ProfileProviderInterface;
+use PracticalCode\Forms\Register\DemoEmailAvailability;
+use PracticalCode\Forms\Register\EmailAvailabilityInterface;
 
 /** @api */
 final class ProfileConfigProvider

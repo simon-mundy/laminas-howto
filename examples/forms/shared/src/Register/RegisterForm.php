@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\Forms\Register;
+namespace PracticalCode\Forms\Register;
 
 use Laminas\Filter\StringTrim;
 use Laminas\Form\Element\Checkbox;
@@ -14,9 +14,9 @@ use Laminas\Validator\AbstractValidator;
 use Laminas\Validator\InArray;
 use Laminas\Validator\NotEmpty;
 use Laminas\Validator\StringLength;
-use LaminasHowto\Forms\Password\AbstractNewPasswordForm;
 use LogicException;
 use Override;
+use PracticalCode\Forms\Password\AbstractNewPasswordForm;
 
 /**
  * Collects the details for a new account

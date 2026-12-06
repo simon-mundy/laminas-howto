@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Integration\Contact;
+namespace PracticalCode\FormsTest\Integration\Contact;
 
 use Laminas\Form\ConfigProvider;
 use Laminas\ServiceManager\ServiceManager;
 use Laminas\View\HelperPluginManager;
 use Laminas\View\Renderer\PhpRenderer;
 use Laminas\View\Resolver\TemplatePathStack;
-use LaminasHowto\Forms\Contact\ContactForm;
-use LaminasHowto\FormsTest\TestAsset\FakeCsrfGuard;
 use Override;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use PracticalCode\Forms\Contact\ContactForm;
+use PracticalCode\FormsTest\TestAsset\FakeCsrfGuard;
 
 #[Group('integration')]
 final class ContactFormRowTemplateTest extends TestCase

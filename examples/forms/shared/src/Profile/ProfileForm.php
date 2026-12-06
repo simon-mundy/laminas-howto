@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\Forms\Profile;
+namespace PracticalCode\Forms\Profile;
 
 use Laminas\Filter\StringTrim;
 use Laminas\Filter\ToNull;
@@ -19,11 +19,11 @@ use Laminas\Validator\AbstractValidator;
 use Laminas\Validator\NotEmpty;
 use Laminas\Validator\Regex;
 use Laminas\Validator\StringLength;
-use LaminasHowto\Forms\Csrf\AbstractCsrfProtectedForm;
-use LaminasHowto\Forms\Register\EmailAvailabilityInterface;
-use LaminasHowto\Forms\Register\EmailAvailableValidator;
 use LogicException;
 use Override;
+use PracticalCode\Forms\Csrf\AbstractCsrfProtectedForm;
+use PracticalCode\Forms\Register\EmailAvailabilityInterface;
+use PracticalCode\Forms\Register\EmailAvailableValidator;
 
 /**
  * Edits a Profile object. Bind one before validating

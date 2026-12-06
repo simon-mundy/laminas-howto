@@ -1,5 +1,5 @@
 {
-    "name": "laminas-howto/forms-shared",
+    "name": "practical-code/forms-shared",
     "description": "Forms shared by the Mezzio and laminas-mvc examples",
     "license": "BSD-3-Clause",
     "type": "library",
@@ -22,12 +22,12 @@
     },
     "autoload": {
         "psr-4": {
-            "LaminasHowto\\Forms\\": "src/"
+            "PracticalCode\\Forms\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "LaminasHowto\\FormsTest\\": "tests/"
+            "PracticalCode\\FormsTest\\": "tests/"
         }
     },
     "scripts": {

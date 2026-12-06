@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Unit\Profile;
+namespace PracticalCode\FormsTest\Unit\Profile;
 
-use LaminasHowto\Forms\Profile\DemoProfileProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use PracticalCode\Forms\Profile\DemoProfileProvider;
 
 #[Group('unit')]
 final class DemoProfileProviderTest extends TestCase

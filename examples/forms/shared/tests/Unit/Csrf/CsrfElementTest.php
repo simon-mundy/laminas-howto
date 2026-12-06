@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Unit\Csrf;
+namespace PracticalCode\FormsTest\Unit\Csrf;
 
-use LaminasHowto\Forms\Csrf\CsrfElement;
-use LaminasHowto\FormsTest\TestAsset\FakeCsrfGuard;
 use LogicException;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use PracticalCode\Forms\Csrf\CsrfElement;
+use PracticalCode\FormsTest\TestAsset\FakeCsrfGuard;
 
 #[Group('unit')]
 final class CsrfElementTest extends TestCase

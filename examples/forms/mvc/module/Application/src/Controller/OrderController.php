@@ -11,10 +11,10 @@ use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\Mvc\Plugin\FlashMessenger\FlashMessenger;
 use Laminas\Stdlib\Parameters;
 use Laminas\View\Model\ViewModel;
-use LaminasHowto\Forms\Csrf\CsrfGuardInterface;
-use LaminasHowto\Forms\Order\Order;
-use LaminasHowto\Forms\Order\OrderForm;
-use LaminasHowto\Forms\Order\OrderProviderInterface;
+use PracticalCode\Forms\Csrf\CsrfGuardInterface;
+use PracticalCode\Forms\Order\Order;
+use PracticalCode\Forms\Order\OrderForm;
+use PracticalCode\Forms\Order\OrderProviderInterface;
 
 /** @api */
 final class OrderController extends AbstractActionController

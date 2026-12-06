@@ -6,8 +6,8 @@ namespace Application;
 
 use Laminas\Router\Http\Literal;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use LaminasHowto\Forms\Order\DemoOrderProvider;
-use LaminasHowto\Forms\Order\OrderProviderInterface;
+use PracticalCode\Forms\Order\DemoOrderProvider;
+use PracticalCode\Forms\Order\OrderProviderInterface;
 
 return [
     'router'          => [
@@ -36,7 +36,7 @@ return [
     ],
     'view_manager'    => [
         'template_map' => [
-            'forms::order' => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/order.phtml',
+            'forms::order' => __DIR__ . '/../../../vendor/practical-code/forms-shared/templates/order.phtml',
         ],
     ],
 ];

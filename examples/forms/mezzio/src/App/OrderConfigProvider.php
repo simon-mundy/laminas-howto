@@ -7,8 +7,8 @@ namespace App;
 use App\Handler\OrderHandler;
 use App\Handler\OrderHandlerFactory;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use LaminasHowto\Forms\Order\DemoOrderProvider;
-use LaminasHowto\Forms\Order\OrderProviderInterface;
+use PracticalCode\Forms\Order\DemoOrderProvider;
+use PracticalCode\Forms\Order\OrderProviderInterface;
 
 /** @api */
 final class OrderConfigProvider

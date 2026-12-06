@@ -1,6 +1,8 @@
-# Laminas How-To
+# Practical Code
 
 Tested, accessible examples for Laminas and Mezzio. The first topic is forms.
+
+An independent project, not affiliated with the Laminas Project.
 
 | Path | Contents |
 |---|---|

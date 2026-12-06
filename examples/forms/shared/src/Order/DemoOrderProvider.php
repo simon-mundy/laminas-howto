@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\Forms\Order;
+namespace PracticalCode\Forms\Order;
 
 use Override;
 
