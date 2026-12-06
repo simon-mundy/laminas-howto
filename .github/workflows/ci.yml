@@ -85,6 +85,22 @@ jobs:
           composer config allow-plugins.laminas/laminas-component-installer false
           bash "$GITHUB_WORKSPACE/examples/forms/${{ matrix.project }}/bin/install.sh" --no-interaction --no-progress
 
+  container:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build --tag demos .
+      - run: docker run --detach --name demos --publish 8080:8080 --env APP_DOMAIN=example.test demos
+      - run: |
+          sleep 5
+          for host in mezzio mvc; do
+              curl --fail --silent --show-error --header "Host: $host.example.test" http://localhost:8080/contact | grep --quiet '<form'
+              curl --silent --dump-header - --output /dev/null --header "Host: $host.example.test" http://localhost:8080/contact | grep --ignore-case 'set-cookie' | grep --ignore-case --quiet 'secure'
+          done
+          curl --fail --silent http://localhost:8080/up
+      - if: failure()
+        run: docker logs demos
+
   docs:
     runs-on: ubuntu-24.04
     steps:

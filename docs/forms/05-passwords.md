@@ -2,6 +2,8 @@
 
 You will build the three password pages, reusing the password rules from registration, and handle a link that carries a secret.
 
+**Try it:** [Mezzio](https://mezzio.practical-code.dev/forgot-password) · [laminas-mvc](https://mvc.practical-code.dev/forgot-password)
+
 **Assumes you have done** [chapter 0](00-setup.md), [chapter 2](02-login.md) and [chapter 3](03-register.md).
 
 | Page | Address | Who uses it |

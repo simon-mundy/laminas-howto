@@ -2,6 +2,8 @@
 
 You will build a form that takes a new profile photo, checks what is really in the file, and explains any problem.
 
+**Try it:** [Mezzio](https://mezzio.practical-code.dev/avatar) · [laminas-mvc](https://mvc.practical-code.dev/avatar)
+
 **Assumes you have done** [chapter 0](00-setup.md). PHP needs the `fileinfo` extension.
 
 === "Form"

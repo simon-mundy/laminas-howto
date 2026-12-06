@@ -1,0 +1,10 @@
+.git
+.github
+site
+docs
+e2e
+**/vendor
+**/node_modules
+**/.phpunit.cache
+**/tests
+examples/forms/assets
