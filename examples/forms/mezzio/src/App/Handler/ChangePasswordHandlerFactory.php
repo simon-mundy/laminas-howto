@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Handler;
 
 use Laminas\Form\FormElementManager;
-use LaminasHowto\Forms\Login\CredentialCheckerInterface;
-use LaminasHowto\Forms\Profile\ProfileProviderInterface;
 use Mezzio\Template\TemplateRendererInterface;
+use PracticalCode\Forms\Login\CredentialCheckerInterface;
+use PracticalCode\Forms\Profile\ProfileProviderInterface;
 use Psr\Container\ContainerInterface;
 
 /** @api */

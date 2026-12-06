@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Unit\Csrf;
+namespace PracticalCode\FormsTest\Unit\Csrf;
 
 use ArrayIterator;
 use Laminas\Form\Element;
@@ -18,13 +18,13 @@ use Laminas\Form\Element\Submit;
 use Laminas\Form\Element\Text;
 use Laminas\Form\ElementInterface;
 use Laminas\Form\Fieldset;
-use LaminasHowto\FormsTest\TestAsset\FakeCsrfGuard;
-use LaminasHowto\FormsTest\TestAsset\UninitialisedForm;
 use LogicException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use PracticalCode\FormsTest\TestAsset\FakeCsrfGuard;
+use PracticalCode\FormsTest\TestAsset\UninitialisedForm;
 
 #[Group('unit')]
 final class AbstractCsrfProtectedFormTest extends TestCase

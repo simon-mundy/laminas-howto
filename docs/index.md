@@ -1,6 +1,8 @@
-# Laminas How-To
+# Practical Code
 
 Practical examples for Laminas and Mezzio. Every PHP and template listing on this site is pulled from a file that the test suite runs.
+
+This is an independent project, not affiliated with the Laminas Project.
 
 Start with [Forms](forms/index.md).
 

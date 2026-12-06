@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Unit\Profile;
+namespace PracticalCode\FormsTest\Unit\Profile;
 
 use Laminas\Form\Element;
 use Laminas\Form\Element\Url;
-use LaminasHowto\Forms\Profile\Profile;
-use LaminasHowto\Forms\Profile\ProfileForm;
-use LaminasHowto\Forms\Register\EmailAvailableValidator;
-use LaminasHowto\FormsTest\TestAsset\FakeCsrfGuard;
-use LaminasHowto\FormsTest\TestAsset\SpyEmailAvailability;
 use LogicException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use PracticalCode\Forms\Profile\Profile;
+use PracticalCode\Forms\Profile\ProfileForm;
+use PracticalCode\Forms\Register\EmailAvailableValidator;
+use PracticalCode\FormsTest\TestAsset\FakeCsrfGuard;
+use PracticalCode\FormsTest\TestAsset\SpyEmailAvailability;
 
 use function array_keys;
 use function array_values;

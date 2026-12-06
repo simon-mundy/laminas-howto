@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\Forms\Order;
+namespace PracticalCode\Forms\Order;
 
 use Laminas\Filter\StringTrim;
 use Laminas\Form\Element\Collection;
@@ -14,9 +14,9 @@ use Laminas\InputFilter\InputFilterProviderInterface;
 use Laminas\Validator\Between;
 use Laminas\Validator\NotEmpty;
 use Laminas\Validator\StringLength;
-use LaminasHowto\Forms\Csrf\AbstractCsrfProtectedForm;
 use LogicException;
 use Override;
+use PracticalCode\Forms\Csrf\AbstractCsrfProtectedForm;
 use Traversable;
 
 use function array_key_exists;

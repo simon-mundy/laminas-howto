@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace ApplicationTest\Integration;
 
 use ApplicationTest\Trait\RunsApplicationTrait;
-use LaminasHowto\FormsTest\TestAsset\AbstractListInputScenarios;
 use Override;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use PracticalCode\FormsTest\TestAsset\AbstractListInputScenarios;
 
 #[Group('integration')]
 #[Group('handler')]

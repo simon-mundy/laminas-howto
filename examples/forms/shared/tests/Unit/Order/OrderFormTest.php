@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Unit\Order;
+namespace PracticalCode\FormsTest\Unit\Order;
 
 use ArrayIterator;
 use Laminas\Form\Element;
 use Laminas\Form\Element\Collection;
 use Laminas\Form\Fieldset;
-use LaminasHowto\Forms\Order\Line;
-use LaminasHowto\Forms\Order\LineFieldset;
-use LaminasHowto\Forms\Order\Order;
-use LaminasHowto\Forms\Order\OrderForm;
-use LaminasHowto\FormsTest\TestAsset\FakeCsrfGuard;
 use LogicException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use PracticalCode\Forms\Order\Line;
+use PracticalCode\Forms\Order\LineFieldset;
+use PracticalCode\Forms\Order\Order;
+use PracticalCode\Forms\Order\OrderForm;
+use PracticalCode\FormsTest\TestAsset\FakeCsrfGuard;
 
 use function array_fill;
 use function array_map;

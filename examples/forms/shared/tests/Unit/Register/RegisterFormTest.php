@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Unit\Register;
+namespace PracticalCode\FormsTest\Unit\Register;
 
 use Laminas\Form\Element;
-use LaminasHowto\Forms\Register\EmailAvailableValidator;
-use LaminasHowto\Forms\Register\RegisterForm;
-use LaminasHowto\FormsTest\TestAsset\FakeCsrfGuard;
-use LaminasHowto\FormsTest\TestAsset\SpyEmailAvailability;
 use LogicException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use PracticalCode\Forms\Register\EmailAvailableValidator;
+use PracticalCode\Forms\Register\RegisterForm;
+use PracticalCode\FormsTest\TestAsset\FakeCsrfGuard;
+use PracticalCode\FormsTest\TestAsset\SpyEmailAvailability;
 use SensitiveParameter;
 
 use function array_values;

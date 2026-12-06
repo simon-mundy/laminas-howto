@@ -11,10 +11,10 @@ use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\Mvc\Plugin\FlashMessenger\FlashMessenger;
 use Laminas\Stdlib\Parameters;
 use Laminas\View\Model\ViewModel;
-use LaminasHowto\Forms\Csrf\CsrfGuardInterface;
-use LaminasHowto\Forms\Profile\Profile;
-use LaminasHowto\Forms\Profile\ProfileForm;
-use LaminasHowto\Forms\Profile\ProfileProviderInterface;
+use PracticalCode\Forms\Csrf\CsrfGuardInterface;
+use PracticalCode\Forms\Profile\Profile;
+use PracticalCode\Forms\Profile\ProfileForm;
+use PracticalCode\Forms\Profile\ProfileProviderInterface;
 
 /** @api */
 final class ProfileController extends AbstractActionController

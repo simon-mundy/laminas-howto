@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Unit\Profile;
+namespace PracticalCode\FormsTest\Unit\Profile;
 
-use LaminasHowto\Forms\Profile\ProfileFormFactory;
-use LaminasHowto\Forms\Register\EmailAvailabilityInterface;
-use LaminasHowto\FormsTest\TestAsset\FakeCsrfGuard;
-use LaminasHowto\FormsTest\TestAsset\SpyEmailAvailability;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use PracticalCode\Forms\Profile\ProfileFormFactory;
+use PracticalCode\Forms\Register\EmailAvailabilityInterface;
+use PracticalCode\FormsTest\TestAsset\FakeCsrfGuard;
+use PracticalCode\FormsTest\TestAsset\SpyEmailAvailability;
 use Psr\Container\ContainerInterface;
 
 #[Group('unit')]

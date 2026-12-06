@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace AppTest\Integration;
 
 use AppTest\Trait\DispatchesRequestsTrait;
-use LaminasHowto\FormsTest\TestAsset\AbstractListInputScenarios;
 use Override;
 use PHPUnit\Framework\Attributes\Group;
+use PracticalCode\FormsTest\TestAsset\AbstractListInputScenarios;
 
 #[Group('integration')]
 #[Group('handler')]

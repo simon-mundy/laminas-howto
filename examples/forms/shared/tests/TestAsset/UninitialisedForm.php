@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\TestAsset;
+namespace PracticalCode\FormsTest\TestAsset;
 
-use LaminasHowto\Forms\Csrf\AbstractCsrfProtectedForm;
+use PracticalCode\Forms\Csrf\AbstractCsrfProtectedForm;
 
 final class UninitialisedForm extends AbstractCsrfProtectedForm {}

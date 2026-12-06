@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Unit\Order;
+namespace PracticalCode\FormsTest\Unit\Order;
 
-use LaminasHowto\Forms\Order\SubmittedLines;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use PracticalCode\Forms\Order\SubmittedLines;
 
 use function array_fill;
 use function array_keys;

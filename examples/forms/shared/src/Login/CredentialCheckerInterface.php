@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\Forms\Login;
+namespace PracticalCode\Forms\Login;
 
 use SensitiveParameter;
 

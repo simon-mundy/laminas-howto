@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\Forms\Csrf;
+namespace PracticalCode\Forms\Csrf;
 
 use SensitiveParameter;
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\Forms\Password;
+namespace PracticalCode\Forms\Password;
 
 use Laminas\Form\Element\Password;
 use Laminas\Form\Element\Submit;

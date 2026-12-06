@@ -1,5 +1,5 @@
 {
-    "name": "laminas-howto-e2e",
+    "name": "practical-code-e2e",
     "private": true,
     "scripts": {
         "test": "playwright test"

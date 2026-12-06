@@ -6,10 +6,10 @@ namespace Application;
 
 use Laminas\Router\Http\Literal;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use LaminasHowto\Forms\Register\DemoEmailAvailability;
-use LaminasHowto\Forms\Register\EmailAvailabilityInterface;
-use LaminasHowto\Forms\Register\RegisterForm;
-use LaminasHowto\Forms\Register\RegisterFormFactory;
+use PracticalCode\Forms\Register\DemoEmailAvailability;
+use PracticalCode\Forms\Register\EmailAvailabilityInterface;
+use PracticalCode\Forms\Register\RegisterForm;
+use PracticalCode\Forms\Register\RegisterFormFactory;
 
 return [
     'router'          => [
@@ -44,7 +44,7 @@ return [
     ],
     'view_manager'  => [
         'template_map' => [
-            'forms::register' => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/register.phtml',
+            'forms::register' => __DIR__ . '/../../../vendor/practical-code/forms-shared/templates/register.phtml',
         ],
     ],
 ];

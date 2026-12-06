@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Unit\Order;
+namespace PracticalCode\FormsTest\Unit\Order;
 
 use Laminas\Form\Element\Collection;
 use Laminas\Form\Form;
 use Laminas\Hydrator\ReflectionHydrator;
-use LaminasHowto\Forms\Order\Line;
-use LaminasHowto\Forms\Order\LineFieldset;
-use LaminasHowto\Forms\Order\Order;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use PracticalCode\Forms\Order\Line;
+use PracticalCode\Forms\Order\LineFieldset;
+use PracticalCode\Forms\Order\Order;
 use TypeError;
 
 /**

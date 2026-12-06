@@ -7,8 +7,8 @@ namespace App;
 use App\Handler\LoginHandler;
 use App\Handler\LoginHandlerFactory;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use LaminasHowto\Forms\Login\CredentialCheckerInterface;
-use LaminasHowto\Forms\Login\DemoCredentialChecker;
+use PracticalCode\Forms\Login\CredentialCheckerInterface;
+use PracticalCode\Forms\Login\DemoCredentialChecker;
 
 /** @api */
 final class LoginConfigProvider

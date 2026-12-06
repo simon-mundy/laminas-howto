@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Application\Controller;
 
 use Laminas\Form\FormElementManager;
-use LaminasHowto\Forms\Csrf\CsrfGuardInterface;
+use PracticalCode\Forms\Csrf\CsrfGuardInterface;
 use Psr\Container\ContainerInterface;
 
 /** @api */

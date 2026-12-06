@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\Forms\Profile;
+namespace PracticalCode\Forms\Profile;
 
-use LaminasHowto\Forms\Register\EmailAvailabilityInterface;
+use PracticalCode\Forms\Register\EmailAvailabilityInterface;
 use Psr\Container\ContainerInterface;
 
 /** @api */

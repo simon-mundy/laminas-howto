@@ -6,10 +6,10 @@ namespace App\Handler;
 
 use Laminas\Diactoros\Response\HtmlResponse;
 use Laminas\Form\FormElementManager;
-use LaminasHowto\Forms\Search\ProductCatalogueInterface;
-use LaminasHowto\Forms\Search\ProductSearchForm;
 use Mezzio\Template\TemplateRendererInterface;
 use Override;
+use PracticalCode\Forms\Search\ProductCatalogueInterface;
+use PracticalCode\Forms\Search\ProductSearchForm;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;

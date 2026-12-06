@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Unit\Order;
+namespace PracticalCode\FormsTest\Unit\Order;
 
-use LaminasHowto\Forms\Order\Line;
-use LaminasHowto\Forms\Order\Order;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use PracticalCode\Forms\Order\Line;
+use PracticalCode\Forms\Order\Order;
 
 #[Group('unit')]
 final class OrderTest extends TestCase

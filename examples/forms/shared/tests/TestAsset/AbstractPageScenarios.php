@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\TestAsset;
+namespace PracticalCode\FormsTest\TestAsset;
 
 use Dom\Element;
 use Dom\HTMLDocument;

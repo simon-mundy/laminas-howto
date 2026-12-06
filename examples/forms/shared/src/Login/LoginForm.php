@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\Forms\Login;
+namespace PracticalCode\Forms\Login;
 
 use Laminas\Filter\StringTrim;
 use Laminas\Form\Element\Checkbox;
@@ -11,8 +11,8 @@ use Laminas\Form\Element\Password;
 use Laminas\Form\Element\Submit;
 use Laminas\InputFilter\InputFilterProviderInterface;
 use Laminas\Validator\NotEmpty;
-use LaminasHowto\Forms\Csrf\AbstractCsrfProtectedForm;
 use Override;
+use PracticalCode\Forms\Csrf\AbstractCsrfProtectedForm;
 
 /**
  * Collects sign-in details without judging the password

@@ -11,8 +11,8 @@ use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\Mvc\Plugin\FlashMessenger\FlashMessenger;
 use Laminas\Stdlib\Parameters;
 use Laminas\View\Model\ViewModel;
-use LaminasHowto\Forms\Avatar\AvatarForm;
-use LaminasHowto\Forms\Csrf\CsrfGuardInterface;
+use PracticalCode\Forms\Avatar\AvatarForm;
+use PracticalCode\Forms\Csrf\CsrfGuardInterface;
 
 /** @api */
 final class AvatarController extends AbstractActionController

@@ -7,8 +7,8 @@ namespace App;
 use App\Handler\SearchHandler;
 use App\Handler\SearchHandlerFactory;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use LaminasHowto\Forms\Search\DemoProductCatalogue;
-use LaminasHowto\Forms\Search\ProductCatalogueInterface;
+use PracticalCode\Forms\Search\DemoProductCatalogue;
+use PracticalCode\Forms\Search\ProductCatalogueInterface;
 
 /** @api */
 final class SearchConfigProvider

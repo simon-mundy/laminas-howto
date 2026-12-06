@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Unit\Profile;
+namespace PracticalCode\FormsTest\Unit\Profile;
 
-use LaminasHowto\Forms\Profile\OwnAddressAvailability;
-use LaminasHowto\FormsTest\TestAsset\SpyEmailAvailability;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use PracticalCode\Forms\Profile\OwnAddressAvailability;
+use PracticalCode\FormsTest\TestAsset\SpyEmailAvailability;
 
 #[Group('unit')]
 final class OwnAddressAvailabilityTest extends TestCase

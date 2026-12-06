@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace AppTest\Integration;
 
 use AppTest\Trait\DispatchesRequestsTrait;
-use LaminasHowto\FormsTest\TestAsset\AbstractPageScenarios;
-use LaminasHowto\FormsTest\TestAsset\FakeUpload;
-use LaminasHowto\FormsTest\Trait\CreatesImagesTrait;
 use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
+use PracticalCode\FormsTest\TestAsset\AbstractPageScenarios;
+use PracticalCode\FormsTest\TestAsset\FakeUpload;
+use PracticalCode\FormsTest\Trait\CreatesImagesTrait;
 
 use const UPLOAD_ERR_OK;
 

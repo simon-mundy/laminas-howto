@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Application\Controller;
 
 use Laminas\Form\FormElementManager;
-use LaminasHowto\Forms\Csrf\CsrfGuardInterface;
-use LaminasHowto\Forms\Login\CredentialCheckerInterface;
+use PracticalCode\Forms\Csrf\CsrfGuardInterface;
+use PracticalCode\Forms\Login\CredentialCheckerInterface;
 use Psr\Container\ContainerInterface;
 
 /** @api */

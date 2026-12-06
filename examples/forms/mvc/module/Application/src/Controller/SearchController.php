@@ -10,8 +10,8 @@ use Laminas\Http\Response;
 use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\Stdlib\Parameters;
 use Laminas\View\Model\ViewModel;
-use LaminasHowto\Forms\Search\ProductCatalogueInterface;
-use LaminasHowto\Forms\Search\ProductSearchForm;
+use PracticalCode\Forms\Search\ProductCatalogueInterface;
+use PracticalCode\Forms\Search\ProductSearchForm;
 
 /** @api */
 final class SearchController extends AbstractActionController

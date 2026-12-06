@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Unit\Password;
+namespace PracticalCode\FormsTest\Unit\Password;
 
 use Laminas\InputFilter\InputFilterPluginManager;
 use Laminas\ServiceManager\ServiceManager;
-use LaminasHowto\Forms\Password\NewPasswordInputFilter;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use PracticalCode\Forms\Password\NewPasswordInputFilter;
 
 use function array_keys;
 

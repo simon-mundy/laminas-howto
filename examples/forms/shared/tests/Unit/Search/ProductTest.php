@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Unit\Search;
+namespace PracticalCode\FormsTest\Unit\Search;
 
-use LaminasHowto\Forms\Search\Product;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use PracticalCode\Forms\Search\Product;
 
 #[Group('unit')]
 final class ProductTest extends TestCase

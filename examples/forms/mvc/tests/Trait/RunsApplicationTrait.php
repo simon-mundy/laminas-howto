@@ -9,7 +9,7 @@ use Laminas\Http\Response;
 use Laminas\Mvc\Application;
 use Laminas\Session\Container;
 use Laminas\Stdlib\Parameters;
-use LaminasHowto\FormsTest\TestAsset\FakeUpload;
+use PracticalCode\FormsTest\TestAsset\FakeUpload;
 
 use function array_map;
 use function parse_str;

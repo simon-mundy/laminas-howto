@@ -28,8 +28,8 @@ The examples keep the forms in a separate package so that both applications can 
 
 | In this repository | In your application |
 |---|---|
-| `examples/forms/shared/src/` | Any PSR-4 autoloaded directory. Change the `LaminasHowto\Forms` namespace to your own |
-| `examples/forms/shared/templates/` | Your template directory. Change the `vendor/laminas-howto/forms-shared/templates` paths in the configuration to match |
+| `examples/forms/shared/src/` | Any PSR-4 autoloaded directory. Change the `PracticalCode\Forms` namespace to your own |
+| `examples/forms/shared/templates/` | Your template directory. Change the `vendor/practical-code/forms-shared/templates` paths in the configuration to match |
 
 Keep the template names, such as `forms::field` and `forms::error-summary`, which the templates and handlers use.
 

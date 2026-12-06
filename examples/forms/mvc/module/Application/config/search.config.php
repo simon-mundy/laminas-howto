@@ -6,8 +6,8 @@ namespace Application;
 
 use Laminas\Router\Http\Literal;
 use Laminas\ServiceManager\Factory\InvokableFactory;
-use LaminasHowto\Forms\Search\DemoProductCatalogue;
-use LaminasHowto\Forms\Search\ProductCatalogueInterface;
+use PracticalCode\Forms\Search\DemoProductCatalogue;
+use PracticalCode\Forms\Search\ProductCatalogueInterface;
 
 return [
     'router'          => [
@@ -36,9 +36,9 @@ return [
     ],
     'view_manager'    => [
         'template_map' => [
-            'forms::search'     => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/search.phtml',
-            'forms::checkbox'   => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/checkbox.phtml',
-            'forms::checkboxes' => __DIR__ . '/../../../vendor/laminas-howto/forms-shared/templates/checkboxes.phtml',
+            'forms::search'     => __DIR__ . '/../../../vendor/practical-code/forms-shared/templates/search.phtml',
+            'forms::checkbox'   => __DIR__ . '/../../../vendor/practical-code/forms-shared/templates/checkbox.phtml',
+            'forms::checkboxes' => __DIR__ . '/../../../vendor/practical-code/forms-shared/templates/checkboxes.phtml',
         ],
     ],
 ];

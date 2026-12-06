@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\Forms\Profile;
+namespace PracticalCode\Forms\Profile;
 
 /**
  * What a person can change about their own account

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\Forms\Register;
+namespace PracticalCode\Forms\Register;
 
 use Override;
 

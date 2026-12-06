@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace LaminasHowto\FormsTest\Unit\Login;
+namespace PracticalCode\FormsTest\Unit\Login;
 
-use LaminasHowto\Forms\Login\DemoCredentialChecker;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use PracticalCode\Forms\Login\DemoCredentialChecker;
 use SensitiveParameter;
 
 #[Group('unit')]
