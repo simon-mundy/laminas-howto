@@ -21,18 +21,19 @@ final readonly class SubmittedLines
     /**
      * @param non-empty-list<array{description: string, quantity: string, price: string}> $rows
      * @param int<0, max> $submitted How many lines were sent, which may be more than were kept
+     * @param positive-int|null $removed The number of the first line left out for removal, counting from one
      */
     private function __construct(
         public array $rows,
         public int $submitted,
-        public bool $removed,
+        public ?int $removed,
     ) {}
 
     /** @param positive-int $max */
     public static function from(mixed $lines, int $max): self
     {
         $rows    = [];
-        $removed = false;
+        $removed = null;
 
         /** @var mixed $line */
         foreach (is_array($lines) ? $lines : [] as $line) {
@@ -41,7 +42,7 @@ final readonly class SubmittedLines
             }
 
             if (array_key_exists('remove', $line)) {
-                $removed = true;
+                $removed ??= count($rows) + 1;
                 continue;
             }
 

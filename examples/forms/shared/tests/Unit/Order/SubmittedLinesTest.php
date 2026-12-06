@@ -32,6 +32,19 @@ final class SubmittedLinesTest extends TestCase
         ];
     }
 
+    /** @return array<string, array{list<mixed>, positive-int|null}> */
+    public static function removals(): array
+    {
+        $marked = [...self::LINE, 'remove' => '1'];
+
+        return [
+            'none'                 => [[self::LINE], null],
+            'a later line'         => [[self::LINE, $marked], 2],
+            'the first of several' => [[self::LINE, $marked, $marked], 2],
+            'after a non-line'     => [['zzz', self::LINE, $marked], 2],
+        ];
+    }
+
     #[Test]
     public function addsABlankLine(): void
     {
@@ -76,7 +89,7 @@ final class SubmittedLinesTest extends TestCase
     {
         $lines = SubmittedLines::from([[...self::LINE, 'remove' => '1'], self::LINE], 3);
 
-        static::assertSame([[self::LINE], true], [$lines->rows, $lines->removed]);
+        static::assertSame([[self::LINE], 1], [$lines->rows, $lines->removed]);
     }
 
     #[Test]
@@ -85,5 +98,13 @@ final class SubmittedLinesTest extends TestCase
         $lines = SubmittedLines::from([7 => self::LINE, '"><b>' => self::LINE], 3);
 
         static::assertSame([0, 1], array_keys($lines->rows));
+    }
+
+    /** @param list<mixed> $sent */
+    #[Test]
+    #[DataProvider('removals')]
+    public function numbersTheLineThatWasRemoved(array $sent, ?int $expected): void
+    {
+        static::assertSame($expected, SubmittedLines::from($sent, 3)->removed);
     }
 }

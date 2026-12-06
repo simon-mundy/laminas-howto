@@ -105,6 +105,7 @@ final class OrderFormTest extends TestCase
         $this->form->setData($this->input([self::LINE]));
 
         static::assertFalse($this->form->linesWereChanged());
+        static::assertNull($this->form->removedLine());
     }
 
     #[Test]
@@ -174,6 +175,8 @@ final class OrderFormTest extends TestCase
         static::assertTrue($this->form->linesWereChanged());
         static::assertSame('Ink', $this->form->lines()[0]->get('description')->getValue());
         static::assertTrue($this->form->get('add_line')->getAttribute('autofocus'));
+        static::assertSame(1, $this->form->removedLine());
+        static::assertSame('line-removed', $this->form->get('add_line')->getAttribute('aria-describedby'));
     }
 
     #[Test]

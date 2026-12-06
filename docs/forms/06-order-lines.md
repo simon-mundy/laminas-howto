@@ -118,6 +118,8 @@ You will edit an order that has any number of lines, using a fieldset repeated b
 
 **Keep your place.** After adding a line, focus moves to it. After removing one, focus moves to "Add another line", so keyboard users are not sent back to the top of the page.
 
+**Say what changed.** A removed line leaves no trace, and the lines after it are renumbered. A message says so, and `aria-describedby` makes it the description of the focused button, which screen readers can announce with it. A live region that is already there when the page loads may not be announced.
+
 **Money is not a float.** Prices stay as text, and totals are counted in cents. Quantity and price are text inputs with `inputmode`, which shows a numeric keyboard without the surprises of `type="number"`.
 
 ## Before you use this for real

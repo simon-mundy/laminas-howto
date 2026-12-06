@@ -44,7 +44,7 @@ final class RegisterFormTest extends TestCase
             'short password'  => ['password', str_repeat('a', 14), 'Your password must be at least 15 characters'],
             'short, 28 bytes' => ['password', str_repeat('é', 14), 'Your password must be at least 15 characters'],
             'long password'   => ['password', str_repeat('a', 129), 'Your password must be 128 characters or fewer'],
-            'no confirmation' => ['password_confirm', '', 'Type your password again'],
+            'no confirmation' => ['password_confirm', '', 'Enter your password again'],
             'mismatch'        => ['password_confirm', 'something else entirely', 'The passwords do not match'],
             'terms unticked'  => ['terms', '0', 'Agree to the terms to create an account'],
             'terms missing'   => ['terms', '', 'Agree to the terms to create an account'],

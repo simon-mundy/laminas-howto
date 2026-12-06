@@ -31,7 +31,7 @@ final class ResetPasswordFormTest extends TestCase
             'blank'          => ['', '', 'password', 'Enter a password'],
             'too short'      => ['short', 'short', 'password', 'Your password must be at least 15 characters'],
             'too long'       => [$long, $long, 'password', 'Your password must be 128 characters or fewer'],
-            'not repeated'   => ['a quite long new password', '', 'password_confirm', 'Type your password again'],
+            'not repeated'   => ['a quite long new password', '', 'password_confirm', 'Enter your password again'],
             'does not match' => [
                 'a quite long new password',
                 'another one',

@@ -41,6 +41,10 @@ $lines = $form->lines();
         </fieldset>
     <?php endforeach; ?>
 
+    <?php if ($form->removedLine() !== null): ?>
+        <p id="line-removed">Line <?= $form->removedLine() ?> was removed. Any lines after it have moved up.</p>
+    <?php endif; ?>
+
     <?php if (count($lines) < $form::MAX_LINES): ?>
         <p><?= $this->formElement($form->get('add_line')) ?></p>
     <?php endif; ?>

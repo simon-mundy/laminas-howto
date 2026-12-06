@@ -78,7 +78,7 @@ final class LineFieldset extends Fieldset implements InputFilterProviderInterfac
         $this->add([
             'name'       => 'price',
             'type'       => Text::class,
-            'options'    => ['label' => 'Unit price', 'hint' => 'For example, 12.50'],
+            'options'    => ['label' => 'Unit price', 'hint' => 'For example, 12.50.'],
             'attributes' => ['required' => true, 'inputmode' => 'decimal', 'maxlength' => 9],
         ]);
 

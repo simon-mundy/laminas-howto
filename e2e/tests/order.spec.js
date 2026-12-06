@@ -29,7 +29,10 @@ test('removing a line renumbers the rest and keeps a place to carry on', async (
 
     await expect(page.getByRole('group', { name: 'Line 1' }).getByLabel('Description')).toHaveValue('Desk lamp');
     await expect(page.getByRole('button', { name: /Remove line/ })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Add another line' })).toBeFocused();
+    const add = page.getByRole('button', { name: 'Add another line' });
+    await expect(add).toBeFocused();
+    await expect(add).toHaveAccessibleDescription('Line 1 was removed. Any lines after it have moved up.');
+    await expectNoViolations(page);
 });
 
 test('pressing Enter saves the order rather than removing a line', async ({ page }) => {

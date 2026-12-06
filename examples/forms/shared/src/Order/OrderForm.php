@@ -40,6 +40,9 @@ final class OrderForm extends AbstractCsrfProtectedForm implements InputFilterPr
 
     private bool $linesChanged = false;
 
+    /** @var positive-int|null */
+    private ?int $removedLine = null;
+
     #[Override]
     public function getInputFilterSpecification(): array
     {
@@ -157,6 +160,18 @@ final class OrderForm extends AbstractCsrfProtectedForm implements InputFilterPr
     }
 
     /**
+     * The number of the line the last data removed, so the page can say so
+     *
+     * Show the message in an element with the id "line-removed". It describes the "Add another line" button.
+     *
+     * @return positive-int|null
+     */
+    public function removedLine(): ?int
+    {
+        return $this->removedLine;
+    }
+
+    /**
      * @param iterable<mixed, mixed> $data
      * @throws LogicException If there is no line to move to.
      */
@@ -171,7 +186,8 @@ final class OrderForm extends AbstractCsrfProtectedForm implements InputFilterPr
             $lines = $lines->withBlankRow(self::MAX_LINES);
         }
 
-        $this->linesChanged = $add || $lines->removed;
+        $this->linesChanged = $add || null !== $lines->removed;
+        $this->removedLine  = $lines->removed;
 
         // The buttons keep their own labels
         unset($data['add_line'], $data['save']);
@@ -187,8 +203,9 @@ final class OrderForm extends AbstractCsrfProtectedForm implements InputFilterPr
             $this->focusLastLine();
         }
 
-        if ($lines->removed && ! $add) {
-            $this->get('add_line')->setAttribute('autofocus', true);
+        if (null !== $lines->removed && ! $add) {
+            // Describes the focused button, as a live region already on the page may not be announced
+            $this->get('add_line')->setAttribute('autofocus', true)->setAttribute('aria-describedby', 'line-removed');
         }
 
         return $this;

@@ -56,7 +56,7 @@ final class NewPasswordInputFilter extends InputFilter
             [
                 'required'   => true,
                 'validators' => [
-                    $this->notEmpty('Type your password again'),
+                    $this->notEmpty('Enter your password again'),
                     [
                         'name'    => Identical::class,
                         'options' => [

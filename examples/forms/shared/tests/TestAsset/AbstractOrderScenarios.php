@@ -134,6 +134,11 @@ abstract class AbstractOrderScenarios extends AbstractPageScenarios
         static::assertStringNotContainsString('line-2-description', $body);
         static::assertStringNotContainsString('Remove line', $body);
         static::assertTrue($this->element($body, '#add_line')->hasAttribute('autofocus'));
+        static::assertSame('line-removed', $this->attribute($body, '#add_line', 'aria-describedby'));
+        static::assertSame(
+            'Line 1 was removed. Any lines after it have moved up.',
+            $this->element($body, '#line-removed')->textContent,
+        );
     }
 
     #[Test]

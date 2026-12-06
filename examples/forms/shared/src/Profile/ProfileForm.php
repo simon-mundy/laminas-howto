@@ -153,7 +153,7 @@ final class ProfileForm extends AbstractCsrfProtectedForm implements InputFilter
         $this->add([
             'name'       => 'website',
             'type'       => Url::class,
-            'options'    => ['label' => 'Website (optional)', 'hint' => 'For example, https://example.com'],
+            'options'    => ['label' => 'Website (optional)', 'hint' => 'For example, https://example.com.'],
             'attributes' => ['id' => 'website', 'maxlength' => 2048, 'autocomplete' => 'url'],
         ]);
 
