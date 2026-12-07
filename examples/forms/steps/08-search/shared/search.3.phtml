@@ -1,0 +1,67 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Forms\Search\ProductSearchForm;
+
+/**
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var ProductSearchForm $form
+ * @var list<App\Forms\Search\Product>|null $products Null when the search was not valid
+ * @var string $term The term that was searched for
+ */
+
+$form->prepare();
+$summary = 'Search products';
+
+if ($products !== null) {
+    $count = count($products);
+    $summary = match ($count) {
+        0 => 'No products found',
+        1 => '1 product found',
+        default => $count . ' products found',
+    };
+
+    if ($term !== '') {
+        $summary .= ' for “' . $term . '”';
+    }
+}
+
+// The title is the first thing read after a search, so it carries the result
+$this->headTitle($products === null ? 'Error: Search products' : $summary . ' - Search products', 'SET');
+?>
+<?= $this->partial('forms::error-summary', ['form' => $form]) ?>
+
+<h1>Search products</h1>
+
+<search>
+    <?= $this->form()->openTag($form) ?>
+        <?= $this->partial('forms::field', ['element' => $form->get('q')]) ?>
+        <?= $this->partial('forms::checkboxes', ['element' => $form->get('categories')]) ?>
+        <?= $this->partial('forms::checkbox', ['element' => $form->get('in_stock')]) ?>
+        <?= $this->partial('forms::field', ['element' => $form->get('sort')]) ?>
+        <?php // A named button would add itself to the address ?>
+        <input type="submit" value="Search">
+    <?= $this->form()->closeTag() ?>
+</search>
+
+<p><a href="/search">Clear the search</a></p>
+
+<?php if ($products !== null): ?>
+    <h2><?= $this->escapeHtml($summary) ?></h2>
+
+    <?php if ($products === []): ?>
+        <p>Try a shorter name, or remove some filters.</p>
+    <?php else: ?>
+        <ul class="results">
+            <?php foreach ($products as $product): ?>
+                <li>
+                    <?= $this->escapeHtml($product->name) ?>,
+                    <?= $this->escapeHtml(ProductSearchForm::CATEGORIES[$product->category] ?? $product->category) ?>,
+                    <?= $this->escapeHtml($product->price()) ?>,
+                    <?= $product->inStock ? 'in stock' : 'out of stock' ?>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+<?php endif; ?>

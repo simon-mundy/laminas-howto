@@ -6,27 +6,43 @@ You will create, filter, validate and render a form.
 
 **Assumes you can** [set up a Mezzio handler](../prerequisites/mezzio/handler.md) or [an MVC controller](../prerequisites/mvc/controller.md) and [register routes](../prerequisites/routes.md), and that you have done [chapter 0](00-setup.md).
 
-## Start with formRow
+You will build the form one step at a time. Each step shows the whole file, with new and changed lines highlighted.
 
-`formRow` renders a label, a field and its errors in one call, and is a good way to see a form working:
+## Show the form
 
-```php+html title="shared/templates/comparison/contact-form-row.phtml"
---8<-- "examples/forms/shared/templates/comparison/contact-form-row.phtml"
+### Step 1: Describe the fields
+
+`parent::init()` adds CSRF protection. Everything after it is yours.
+
+```php title="shared/src/Contact/ContactForm.php"
+--8<-- "examples/forms/steps/01-contact/shared/ContactForm.1.php"
 ```
 
-On its own it does not print the `hint` option, set `aria-invalid` or tie errors to their field with `aria-describedby`, and it puts the errors after the field. The [field partial](00-setup.md#accessible-field-and-error-templates) adds those, and the finished version below uses it.
+### Step 2: Write a template
 
-## The finished form
+`formRow` renders a label, a field and its errors in one call, and is a good way to see a form working.
 
-=== "Form"
+```php+html title="shared/templates/contact.phtml"
+--8<-- "examples/forms/steps/01-contact/shared/contact.1.phtml"
+```
 
-    ```php title="shared/src/Contact/ContactForm.php"
-    --8<-- "examples/forms/shared/src/Contact/ContactForm.php"
+### Step 3: Render it
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/ContactHandler.php"
+    --8<-- "examples/forms/steps/01-contact/mezzio/ContactHandler.1.php"
     ```
 
-=== "Setup"
+=== "laminas-mvc"
 
-    **Mezzio**
+    ```php title="mvc/module/Application/src/Controller/ContactController.php"
+    --8<-- "examples/forms/steps/01-contact/mvc/ContactController.1.php"
+    ```
+
+### Step 4: Connect the route
+
+=== "Mezzio"
 
     ```php title="mezzio/src/App/Handler/ContactHandlerFactory.php"
     --8<-- "examples/forms/mezzio/src/App/Handler/ContactHandlerFactory.php"
@@ -36,41 +52,89 @@ On its own it does not print the `hint` option, set `aria-invalid` or tie errors
     --8<-- "examples/forms/mezzio/src/App/ContactConfigProvider.php"
     ```
 
-    Add the provider to `config/config.php`, and register the route:
-
     ```php title="mezzio/config/routes/contact.php"
     --8<-- "examples/forms/mezzio/config/routes/contact.php"
     ```
 
-    **laminas-mvc**
+=== "laminas-mvc"
 
     ```php title="mvc/module/Application/src/Controller/ContactControllerFactory.php"
     --8<-- "examples/forms/mvc/module/Application/src/Controller/ContactControllerFactory.php"
     ```
 
-    Merge this file into your module configuration, as `Module` does in [chapter 0](00-setup.md):
-
     ```php title="mvc/module/Application/config/contact.config.php"
     --8<-- "examples/forms/mvc/module/Application/config/contact.config.php"
     ```
 
-=== "Template"
+In Mezzio, add the provider to `config/config.php`. In `laminas-mvc`, merge the file into your module configuration, as `Module` does in [chapter 0](00-setup.md).
 
-    ```php+html title="shared/templates/contact.phtml"
-    --8<-- "examples/forms/shared/templates/contact.phtml"
+Open `/contact` and the form appears.
+
+## Handle what is sent
+
+### Step 5: Trim and require
+
+Add an input filter. Every field is trimmed and must not be empty.
+
+```php title="shared/src/Contact/ContactForm.php" hl_lines="8 13 21 23-40"
+--8<-- "examples/forms/steps/01-contact/shared/ContactForm.2.php"
+```
+
+### Step 6: Validate the submission
+
+On `POST`, give the form the data and ask whether it is valid. If it is not, the page shows what is wrong.
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/ContactHandler.php" hl_lines="36-44"
+    --8<-- "examples/forms/steps/01-contact/mezzio/ContactHandler.2.php"
     ```
 
-=== "Handler (Mezzio)"
+=== "laminas-mvc"
 
-    ```php title="mezzio/src/App/Handler/ContactHandler.php"
-    --8<-- "examples/forms/mezzio/src/App/Handler/ContactHandler.php"
+    ```php title="mvc/module/Application/src/Controller/ContactController.php" hl_lines="10 12 28-39"
+    --8<-- "examples/forms/steps/01-contact/mvc/ContactController.2.php"
     ```
 
-=== "ContactController (MVC)"
+### Step 7: Accept the message
 
-    ```php title="mvc/module/Application/src/Controller/ContactController.php"
-    --8<-- "examples/forms/mvc/module/Application/src/Controller/ContactController.php"
+When the data is valid, do your work, leave a confirmation and redirect.
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/ContactHandler.php" hl_lines="10 14-15 35-36 47-50 55-56"
+    --8<-- "examples/forms/steps/01-contact/mezzio/ContactHandler.3.php"
     ```
+
+=== "laminas-mvc"
+
+    ```php title="mvc/module/Application/src/Controller/ContactController.php" hl_lines="11 13 25 32-33 41-44 49-50"
+    --8<-- "examples/forms/steps/01-contact/mvc/ContactController.3.php"
+    ```
+
+Then show the confirmation in the template:
+
+```php+html title="shared/templates/contact.phtml" hl_lines="8 16-18"
+--8<-- "examples/forms/steps/01-contact/shared/contact.2.phtml"
+```
+
+## Finish it
+
+### Step 8: Write helpful messages
+
+Add length limits, and say what to do in words people understand.
+
+```php title="shared/src/Contact/ContactForm.php" hl_lines="14-15 30-41 44-46 49-64 108-116"
+--8<-- "examples/forms/steps/01-contact/shared/ContactForm.3.php"
+```
+
+### Step 9: Make it accessible
+
+On its own, `formRow` does not print the `hint` option, set `aria-invalid` or tie errors to their field with `aria-describedby`, and it puts the errors after the field. Swap it for the [field partial](00-setup.md#accessible-field-and-error-templates), add the error summary, and mark the page title when something is wrong.
+
+```php+html title="shared/templates/contact.phtml" hl_lines="12 14 22 26-28"
+--8<-- "examples/forms/steps/01-contact/shared/contact.3.phtml"
+```
 
 ## How it works
 

@@ -6,49 +6,77 @@ You will edit an order that has any number of lines, using a fieldset repeated b
 
 **Assumes you have done** [chapter 0](00-setup.md) and [chapter 4](04-profile.md).
 
-=== "Form"
+You will build the form one step at a time. Where a file changes between steps, it is shown whole, with new and changed lines highlighted.
 
-    ```php title="shared/src/Order/OrderForm.php"
-    --8<-- "examples/forms/shared/src/Order/OrderForm.php"
+## Edit the lines of an order
+
+### Step 1: Describe what is being edited
+
+An order has a reference and a list of lines:
+
+```php title="shared/src/Order/Order.php"
+--8<-- "examples/forms/shared/src/Order/Order.php"
+```
+
+```php title="shared/src/Order/Line.php"
+--8<-- "examples/forms/shared/src/Order/Line.php"
+```
+
+The handler or controller asks for the order through a one-method interface:
+
+```php title="shared/src/Order/OrderProviderInterface.php"
+--8<-- "examples/forms/shared/src/Order/OrderProviderInterface.php"
+```
+
+```php title="shared/src/Order/DemoOrderProvider.php"
+--8<-- "examples/forms/shared/src/Order/DemoOrderProvider.php"
+```
+
+### Step 2: Describe one line, then the order
+
+A fieldset holds the fields of one line:
+
+```php title="shared/src/Order/LineFieldset.php"
+--8<-- "examples/forms/steps/06-order-lines/shared/LineFieldset.1.php"
+```
+
+A `Collection` repeats it. The form needs no factory: `FormElementManager` creates it, and the fieldset, and calls `init()`.
+
+```php title="shared/src/Order/OrderForm.php"
+--8<-- "examples/forms/steps/06-order-lines/shared/OrderForm.1.php"
+```
+
+### Step 3: Write the template
+
+```php+html title="shared/templates/order.phtml"
+--8<-- "examples/forms/steps/06-order-lines/shared/order.1.phtml"
+```
+
+The error summary from chapter 0 follows each fieldset down to its fields, and puts the fieldset's label in front of the message:
+
+```php+html title="shared/templates/error-summary.phtml"
+--8<-- "examples/forms/shared/templates/error-summary.phtml"
+```
+
+### Step 4: Handle the request
+
+Bind the order, as in [chapter 4](04-profile.md).
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/OrderHandler.php"
+    --8<-- "examples/forms/steps/06-order-lines/mezzio/OrderHandler.1.php"
     ```
 
-    The fieldset that is repeated:
+=== "laminas-mvc"
 
-    ```php title="shared/src/Order/LineFieldset.php"
-    --8<-- "examples/forms/shared/src/Order/LineFieldset.php"
+    ```php title="mvc/module/Application/src/Controller/OrderController.php"
+    --8<-- "examples/forms/steps/06-order-lines/mvc/OrderController.1.php"
     ```
 
-    A request can hold anything, so the submitted lines are tidied first:
+### Step 5: Connect the route
 
-    ```php title="shared/src/Order/SubmittedLines.php"
-    --8<-- "examples/forms/shared/src/Order/SubmittedLines.php"
-    ```
-
-    The objects the form edits:
-
-    ```php title="shared/src/Order/Order.php"
-    --8<-- "examples/forms/shared/src/Order/Order.php"
-    ```
-
-    ```php title="shared/src/Order/Line.php"
-    --8<-- "examples/forms/shared/src/Order/Line.php"
-    ```
-
-=== "Setup"
-
-    The handler or controller asks for the order through a one-method interface:
-
-    ```php title="shared/src/Order/OrderProviderInterface.php"
-    --8<-- "examples/forms/shared/src/Order/OrderProviderInterface.php"
-    ```
-
-    ```php title="shared/src/Order/DemoOrderProvider.php"
-    --8<-- "examples/forms/shared/src/Order/DemoOrderProvider.php"
-    ```
-
-    The form needs no factory. `FormElementManager` creates it, and the fieldset, and calls `init()`.
-
-    **Mezzio**
+=== "Mezzio"
 
     ```php title="mezzio/src/App/Handler/OrderHandlerFactory.php"
     --8<-- "examples/forms/mezzio/src/App/Handler/OrderHandlerFactory.php"
@@ -58,47 +86,89 @@ You will edit an order that has any number of lines, using a fieldset repeated b
     --8<-- "examples/forms/mezzio/src/App/OrderConfigProvider.php"
     ```
 
-    Add the provider to `config/config.php`, and register the route:
-
     ```php title="mezzio/config/routes/order.php"
     --8<-- "examples/forms/mezzio/config/routes/order.php"
     ```
 
-    **laminas-mvc**
+=== "laminas-mvc"
 
     ```php title="mvc/module/Application/src/Controller/OrderControllerFactory.php"
     --8<-- "examples/forms/mvc/module/Application/src/Controller/OrderControllerFactory.php"
     ```
 
-    Merge this file into your module configuration, as `Module` does in [chapter 0](00-setup.md):
-
     ```php title="mvc/module/Application/config/order.config.php"
     --8<-- "examples/forms/mvc/module/Application/config/order.config.php"
     ```
 
-=== "Template"
+In Mezzio, add the provider to `config/config.php`. In `laminas-mvc`, merge the file into your module configuration, as `Module` does in [chapter 0](00-setup.md).
 
-    ```php+html title="shared/templates/order.phtml"
-    --8<-- "examples/forms/shared/templates/order.phtml"
+You can now edit and save the lines the order already has.
+
+## Add lines
+
+### Step 6: Tidy what is sent
+
+Once the number of lines can change, a request decides what arrives. Make it safe before the form sees it:
+
+```php title="shared/src/Order/SubmittedLines.php"
+--8<-- "examples/forms/shared/src/Order/SubmittedLines.php"
+```
+
+### Step 7: Add an "Add another line" button
+
+The form tidies the lines, adds a blank one when asked, and counts them so there can be a limit:
+
+```php title="shared/src/Order/OrderForm.php" hl_lines="10 15 19-23 27-29 37-39 45 62-66 90 92-108 136-140 154-180"
+--8<-- "examples/forms/steps/06-order-lines/shared/OrderForm.2.php"
+```
+
+```php+html title="shared/templates/order.phtml" hl_lines="38-40"
+--8<-- "examples/forms/steps/06-order-lines/shared/order.2.phtml"
+```
+
+Adding a line only shows the form again, without validating or saving:
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/OrderHandler.php" hl_lines="51-52"
+    --8<-- "examples/forms/steps/06-order-lines/mezzio/OrderHandler.2.php"
     ```
 
-    The error summary from chapter 0 follows each fieldset down to its fields, and puts the fieldset's label in front of the message:
+=== "laminas-mvc"
 
-    ```php+html title="shared/templates/error-summary.phtml"
-    --8<-- "examples/forms/shared/templates/error-summary.phtml"
+    ```php title="mvc/module/Application/src/Controller/OrderController.php" hl_lines="45-46"
+    --8<-- "examples/forms/steps/06-order-lines/mvc/OrderController.2.php"
     ```
 
-=== "Handler (Mezzio)"
+## Remove lines
 
-    ```php title="mezzio/src/App/Handler/OrderHandler.php"
-    --8<-- "examples/forms/mezzio/src/App/Handler/OrderHandler.php"
-    ```
+### Step 8: Add a button to each line
 
-=== "OrderController (MVC)"
+```php title="shared/src/Order/LineFieldset.php" hl_lines="8 53 85-95 111"
+--8<-- "examples/forms/steps/06-order-lines/shared/LineFieldset.2.php"
+```
 
-    ```php title="mvc/module/Application/src/Controller/OrderController.php"
-    --8<-- "examples/forms/mvc/module/Application/src/Controller/OrderController.php"
-    ```
+```php title="shared/src/Order/OrderForm.php" hl_lines="28 89-94 139 171"
+--8<-- "examples/forms/steps/06-order-lines/shared/OrderForm.3.php"
+```
+
+The extra "Save order" button at the top stops the Enter key removing a line:
+
+```php+html title="shared/templates/order.phtml" hl_lines="26-27 38-40"
+--8<-- "examples/forms/steps/06-order-lines/shared/order.3.phtml"
+```
+
+## Help people keep their place
+
+### Step 9: Move focus and say what changed
+
+```php title="shared/src/Order/OrderForm.php" hl_lines="18 23 43-44 163-174 176 190 201-209 214-220"
+--8<-- "examples/forms/steps/06-order-lines/shared/OrderForm.4.php"
+```
+
+```php+html title="shared/templates/order.phtml" hl_lines="44-46"
+--8<-- "examples/forms/steps/06-order-lines/shared/order.4.phtml"
+```
 
 ## How it works
 

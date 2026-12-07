@@ -6,31 +6,55 @@ You will build a search form for a list of products: a name, some categories, a 
 
 **Assumes you have done** [chapter 0](00-setup.md) and [chapter 4](04-profile.md).
 
-=== "Form"
+You will build the form one step at a time. Where a file changes between steps, it is shown whole, with new and changed lines highlighted.
 
-    ```php title="shared/src/Search/ProductSearchForm.php"
-    --8<-- "examples/forms/shared/src/Search/ProductSearchForm.php"
+## Show the form
+
+### Step 1: Start with one field
+
+The form is sent with `GET` and needs no factory. `FormElementManager` creates it and calls `init()`.
+
+```php title="shared/src/Search/ProductSearchForm.php"
+--8<-- "examples/forms/steps/08-search/shared/ProductSearchForm.1.php"
+```
+
+### Step 2: Write a template
+
+```php+html title="shared/templates/search.phtml"
+--8<-- "examples/forms/steps/08-search/shared/search.1.phtml"
+```
+
+### Step 3: Give it the query string
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/SearchHandler.php"
+    --8<-- "examples/forms/steps/08-search/mezzio/SearchHandler.1.php"
     ```
 
-=== "Setup"
+=== "laminas-mvc"
 
-    The handler or controller searches through a one-method interface:
-
-    ```php title="shared/src/Search/ProductCatalogueInterface.php"
-    --8<-- "examples/forms/shared/src/Search/ProductCatalogueInterface.php"
+    ```php title="mvc/module/Application/src/Controller/SearchController.php"
+    --8<-- "examples/forms/steps/08-search/mvc/SearchController.1.php"
     ```
 
-    ```php title="shared/src/Search/Product.php"
-    --8<-- "examples/forms/shared/src/Search/Product.php"
-    ```
+### Step 4: Connect the route
 
-    ```php title="shared/src/Search/DemoProductCatalogue.php"
-    --8<-- "examples/forms/shared/src/Search/DemoProductCatalogue.php"
-    ```
+The handler or controller will search through a one-method interface, so write that first:
 
-    The form needs no factory. `FormElementManager` creates it and calls `init()`.
+```php title="shared/src/Search/ProductCatalogueInterface.php"
+--8<-- "examples/forms/shared/src/Search/ProductCatalogueInterface.php"
+```
 
-    **Mezzio**
+```php title="shared/src/Search/Product.php"
+--8<-- "examples/forms/shared/src/Search/Product.php"
+```
+
+```php title="shared/src/Search/DemoProductCatalogue.php"
+--8<-- "examples/forms/shared/src/Search/DemoProductCatalogue.php"
+```
+
+=== "Mezzio"
 
     ```php title="mezzio/src/App/Handler/SearchHandlerFactory.php"
     --8<-- "examples/forms/mezzio/src/App/Handler/SearchHandlerFactory.php"
@@ -40,59 +64,87 @@ You will build a search form for a list of products: a name, some categories, a 
     --8<-- "examples/forms/mezzio/src/App/SearchConfigProvider.php"
     ```
 
-    Add the provider to `config/config.php`, and register the route:
-
     ```php title="mezzio/config/routes/search.php"
     --8<-- "examples/forms/mezzio/config/routes/search.php"
     ```
 
-    The route allows only `GET`. `ImplicitHeadMiddleware` answers `HEAD` for it, and `MethodNotAllowedMiddleware` answers anything else with a 405. The Mezzio skeleton already pipes both.
-
-    ```php title="mezzio/config/pipeline.php"
-    --8<-- "examples/forms/mezzio/config/pipeline.php"
-    ```
-
-    **laminas-mvc**
+=== "laminas-mvc"
 
     ```php title="mvc/module/Application/src/Controller/SearchControllerFactory.php"
     --8<-- "examples/forms/mvc/module/Application/src/Controller/SearchControllerFactory.php"
     ```
 
-    Merge this file into your module configuration, as `Module` does in [chapter 0](00-setup.md):
-
     ```php title="mvc/module/Application/config/search.config.php"
     --8<-- "examples/forms/mvc/module/Application/config/search.config.php"
     ```
 
-=== "Template"
+In Mezzio, add the provider to `config/config.php`. In `laminas-mvc`, merge the file into your module configuration, as `Module` does in [chapter 0](00-setup.md).
 
-    ```php+html title="shared/templates/search.phtml"
-    --8<-- "examples/forms/shared/templates/search.phtml"
+## Add the filters
+
+### Step 5: Categories, stock and sort order
+
+```php title="shared/src/Search/ProductSearchForm.php" hl_lines="8-9 11 29-38 43 45 58-60 76-96"
+--8<-- "examples/forms/steps/08-search/shared/ProductSearchForm.2.php"
+```
+
+A group of checkboxes needs a `fieldset` and a `legend`:
+
+```php+html title="shared/templates/checkboxes.phtml"
+--8<-- "examples/forms/shared/templates/checkboxes.phtml"
+```
+
+The single checkbox uses the partial from [chapter 2](02-login.md):
+
+```php+html title="shared/templates/checkbox.phtml"
+--8<-- "examples/forms/shared/templates/checkbox.phtml"
+```
+
+```php+html title="shared/templates/search.phtml" hl_lines="20-22"
+--8<-- "examples/forms/steps/08-search/shared/search.2.phtml"
+```
+
+## Search
+
+### Step 6: Fill in what the address leaves out
+
+A link may carry only `?q=lamp`, and a query string can hold anything. Until this step, an address such as `?q[]=x` breaks the page.
+
+```php title="shared/src/Search/ProductSearchForm.php" hl_lines="16-23 29-30 49 110-131"
+--8<-- "examples/forms/steps/08-search/shared/ProductSearchForm.3.php"
+```
+
+### Step 7: Show the results
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/SearchHandler.php" hl_lines="7 23 30 33-41 44-46"
+    --8<-- "examples/forms/steps/08-search/mezzio/SearchHandler.2.php"
     ```
 
-    A group of checkboxes needs a `fieldset` and a `legend`:
+=== "laminas-mvc"
 
-    ```php+html title="shared/templates/checkboxes.phtml"
-    --8<-- "examples/forms/shared/templates/checkboxes.phtml"
+    ```php title="mvc/module/Application/src/Controller/SearchController.php" hl_lines="7 20 31 34-35 37-44"
+    --8<-- "examples/forms/steps/08-search/mvc/SearchController.2.php"
     ```
 
-    The single checkbox uses the partial from [chapter 2](02-login.md):
+```php+html title="shared/templates/search.phtml" hl_lines="5 9-11 15-31 50-67"
+--8<-- "examples/forms/steps/08-search/shared/search.3.phtml"
+```
 
-    ```php+html title="shared/templates/checkbox.phtml"
-    --8<-- "examples/forms/shared/templates/checkbox.phtml"
-    ```
+### Step 8: Allow only `GET`
 
-=== "Handler (Mezzio)"
+The Mezzio route already allows only `GET`. `ImplicitHeadMiddleware` answers `HEAD` for it, and `MethodNotAllowedMiddleware` answers anything else with a 405. The Mezzio skeleton already pipes both:
 
-    ```php title="mezzio/src/App/Handler/SearchHandler.php"
-    --8<-- "examples/forms/mezzio/src/App/Handler/SearchHandler.php"
-    ```
+```php title="mezzio/config/pipeline.php"
+--8<-- "examples/forms/mezzio/config/pipeline.php"
+```
 
-=== "SearchController (MVC)"
+In `laminas-mvc`, the controller does it:
 
-    ```php title="mvc/module/Application/src/Controller/SearchController.php"
-    --8<-- "examples/forms/mvc/module/Application/src/Controller/SearchController.php"
-    ```
+```php title="mvc/module/Application/src/Controller/SearchController.php" hl_lines="11 24 29-35"
+--8<-- "examples/forms/steps/08-search/mvc/SearchController.3.php"
+```
 
 ## How it works
 

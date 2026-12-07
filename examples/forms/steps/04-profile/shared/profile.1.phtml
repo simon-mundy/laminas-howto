@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var App\Forms\Profile\ProfileForm $form
+ * @var string|null $status
+ */
+
+$form->prepare();
+$this->headTitle($form->getMessages() === [] ? 'Edit your profile' : 'Error: Edit your profile', 'SET');
+?>
+<?= $this->partial('forms::error-summary', ['form' => $form]) ?>
+
+<h1>Edit your profile</h1>
+
+<?php if ($status !== null): ?>
+    <p role="status" tabindex="-1" autofocus><?= $this->escapeHtml($status) ?></p>
+<?php endif; ?>
+
+<p>All fields are required.</p>
+
+<?= $this->form()->openTag($form) ?>
+    <?= $this->formElement($form->get('csrf')) ?>
+    <?= $this->partial('forms::field', ['element' => $form->get('name')]) ?>
+    <?= $this->partial('forms::field', ['element' => $form->get('email')]) ?>
+    <?= $this->formElement($form->get('save')) ?>
+<?= $this->form()->closeTag() ?>

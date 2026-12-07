@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var App\Forms\Contact\ContactForm $form
+ * @var string|null $status
+ */
+
+$form->prepare();
+$this->headTitle('Contact us', 'SET');
+?>
+<h1>Contact us</h1>
+
+<?php if ($status !== null): ?>
+    <p role="status" tabindex="-1" autofocus><?= $this->escapeHtml($status) ?></p>
+<?php endif; ?>
+
+<?= $this->form()->openTag($form) ?>
+    <?= $this->formElement($form->get('csrf')) ?>
+    <?= $this->formRow($form->get('name')) ?>
+    <?= $this->formRow($form->get('email')) ?>
+    <?= $this->formRow($form->get('message')) ?>
+    <?= $this->formElement($form->get('send')) ?>
+<?= $this->form()->closeTag() ?>

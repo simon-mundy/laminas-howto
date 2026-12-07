@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var App\Forms\Search\ProductSearchForm $form
+ */
+
+$form->prepare();
+$this->headTitle($form->getMessages() === [] ? 'Search products' : 'Error: Search products', 'SET');
+?>
+<?= $this->partial('forms::error-summary', ['form' => $form]) ?>
+
+<h1>Search products</h1>
+
+<search>
+    <?= $this->form()->openTag($form) ?>
+        <?= $this->partial('forms::field', ['element' => $form->get('q')]) ?>
+        <?= $this->partial('forms::checkboxes', ['element' => $form->get('categories')]) ?>
+        <?= $this->partial('forms::checkbox', ['element' => $form->get('in_stock')]) ?>
+        <?= $this->partial('forms::field', ['element' => $form->get('sort')]) ?>
+        <?php // A named button would add itself to the address ?>
+        <input type="submit" value="Search">
+    <?= $this->form()->closeTag() ?>
+</search>
+
+<p><a href="/search">Clear the search</a></p>
