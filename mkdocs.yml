@@ -22,7 +22,13 @@ nav:
           - Check sign-ins: forms/02-login/sign-ins.md
           - Polish: forms/02-login/polish.md
           - Next steps: forms/02-login/next-steps.md
-      - "3. Registration form": forms/03-register.md
+      - "3. Registration form":
+          - Overview: forms/03-register/index.md
+          - Build the form: forms/03-register/build.md
+          - Reject a taken address: forms/03-register/check-email.md
+          - Choose a password: forms/03-register/passwords.md
+          - Polish: forms/03-register/polish.md
+          - Next steps: forms/03-register/next-steps.md
       - "4. Edit profile form": forms/04-profile.md
       - "5. Password forms": forms/05-passwords.md
       - "6. Order lines": forms/06-order-lines.md

@@ -4,7 +4,7 @@ You will bind an object to a form, so that it fills the fields and receives the 
 
 **Try it:** [Mezzio](https://mezzio.practical-code.dev/profile) · [laminas-mvc](https://mvc.practical-code.dev/profile)
 
-**Assumes you have done** [chapter 0](00-setup.md) and [chapter 3](03-register.md).
+**Assumes you have done** [chapter 0](00-setup.md) and [chapter 3](03-register/index.md).
 
 You will build the form one step at a time. Each changed file is shown whole, with new and changed lines highlighted.
 
@@ -154,7 +154,7 @@ Radio buttons need their own partial, which names the group with a `fieldset` an
 
 ### Step 10: Let people keep their own
 
-The lookup and its validator are the ones from [chapter 3](03-register.md):
+The lookup and its validator are the ones from [chapter 3](03-register/index.md):
 
 ```php title="shared/src/Register/EmailAvailabilityInterface.php"
 --8<-- "examples/forms/shared/src/Register/EmailAvailabilityInterface.php"

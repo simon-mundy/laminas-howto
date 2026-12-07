@@ -4,7 +4,7 @@ You will build the three password pages, reusing the password rules from registr
 
 **Try it:** [Mezzio](https://mezzio.practical-code.dev/forgot-password) · [laminas-mvc](https://mvc.practical-code.dev/forgot-password)
 
-**Assumes you have done** [chapter 0](00-setup.md), [chapter 2](02-login/index.md) and [chapter 3](03-register.md).
+**Assumes you have done** [chapter 0](00-setup.md), [chapter 2](02-login/index.md) and [chapter 3](03-register/index.md).
 
 | Page | Address | Who uses it |
 |---|---|---|
@@ -74,7 +74,7 @@ In Mezzio, add the provider to `config/config.php`. In `laminas-mvc`, merge the 
 
 ### Step 4: Choose a new password
 
-The form uses the input filter and base class from [chapter 3](03-register.md):
+The form uses the input filter and base class from [chapter 3](03-register/passwords.md#step-7-write-the-password-rules):
 
 ```php title="shared/src/Password/NewPasswordInputFilter.php"
 --8<-- "examples/forms/shared/src/Password/NewPasswordInputFilter.php"
