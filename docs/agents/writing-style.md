@@ -4,6 +4,11 @@ How the tutorial pages are written. Follow these when writing or revising a page
 
 These rules come from reviewing pages together. Chapter 1 of Forms is the framework for the others.
 
+## Reviewing together
+
+- Show proposed wording and wait for approval before editing a page.
+- Don't run the code tests while the writing is still being refined. Checking and building the docs is fine. `bin/check` must still pass before a change is committed, unless the person reviewing says not to wait for it.
+
 ## Every tutorial answers Why, What, How and When
 
 | Question | What it covers |
@@ -21,7 +26,7 @@ Split a tutorial into pages when it has more than one stage that ends in somethi
 |---|---|
 | Overview (`index.md`) | Objectives, demo links, Before you begin |
 | One page for each stage | Its steps, ending with something the reader can see |
-| Polish | The final steps, Make it look right, Common mistakes |
+| Polish | The final steps, Before you use this for real (work that must be done before real people use it, where there is any), Make it look right, Common mistakes |
 | Next steps | Ideas for taking it further |
 
 - Open each stage page by saying where the reader is and what they'll have by the end.
@@ -103,6 +108,7 @@ A reader should finish a step knowing why, not only what to type.
 
 - Never show code without text. Say before it where we are, what the application needs next and why.
 - When a section is only for understanding, say so, and offer a way past it.
+- When a step repeats an earlier tutorial, say what's the same, point out what differs and don't explain it all again.
 - Describe only what the code at this step does. When more follows, say which steps add it.
 - Say "as explained in" only when that page does explain it.
 

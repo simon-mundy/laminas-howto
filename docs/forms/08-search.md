@@ -94,7 +94,7 @@ A group of checkboxes needs a `fieldset` and a `legend`:
 --8<-- "examples/forms/shared/templates/checkboxes.phtml"
 ```
 
-The single checkbox uses the partial from [chapter 2](02-login.md):
+The single checkbox uses the partial from [chapter 2](02-login/index.md):
 
 ```php+html title="shared/templates/checkbox.phtml"
 --8<-- "examples/forms/shared/templates/checkbox.phtml"

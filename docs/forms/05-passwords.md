@@ -4,7 +4,7 @@ You will build the three password pages, reusing the password rules from registr
 
 **Try it:** [Mezzio](https://mezzio.practical-code.dev/forgot-password) · [laminas-mvc](https://mvc.practical-code.dev/forgot-password)
 
-**Assumes you have done** [chapter 0](00-setup.md), [chapter 2](02-login.md) and [chapter 3](03-register.md).
+**Assumes you have done** [chapter 0](00-setup.md), [chapter 2](02-login/index.md) and [chapter 3](03-register.md).
 
 | Page | Address | Who uses it |
 |---|---|---|
@@ -128,7 +128,7 @@ Start by accepting the new password. The token is not checked yet, so **do not u
     --8<-- "examples/forms/steps/05-passwords/mvc/ResetPasswordController.1.php"
     ```
 
-A successful reset sends people to the sign-in page from [chapter 2](02-login.md), which shows the confirmation.
+A successful reset sends people to the sign-in page from [chapter 2](02-login/index.md), which shows the confirmation.
 
 ### Step 5: Check the token
 
@@ -180,7 +180,7 @@ The current password is not checked until step 9, so **do not use steps 7 and 8 
 --8<-- "examples/forms/steps/05-passwords/shared/change-password.1.phtml"
 ```
 
-The change page also uses the credential check from [chapter 2](02-login.md) and the signed-in person's profile from [chapter 4](04-profile.md):
+The change page also uses the credential check from [chapter 2](02-login/index.md) and the signed-in person's profile from [chapter 4](04-profile.md):
 
 ```php title="shared/src/Login/CredentialCheckerInterface.php"
 --8<-- "examples/forms/shared/src/Login/CredentialCheckerInterface.php"

@@ -97,7 +97,7 @@ npx sass --watch --no-source-map scss/app.scss:public/css/app.css
 | `.field` | The field partial from [chapter 0](00-setup.md) |
 | `.hint` | The element's `hint` option, printed by the field partial |
 | `.error` | `formElementErrors`, given this class by the field partial |
-| `.checkbox` | Added to `.field` by the checkbox partial, first used in [chapter 2](02-login.md) |
+| `.checkbox` | Added to `.field` by the checkbox partial, first used in [chapter 2](02-login/index.md) |
 | `[aria-invalid="true"]` | Set on the element by `prepareFormPresentation()` |
 | `.radios` | The radio group partial from [chapter 4](04-profile.md) |
 | `.checkboxes` | The checkbox group partial from [chapter 8](08-search.md) |

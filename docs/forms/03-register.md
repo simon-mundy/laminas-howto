@@ -4,7 +4,7 @@ You will give a form a dependency, check a value against your data, compare two 
 
 **Try it:** [Mezzio](https://mezzio.practical-code.dev/register) · [laminas-mvc](https://mvc.practical-code.dev/register)
 
-**Assumes you have done** [chapter 0](00-setup.md) and [chapter 2](02-login.md).
+**Assumes you have done** [chapter 0](00-setup.md) and [chapter 2](02-login/index.md).
 
 You will build the form one step at a time. Each changed file is shown whole, with new and changed lines highlighted.
 
@@ -154,7 +154,7 @@ Extend the new base class and add the fields:
 --8<-- "examples/forms/steps/03-register/shared/RegisterForm.4.php"
 ```
 
-The template uses the checkbox partial from [chapter 2](02-login.md). Register it under `forms::checkbox` if you skipped that chapter:
+The template uses the checkbox partial from [chapter 2](02-login/index.md). Register it under `forms::checkbox` if you skipped that chapter:
 
 ```php+html title="shared/templates/checkbox.phtml"
 --8<-- "examples/forms/shared/templates/checkbox.phtml"

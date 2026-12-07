@@ -234,7 +234,7 @@ You copied these with the other files. Between them, they show each field so tha
 
 - **Field:** one field's label, hint, error message and control, connected for people using a screen reader
 - **Error summary:** a list of every problem at the top of the form, with a link to each field
-- **Checkbox:** places the box before its label. You'll first need it in the [sign-in form](02-login.md)
+- **Checkbox:** places the box before its label. You'll first need it in the [sign-in form](02-login/index.md)
 
 Keep the template names, such as `forms::field` and `forms::error-summary`, because the other templates use them.
 

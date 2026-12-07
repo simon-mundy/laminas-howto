@@ -16,7 +16,12 @@ nav:
           - Process submissions: forms/01-contact/process.md
           - Polish: forms/01-contact/polish.md
           - Next steps: forms/01-contact/next-steps.md
-      - "2. Sign-in form": forms/02-login.md
+      - "2. Sign-in form":
+          - Overview: forms/02-login/index.md
+          - Build the form: forms/02-login/build.md
+          - Check sign-ins: forms/02-login/sign-ins.md
+          - Polish: forms/02-login/polish.md
+          - Next steps: forms/02-login/next-steps.md
       - "3. Registration form": forms/03-register.md
       - "4. Edit profile form": forms/04-profile.md
       - "5. Password forms": forms/05-passwords.md
