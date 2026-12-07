@@ -100,7 +100,7 @@ npx sass --watch --no-source-map scss/app.scss:public/css/app.css
 | `.checkbox` | Added to `.field` by the checkbox partial, first used in [chapter 2](02-login/index.md) |
 | `[aria-invalid="true"]` | Set on the element by `prepareFormPresentation()` |
 | `.radios` | The radio group partial from [chapter 4](04-profile/fields.md#step-9-offer-a-choice-of-contact) |
-| `.checkboxes` | The checkbox group partial from [chapter 8](08-search.md) |
+| `.checkboxes` | The checkbox group partial from [chapter 8](08-search/filters.md#step-7-show-them) |
 | `.line` | The repeated fieldset in [chapter 6](06-order-lines/index.md) |
 | `.secondary` | Buttons that change a form without sending it, in [chapter 6](06-order-lines/index.md) |
 | `.visually-hidden` | The extra save button in [chapter 6](06-order-lines/index.md) |

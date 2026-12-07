@@ -56,7 +56,13 @@ nav:
           - Receive the photo: forms/07-avatar-upload/receive.md
           - Polish: forms/07-avatar-upload/polish.md
           - Next steps: forms/07-avatar-upload/next-steps.md
-      - "8. Search and filter": forms/08-search.md
+      - "8. Search and filter":
+          - Overview: forms/08-search/index.md
+          - Show the form: forms/08-search/build.md
+          - Add the filters: forms/08-search/filters.md
+          - Show the results: forms/08-search/results.md
+          - Polish: forms/08-search/polish.md
+          - Next steps: forms/08-search/next-steps.md
       - Styling forms (front end): forms/styling.md
   - Authentication:
       - Overview: authentication/index.md
