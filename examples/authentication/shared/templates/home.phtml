@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var string|null $identity
+ * @var App\Auth\SignOutForm|null $form
+ * @var string|null $status
+ */
+
+$this->headTitle('Home', 'SET');
+?>
+<h1>Home</h1>
+
+<?php if ($status !== null): ?>
+    <p role="status" tabindex="-1" autofocus><?= $this->escapeHtml($status) ?></p>
+<?php endif; ?>
+
+<?php if ($form === null): ?>
+    <p>You are not signed in.</p>
+    <p><a href="/login">Sign in</a></p>
+<?php else: ?>
+    <?php $form->prepare(); ?>
+    <p>Signed in as <strong><?= $this->escapeHtml($identity) ?></strong></p>
+    <?= $this->form()->openTag($form) ?>
+        <?= $this->formElement($form->get('csrf')) ?>
+        <?= $this->formElement($form->get('signout')) ?>
+    <?= $this->form()->closeTag() ?>
+<?php endif; ?>

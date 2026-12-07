@@ -10,9 +10,11 @@ fi
 
 php -r 'exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 4 ? 0 : 1);' || { echo "PHP 8.4 is required. Set PHP_BINARY to its path."; exit 1; }
 
-for project in shared mezzio mvc; do
-    echo "== $project"
-    (cd "examples/forms/$project" && composer install --no-interaction --no-progress --quiet && composer check)
+for topic in forms authentication; do
+    for project in shared mezzio mvc; do
+        echo "== $topic/$project"
+        (cd "examples/$topic/$project" && composer install --no-interaction --no-progress --quiet && composer check)
+    done
 done
 
 echo "== styles"
@@ -23,4 +25,5 @@ echo "== browser"
 
 echo "== docs"
 python3 -I bin/check-docs.py
+python3 -I bin/check-steps.py
 uvx --from zensical==0.1.5 zensical build --clean

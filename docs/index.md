@@ -4,7 +4,7 @@ Practical examples for Laminas and Mezzio. Every PHP and template listing on thi
 
 This is an independent project, not affiliated with the Laminas Project.
 
-Start with [Forms](forms/index.md).
+Start with [Forms](forms/index.md). [Authentication](authentication/index.md) builds on it.
 
 ## Tested with
 
@@ -20,5 +20,9 @@ Start with [Forms](forms/index.md).
 | laminas-servicemanager | 3.25 |
 | Mezzio | 3.29 |
 | laminas-mvc | 3.8 |
+| mezzio-authentication | 1.14 |
+| mezzio-authentication-session | 1.13 |
+| laminas-authentication | 2.21 |
+| laminas-mvc-plugin-identity | 1.7 |
 
 `laminas-form` 3.25 requires `laminas-validator` 2 and `laminas-servicemanager` 3, even though newer majors of both exist. Check you are reading the documentation for the versions above. `laminas-mvc` 3.8 does not support PHP 8.5.

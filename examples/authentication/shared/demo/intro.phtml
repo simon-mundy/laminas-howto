@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Explains each running demo. It is not part of any example, so the tutorial does not list it
+ *
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ */
+
+$children = $this->viewModel()->getRoot()?->getChildren() ?? [];
+$page = $children === [] ? null : $children[0]->getTemplate();
+
+[$intro, $chapter] = match ($page) {
+    'auth::account' => ['Demo of a protected page. Sign out, then open /account to be asked to sign in.', '02-protect-pages'],
+    'auth::home' => ['Demo of signing in and out. This page shows who is signed in.', '01-sign-in'],
+    'forms::login' => [
+        'Demo of signing in. Try sam@example.com with the password "correct horse battery staple". '
+            . '"Keep me signed in" does nothing yet. '
+            . 'Five wrong passwords lock that account for 15 minutes.',
+        '01-sign-in',
+    ],
+    default => [null, null],
+};
+
+if ($intro === null) {
+    return;
+}
+?>
+<aside class="demo-note" aria-label="About this demo">
+    <p><?= $this->escapeHtml($intro) ?></p>
+<?php if ($page === 'auth::home'): ?>
+    <p><a href="/account">Open a page that needs you to sign in</a></p>
+<?php endif; ?>
+    <p><a href="https://practical-code.dev/authentication/<?= $this->escapeHtmlAttr($chapter) ?>/">Read how this is built</a></p>
+</aside>

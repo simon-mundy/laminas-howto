@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Authentication;
+
+use Laminas\Diactoros\Response\RedirectResponse;
+use Mezzio\Authentication\AuthenticationInterface;
+use Mezzio\Authentication\UserInterface;
+use Override;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Server\MiddlewareInterface;
+use Psr\Http\Server\RequestHandlerInterface;
+
+/** @api */
+final readonly class RequireSignInMiddleware implements MiddlewareInterface
+{
+    public function __construct(
+        private AuthenticationInterface $authentication,
+    ) {}
+
+    #[Override]
+    public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
+    {
+        // Asking with GET reads the session only, so a form posted to this page cannot sign anyone in
+        $user = $this->authentication->authenticate($request->withMethod('GET'));
+
+        if (null !== $user) {
+            return $handler->handle($request->withAttribute(UserInterface::class, $user));
+        }
+
+        return new RedirectResponse('/login', 303);
+    }
+}

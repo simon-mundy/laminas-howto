@@ -1,0 +1,55 @@
+{
+    "name": "laminas-howto/authentication-shared",
+    "description": "Authentication code shared by the Mezzio and laminas-mvc examples",
+    "license": "BSD-3-Clause",
+    "type": "library",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../forms/shared"
+        }
+    ],
+    "require": {
+        "php": "~8.4.0",
+        "ext-pdo_sqlite": "*",
+        "laminas-howto/forms-shared": "@dev"
+    },
+    "require-dev": {
+        "peptolab/peptolab-qa-tools": "^0.2",
+        "phpunit/phpunit": "^13.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\Auth\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AppTest\\Auth\\": "tests/",
+            "AppTest\\Forms\\": "../../forms/shared/tests/"
+        }
+    },
+    "scripts": {
+        "check": [
+            "@cs-check",
+            "@static-analysis",
+            "@test"
+        ],
+        "cs-check": [
+            "mago format --check",
+            "mago lint"
+        ],
+        "cs-fix": [
+            "mago format",
+            "mago lint --fix"
+        ],
+        "static-analysis": "mago analyze --minimum-fail-level warning",
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "laminas/laminas-component-installer": false
+        }
+    }
+}

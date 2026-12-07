@@ -19,6 +19,12 @@ nav:
       - "7. Photo upload": forms/07-avatar-upload.md
       - "8. Search and filter": forms/08-search.md
       - Styling forms (front end): forms/styling.md
+  - Authentication:
+      - Overview: authentication/index.md
+      - "0. Wire up authentication": authentication/00-setup.md
+      - "1. Sign in and out": authentication/01-sign-in.md
+      - "2. Protect pages": authentication/02-protect-pages.md
+      - "3. Limit sign-in attempts": authentication/03-limit-attempts.md
   - Prerequisites:
       - Set up a Mezzio handler: prerequisites/mezzio/handler.md
       - Set up an MVC controller: prerequisites/mvc/controller.md
