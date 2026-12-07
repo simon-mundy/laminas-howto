@@ -21,7 +21,7 @@ Split a tutorial into pages when it has more than one stage that ends in somethi
 |---|---|
 | Overview (`index.md`) | Objectives, demo links, Before you begin |
 | One page for each stage | Its steps, ending with something the reader can see |
-| Polish | The final steps, How it works, Make it look right, Common mistakes |
+| Polish | The final steps, Make it look right, Common mistakes |
 | Next steps | Ideas for taking it further |
 
 - Open each stage page by saying where the reader is and what they'll have by the end.
@@ -84,6 +84,8 @@ A reader should finish a step knowing why, not only what to type.
 - When a term such as "factory" first appears, say what it is and what it does, even if a prerequisite page covers it.
 - Set something up before using it. No step or listing relies on something a later step adds, including attributes and hints that promise a check.
 - Explain each limit, filter, validator and option where it first appears. If a number is a judgement call, say so, and say what changing it would cost.
+- Explain each new method, and the shape of each new array, where it first appears.
+- Give the big picture before the code that depends on it, and keep each step to one main idea.
 - Head a step with its main lesson, not a side detail such as message wording.
 - Handle what a real site receives, including careless and hostile input, in the code. Say what each guard doesn't stop.
 - Don't damage honest input to block bad input. Reject it and say why.
@@ -105,17 +107,18 @@ A reader should finish a step knowing why, not only what to type.
 
 - After wiring something up, say what the reader will see when they try it, including what doesn't work yet.
 - Include every instruction a reader needs for the page to work.
+- Show every change the reader makes as code, for their own application rather than this repository, containing only what exists at that point.
 
 - Open a step with the real problem it solves, then name the code that solves it.
 - Prefer plain headings that say what the reader is doing: "Tidy and check the input", not "Trim and require".
 
-- When suggesting something to try, make sure it works in a real browser: built-in checks can stop a submission before it reaches the server.
+- When suggesting something to try, say exactly what to type in each field, and what to check if it doesn't work. Make sure it works in a real browser: built-in checks can stop a submission before it reaches the server.
 
 ## After the steps
 
 - A tutorial is about the reader's own application. Anything about working on this repository, such as running its tests, goes on the topic's overview page.
-- "How it works" is a short wrap-up. Don't repeat what the steps already explained; keep only what adds to them.
-- Under "Common mistakes", say what the reader would notice or what to do instead.
+- Don't add a wrap-up that repeats the steps. Explain how the parts fit together before the reader needs it.
+- Under "Common mistakes", quote what the reader will actually see, such as the error message, and say what to do instead.
 
 ## Example
 

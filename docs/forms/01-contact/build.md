@@ -20,7 +20,7 @@ We haven't set any limits yet. Those arrive in [step 6](process.md#step-6-decide
 
 ## Step 2: Write a template
 
-You'll want to set up your view template to see your form in action. The quickest way to get there is to use the `formRow()` [view helper][view-helper] for each of the form's fields, as it automatically renders the label, control and any error messages, and respects the template's HTML Doctype settings. We'll start with the least-detailed implementation now and then improve on it in [step 9](polish.md#step-9-make-it-accessible).
+You'll want to set up your view template to see your form in action. The quickest way to get there is to use the `formRow()` [view helper][view-helper] for each of the form's fields, as it automatically renders the label, control and any error messages, and respects the template's HTML Doctype settings. We'll start with the least-detailed implementation now and then improve on it in [step 10](polish.md#step-10-make-it-accessible).
 
 In the template, `headTitle()` sets the page title and `prepare()` gets the form ready to be displayed. `openTag()` and `closeTag()` write the `<form>` element itself, which submits with `POST`. The hidden CSRF value and the send button need no label, so `formElement()` renders just the control for each.
 
@@ -28,13 +28,19 @@ In the template, `headTitle()` sets the page title and `prepare()` gets the form
 --8<-- "examples/forms/steps/01-contact/shared/contact.1.phtml"
 ```
 
-## Step 3: Process it
+## Step 3: Show the form
 
-Now that you have a form that can be processed and a view template that renders it, we need to let our application know how to receive, validate and do something with a form submission. We'll start here by putting the form on the page, and add the rest in [steps 5 to 8](process.md).
+Now that you have a form that can be processed and a view template that renders it, we need to let our application know how to receive, validate and do something with a form submission. We'll start here by putting the form on the page, and add the rest in [steps 5 to 9](process.md).
 
 Using either your [handler][handler] (Mezzio) or [controller][controller] (Laminas MVC), you will need to create an instance of the form. These examples retrieve it from the `FormElementManager`, a Laminas [service manager][service-manager] for forms and their elements, and pass it to the view template.
 
 The form also needs a CSRF guard: the object that creates the hidden value, and later checks the one that comes back with a submission. In Mezzio, the CSRF [middleware][middleware] (code that runs before your handler) attaches a guard to each request, and we wrap it in the `MezzioCsrfGuard` from your [component setup](../00-setup.md) so the form can use it. In Laminas MVC, the `SessionCsrfGuard` from the same setup is passed in when your controller is built, which we'll arrange in step 4.
+
+**In Mezzio,** `handle()` receives the request and returns a response. We ask the template renderer to turn `forms::contact` into HTML, passing it the form, and send that back in an `HtmlResponse`.
+
+**In Laminas MVC,** `formAction()` is the action our route will call. It returns a `ViewModel`, which carries the form to the view, and `setTemplate()` chooses `forms::contact`.
+
+There's no need to register `ContactForm` anywhere, as the `FormElementManager` can create it from its class name.
 
 === "Mezzio"
 
@@ -80,7 +86,9 @@ We then register the factory in the configuration, and add a [route][route] so t
     --8<-- "examples/forms/mvc/module/Application/config/contact.config.php"
     ```
 
-In Mezzio, add the provider to `config/config.php` and load the new route file from `config/routes.php`. In Laminas MVC, merge the file into your module configuration, as the `Module` class does in your [component setup](../00-setup.md). This file also tells the view where to find the `forms::contact` template.
+**In Mezzio,** open `config/config.php` and add `App\ContactConfigProvider::class,` to the list, after `App\ConfigProvider::class,`. Then open `config/routes.php` and add this line inside the function: `(require __DIR__ . '/routes/contact.php')($app);`. Mezzio finds the `forms::contact` template through the `forms` path from your [component setup](../00-setup.md).
+
+**In Laminas MVC,** copy the `contact` route, the controller factory and the `forms::contact` entry into the matching `router`, `controllers` and `view_manager` sections of your `module.config.php`. Add `use Laminas\Router\Http\Literal;` at the top if it isn't there, and change the template path to wherever you saved `contact.phtml`.
 
 Open `/contact` in your browser and you'll see your form. Sending it only shows an empty form again for now, which is what we'll work on next.
 

@@ -1,4 +1,4 @@
-# 0. Wire up laminas-form
+# Setup
 
 Assumes you have a working Mezzio or laminas-mvc application on PHP 8.4 with the `intl` extension. The form view helpers need `laminas-i18n`, which needs `intl`.
 

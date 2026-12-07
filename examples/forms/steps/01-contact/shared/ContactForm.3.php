@@ -13,7 +13,6 @@ use Laminas\Form\Element\Text;
 use Laminas\Form\Element\Textarea;
 use Laminas\InputFilter\InputFilterProviderInterface;
 use Laminas\Validator\NotEmpty;
-use Laminas\Validator\Regex;
 use Laminas\Validator\StringLength;
 use Override;
 
@@ -24,8 +23,6 @@ use Override;
  */
 final class ContactForm extends AbstractCsrfProtectedForm implements InputFilterProviderInterface
 {
-    private const string NO_MARKUP = '~\A(?!.*(?:</?[a-z][a-z0-9]*(?:\s[^<>]*)?/?>|\[url\b))~is';
-
     #[Override]
     public function getInputFilterSpecification(): array
     {
@@ -56,22 +53,14 @@ final class ContactForm extends AbstractCsrfProtectedForm implements InputFilter
                 'validators' => [
                     $this->notEmpty('Enter your message'),
                     [
-                        'name'                   => StringLength::class,
-                        'break_chain_on_failure' => true,
-                        'options'                => [
+                        'name'    => StringLength::class,
+                        'options' => [
                             'min'      => 10,
                             'max'      => 5000,
                             'messages' => [
                                 StringLength::TOO_SHORT => 'Your message must be at least 10 characters',
                                 StringLength::TOO_LONG  => 'Your message must be 5,000 characters or fewer',
                             ],
-                        ],
-                    ],
-                    [
-                        'name'    => Regex::class,
-                        'options' => [
-                            'pattern'  => self::NO_MARKUP,
-                            'messages' => [Regex::NOT_MATCH => 'Enter your message without HTML or [url] links'],
                         ],
                     ],
                 ],
@@ -108,7 +97,7 @@ final class ContactForm extends AbstractCsrfProtectedForm implements InputFilter
         $this->add([
             'name'       => 'message',
             'type'       => Textarea::class,
-            'options'    => ['label' => 'Message', 'hint' => 'Between 10 and 5,000 characters, without HTML.'],
+            'options'    => ['label' => 'Message', 'hint' => 'Between 10 and 5,000 characters.'],
             'attributes' => ['id' => 'message', 'required' => true, 'rows' => 6],
         ]);
 

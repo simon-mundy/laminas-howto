@@ -9,7 +9,7 @@ nav:
   - Home: index.md
   - Forms:
       - Overview: forms/index.md
-      - "0. Wire up laminas-form": forms/00-setup.md
+      - Setup: forms/00-setup.md
       - "1. Contact form":
           - Overview: forms/01-contact/index.md
           - Build the form: forms/01-contact/build.md
