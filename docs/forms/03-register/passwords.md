@@ -4,7 +4,7 @@ Your form now turns away a taken address, but nobody can sign in to the account 
 
 ## Step 7: Write the password rules
 
-Registering isn't the only time people choose a password. They'll do it again when they reset or change it, which [Password forms](../05-passwords.md) builds. Those forms need the same rules, so instead of writing them into this form, we give them an [input filter][input-filter] of their own, `NewPasswordInputFilter`.
+Registering isn't the only time people choose a password. They'll do it again when they reset or change it, which [Password forms](../05-passwords/index.md) builds. Those forms need the same rules, so instead of writing them into this form, we give them an [input filter][input-filter] of their own, `NewPasswordInputFilter`.
 
 The rules ask for length, not complexity, following [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b/authenticators). A password must be at least 15 characters, which NIST requires when a password is the only way to sign in. There are no demands for symbols, digits or capitals, which make passwords harder to remember without making them much harder to guess. NIST also asks that you allow at least 64 characters. Our limit of 128 is our own judgement: far more than anyone types, while stopping someone sending pages of text to be hashed. You can raise it.
 

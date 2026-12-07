@@ -31,6 +31,8 @@ final class ResetPasswordController extends AbstractActionController
     {
         /** @var Response $response */
         $response = $this->getResponse();
+        // The token is in the address, so stop browsers passing it on to other pages
+        $response->getHeaders()->addHeaderLine('Referrer-Policy', 'no-referrer');
 
         /** @var Params $params */
         $params = $this->plugin('params');

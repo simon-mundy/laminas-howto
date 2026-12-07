@@ -13,12 +13,16 @@ use Override;
 /**
  * Changes the password of someone who is signed in
  *
+ * Whether the current password is right is for the handler or controller to decide.
+ *
  * @api
  *
  * @extends AbstractNewPasswordForm<array<string, mixed>>
  */
 final class ChangePasswordForm extends AbstractNewPasswordForm implements InputFilterProviderInterface
 {
+    public const string CURRENT_REJECTED = 'Your current password is incorrect';
+
     #[Override]
     public function getInputFilterSpecification(): array
     {
@@ -56,4 +60,8 @@ final class ChangePasswordForm extends AbstractNewPasswordForm implements InputF
         ]);
     }
 
+    public function rejectCurrentPassword(): void
+    {
+        $this->get('current_password')->setMessages([self::CURRENT_REJECTED]);
+    }
 }

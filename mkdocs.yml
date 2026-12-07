@@ -37,7 +37,13 @@ nav:
           - Add more fields: forms/04-profile/fields.md
           - Polish: forms/04-profile/polish.md
           - Next steps: forms/04-profile/next-steps.md
-      - "5. Password forms": forms/05-passwords.md
+      - "5. Password forms":
+          - Overview: forms/05-passwords/index.md
+          - Ask for a link: forms/05-passwords/forgot.md
+          - Choose a new password: forms/05-passwords/reset.md
+          - Change a password: forms/05-passwords/change.md
+          - Polish: forms/05-passwords/polish.md
+          - Next steps: forms/05-passwords/next-steps.md
       - "6. Order lines": forms/06-order-lines.md
       - "7. Photo upload": forms/07-avatar-upload.md
       - "8. Search and filter": forms/08-search.md
