@@ -110,7 +110,7 @@ In the sign-in form, your handler or controller asked the credential checker whe
     - The `AuthenticationInterface` alias chooses `PhpSession`, the library's way of keeping the signed-in person in the session
     - The `UserRepositoryInterface` alias chooses our repository
     - `username` names the form's email field, so that `PhpSession` can find it. The password field is called `password` by default, which matches
-    - `redirect` is the page for visitors who aren't signed in. Our own code sends them there in [Protect pages](02-protect-pages.md), but `PhpSession` refuses to start without it
+    - `redirect` is the page for visitors who aren't signed in. Our own code sends them there in [Protect pages](02-protect-pages/index.md), but `PhpSession` refuses to start without it
     - The credential checker's alias and factory are the ones you registered for the sign-in form. If they're already in your `LoginConfigProvider`, leave them there
 
     ```php title="mezzio/src/App/AuthenticationConfigProvider.php"

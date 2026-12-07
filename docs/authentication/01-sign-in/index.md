@@ -11,7 +11,7 @@ By the end, you'll have:
 - A fresh [session][session] for each person who signs in, so a stranger can't take theirs over
 - A sign-out button that other websites can't press on your visitor's behalf, and that leaves nothing behind for the next person to use the browser
 
-This chapter doesn't protect any pages yet, or limit password guessing. [Protect pages](../02-protect-pages.md) and [Limit sign-in attempts](../03-limit-attempts.md) add those. "Keep me signed in" still does nothing, and the [polish](polish.md) page explains what to do about it.
+This chapter doesn't protect any pages yet, or limit password guessing. [Protect pages](../02-protect-pages/index.md) and [Limit sign-in attempts](../03-limit-attempts.md) add those. "Keep me signed in" still does nothing, and the [polish](polish.md) page explains what to do about it.
 
 You'll build it one step at a time. Each step shows the whole file, with new and changed lines highlighted.
 

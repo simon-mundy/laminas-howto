@@ -2,7 +2,7 @@
 
 You will slow down password guessing, whether it is aimed at one account or spread across many.
 
-**Assumes you have done** [chapter 2](02-protect-pages.md).
+**Assumes you have done** [chapter 2](02-protect-pages/index.md).
 
 You will add somewhere to count attempts, build the limiter one step at a time, then use it when someone signs in. Each step shows the whole file, with new and changed lines highlighted.
 

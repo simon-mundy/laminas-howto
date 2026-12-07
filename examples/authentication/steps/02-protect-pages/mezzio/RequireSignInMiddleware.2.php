@@ -4,12 +4,9 @@ declare(strict_types=1);
 
 namespace App\Authentication;
 
-use App\Auth\ReturnPath;
 use Laminas\Diactoros\Response\RedirectResponse;
 use Mezzio\Authentication\AuthenticationInterface;
 use Mezzio\Authentication\UserInterface;
-use Mezzio\Session\SessionInterface;
-use Mezzio\Session\SessionMiddleware;
 use Override;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -30,16 +27,9 @@ final readonly class RequireSignInMiddleware implements MiddlewareInterface
         $user = $this->authentication->authenticate($request->withMethod('GET'));
 
         if (null !== $user) {
-            return $handler->handle($request->withAttribute(UserInterface::class, $user));
-        }
-
-        if ($request->getMethod() === 'GET') {
-            /** @var SessionInterface $session */
-            $session = $request->getAttribute(SessionMiddleware::SESSION_ATTRIBUTE);
-            $uri     = $request->getUri();
-            $query   = $uri->getQuery();
-
-            $session->set(ReturnPath::SESSION_KEY, $uri->getPath() . ('' === $query ? '' : "?{$query}"));
+            // Without this, the Back button can show the page again after sign-out
+            return $handler->handle($request->withAttribute(UserInterface::class, $user))
+                ->withHeader('Cache-Control', 'no-store');
         }
 
         return new RedirectResponse('/login', 303);
