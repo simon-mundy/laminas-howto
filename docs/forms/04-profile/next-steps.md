@@ -10,7 +10,7 @@ A profile page holds details people care about, and that others might like to ch
 | Record what changed | [Handler][handler] or [controller][controller] | Keep a copy of the profile before binding, and compare it after a successful check |
 | Load countries from data | Form [factory][factory] | Set the list's `value_options` from your own source |
 | Check that a website exists | A background job | Fetching addresses while handling the request is slow, and can be abused to reach your internal network |
-| Add a picture | A file field | Uploads need their own care, which [Photo upload](../07-avatar-upload.md) covers |
+| Add a picture | A file field | Uploads need their own care, which [Photo upload](../07-avatar-upload/index.md) covers |
 
 [controller]: ../../glossary.md#controller "In Laminas MVC, a class that groups actions. Each action responds to a request, usually by preparing what a page needs."
 [factory]: ../../glossary.md#factory "A small class that creates another object, fetching everything it needs and passing it in."

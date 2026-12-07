@@ -50,7 +50,12 @@ nav:
           - Add and remove lines: forms/06-order-lines/lines.md
           - Polish: forms/06-order-lines/polish.md
           - Next steps: forms/06-order-lines/next-steps.md
-      - "7. Photo upload": forms/07-avatar-upload.md
+      - "7. Photo upload":
+          - Overview: forms/07-avatar-upload/index.md
+          - Show the form: forms/07-avatar-upload/build.md
+          - Receive the photo: forms/07-avatar-upload/receive.md
+          - Polish: forms/07-avatar-upload/polish.md
+          - Next steps: forms/07-avatar-upload/next-steps.md
       - "8. Search and filter": forms/08-search.md
       - Styling forms (front end): forms/styling.md
   - Authentication:
@@ -68,6 +73,7 @@ nav:
   - About:
       - About the author: about.md
       - Colophon: colophon.md
+      - Credits: credits.md
 theme:
   language: en
   features:
