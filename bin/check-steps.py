@@ -10,6 +10,11 @@ import subprocess
 import sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(root / "bin"))
+
+from listing_filter import visible_lines
+
 fix = "--fix" in sys.argv
 step_name = re.compile(r"^([\w.-]+?)\.(\d+)\.(php|phtml)$")
 fence = re.compile(
@@ -52,7 +57,7 @@ for (topic, app, name), steps in sorted(series.items()):
 def changed_lines(path):
     if path not in previous:
         return ""
-    before, after = previous[path].read_text().splitlines(), path.read_text().splitlines()
+    before, after = (visible_lines(file.read_text().splitlines()) for file in (previous[path], path))
     ranges = []
     for tag, _, _, start, end in difflib.SequenceMatcher(None, before, after, autojunk=False).get_opcodes():
         lines = [number for number in range(start + 1, end + 1) if after[number - 1].strip()]

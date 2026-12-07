@@ -4,7 +4,9 @@
 
 ## You do not need Node to use it
 
-The compiled file is included in each example application. Copy it to `public/css/app.css` in yours and link it from your layout:
+The compiled file is included in each example application. Copy it to `public/css/app.css` in yours and link it from your layout.
+
+Add the stylesheet's `<link>` line to your own layout, rather than copying ours. Our layouts also print a note for the running examples, in the `demo::intro` line, which will fail in your application.
 
 === "Layout (Mezzio)"
 
@@ -23,8 +25,6 @@ The compiled file is included in each example application. Copy it to `public/cs
     ```css title="mezzio/public/css/app.css"
     --8<-- "examples/forms/mezzio/public/css/app.css"
     ```
-
-The `demo::intro` line in each layout prints the note on the running examples. Leave it out of yours.
 
 ## Changing the styles
 
@@ -97,8 +97,8 @@ npx sass --watch --no-source-map scss/app.scss:public/css/app.css
 | `.field` | The field partial from [chapter 0](00-setup.md) |
 | `.hint` | The element's `hint` option, printed by the field partial |
 | `.error` | `formElementErrors`, given this class by the field partial |
-| `.checkbox` | Added to `.field` by the checkbox partial, first used in [chapter 2](02-login.md) |
-| `[aria-invalid="true"]` | Set on the element by the field partial |
+| `.checkbox` | Added to `.field` by the checkbox partial, first used in [chapter 2](02-login/index.md) |
+| `[aria-invalid="true"]` | Set on the element by `prepareFormPresentation()` |
 | `.radios` | The radio group partial from [chapter 4](04-profile.md) |
 | `.checkboxes` | The checkbox group partial from [chapter 8](08-search.md) |
 | `.line` | The repeated fieldset in [chapter 6](06-order-lines.md) |

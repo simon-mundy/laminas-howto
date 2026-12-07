@@ -6,12 +6,14 @@ namespace App\Forms\Contact;
 
 use App\Forms\Csrf\AbstractCsrfProtectedForm;
 use Laminas\Filter\StringTrim;
+use Laminas\Filter\StripNewlines;
 use Laminas\Form\Element\Email;
 use Laminas\Form\Element\Submit;
 use Laminas\Form\Element\Text;
 use Laminas\Form\Element\Textarea;
 use Laminas\InputFilter\InputFilterProviderInterface;
 use Laminas\Validator\NotEmpty;
+use Laminas\Validator\Regex;
 use Laminas\Validator\StringLength;
 use Override;
 
@@ -22,13 +24,15 @@ use Override;
  */
 final class ContactForm extends AbstractCsrfProtectedForm implements InputFilterProviderInterface
 {
+    private const string NO_MARKUP = '~\A(?!.*(?:</?[a-z][a-z0-9]*(?:\s[^<>]*)?/?>|\[url\b))~is';
+
     #[Override]
     public function getInputFilterSpecification(): array
     {
         return [
             'name'    => [
                 'required'   => true,
-                'filters'    => [['name' => StringTrim::class]],
+                'filters'    => [['name' => StripNewlines::class], ['name' => StringTrim::class]],
                 'validators' => [
                     $this->notEmpty('Enter your name'),
                     [
@@ -43,6 +47,7 @@ final class ContactForm extends AbstractCsrfProtectedForm implements InputFilter
             'email'   => [
                 'required'      => true,
                 'filters'       => [['name' => StringTrim::class]],
+                'validators'    => [['name' => StringLength::class, 'options' => ['max' => 254]]],
                 'error_message' => 'Enter an email address in the format name@example.com',
             ],
             'message' => [
@@ -51,14 +56,22 @@ final class ContactForm extends AbstractCsrfProtectedForm implements InputFilter
                 'validators' => [
                     $this->notEmpty('Enter your message'),
                     [
-                        'name'    => StringLength::class,
-                        'options' => [
+                        'name'                   => StringLength::class,
+                        'break_chain_on_failure' => true,
+                        'options'                => [
                             'min'      => 10,
                             'max'      => 5000,
                             'messages' => [
                                 StringLength::TOO_SHORT => 'Your message must be at least 10 characters',
                                 StringLength::TOO_LONG  => 'Your message must be 5,000 characters or fewer',
                             ],
+                        ],
+                    ],
+                    [
+                        'name'    => Regex::class,
+                        'options' => [
+                            'pattern'  => self::NO_MARKUP,
+                            'messages' => [Regex::NOT_MATCH => 'Enter your message without HTML or [url] links'],
                         ],
                     ],
                 ],
@@ -85,6 +98,7 @@ final class ContactForm extends AbstractCsrfProtectedForm implements InputFilter
             'attributes' => [
                 'id'             => 'email',
                 'required'       => true,
+                'maxlength'      => 254,
                 'autocomplete'   => 'email',
                 'autocapitalize' => 'none',
                 'spellcheck'     => 'false',
@@ -94,7 +108,7 @@ final class ContactForm extends AbstractCsrfProtectedForm implements InputFilter
         $this->add([
             'name'       => 'message',
             'type'       => Textarea::class,
-            'options'    => ['label' => 'Message', 'hint' => 'Between 10 and 5,000 characters.'],
+            'options'    => ['label' => 'Message', 'hint' => 'Between 10 and 5,000 characters, without HTML.'],
             'attributes' => ['id' => 'message', 'required' => true, 'rows' => 6],
         ]);
 

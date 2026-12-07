@@ -11,7 +11,7 @@ use App\Forms\Search\ProductSearchForm;
  * @var string $term The term that was searched for
  */
 
-$form->prepare();
+$this->prepareFormPresentation($form);
 $summary = 'Search products';
 
 if ($products !== null) {

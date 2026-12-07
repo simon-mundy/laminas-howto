@@ -33,7 +33,6 @@ final class LoginForm extends AbstractCsrfProtectedForm
             'options'    => ['label' => 'Email address'],
             'attributes' => [
                 'id'             => 'email',
-                'required'       => true,
                 'autocomplete'   => 'username',
                 'autocapitalize' => 'none',
                 'spellcheck'     => 'false',
@@ -44,7 +43,7 @@ final class LoginForm extends AbstractCsrfProtectedForm
             'name'       => 'password',
             'type'       => Password::class,
             'options'    => ['label' => 'Password'],
-            'attributes' => ['id' => 'password', 'required' => true, 'autocomplete' => 'current-password'],
+            'attributes' => ['id' => 'password', 'autocomplete' => 'current-password'],
         ]);
 
         $this->add([

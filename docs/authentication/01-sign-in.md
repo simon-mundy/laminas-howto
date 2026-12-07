@@ -58,13 +58,13 @@ On `POST`, give the form the data and ask whether it is valid. The CSRF token an
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="40-51"
+    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="39-50"
     --8<-- "examples/authentication/steps/01-sign-in/mezzio/LoginHandler.2.php"
     ```
 
 === "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="13 34-45"
+    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="13 33-44"
     --8<-- "examples/authentication/steps/01-sign-in/mvc/LoginController.2.php"
     ```
 
@@ -76,13 +76,13 @@ Pass the filtered values to the library. Redirect on success, or reject the cred
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="10 12 29 52-59"
+    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="10 12 28 51-58"
     --8<-- "examples/authentication/steps/01-sign-in/mezzio/LoginHandler.3.php"
     ```
 
 === "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="8 10-12 15 18 28-30 33-34 53-65"
+    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="8 10-12 15 18 27-29 32-33 52-64"
     --8<-- "examples/authentication/steps/01-sign-in/mvc/LoginController.3.php"
     ```
 
@@ -92,13 +92,13 @@ Someone who is already signed in has no use for the form, so redirect them befor
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="35-38"
+    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="34-37"
     --8<-- "examples/authentication/steps/01-sign-in/mezzio/LoginHandler.4.php"
     ```
 
 === "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="36-38"
+    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="35-37"
     --8<-- "examples/authentication/steps/01-sign-in/mvc/LoginController.4.php"
     ```
 
@@ -150,13 +150,13 @@ Empty the session and give it a new ID.
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Handler/LogoutHandler.php" hl_lines="15-16 50-54"
+    ```php title="mezzio/src/App/Handler/LogoutHandler.php" hl_lines="15-16 49-53"
     --8<-- "examples/authentication/steps/01-sign-in/mezzio/LogoutHandler.2.php"
     ```
 
 === "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Controller/LogoutController.php" hl_lines="9 15 24-25 57-60"
+    ```php title="mvc/module/Application/src/Controller/LogoutController.php" hl_lines="9 15 23-24 56-59"
     --8<-- "examples/authentication/steps/01-sign-in/mvc/LogoutController.2.php"
     ```
 

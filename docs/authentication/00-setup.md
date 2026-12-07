@@ -18,7 +18,7 @@ Assumes you have done [chapter 0 of Forms](../forms/00-setup.md), which sets up 
 
 ## Bring in the sign-in form
 
-Both apps use these files from [chapter 2 of Forms](../forms/02-login.md): `LoginForm`, `CredentialCheckerInterface`, `DemoCredentialChecker`, `login.phtml` and `checkbox.phtml`.
+Both apps use these files from [chapter 2 of Forms](../forms/02-login/index.md): `LoginForm`, `CredentialCheckerInterface`, `DemoCredentialChecker`, `login.phtml` and `checkbox.phtml`.
 
 The credential checker is the one place that knows your users. Replace the stand-in with your own user storage:
 

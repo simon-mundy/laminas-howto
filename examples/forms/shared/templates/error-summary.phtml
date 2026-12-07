@@ -2,35 +2,16 @@
 
 declare(strict_types=1);
 
-use Laminas\Form\FieldsetInterface;
-
 /**
  * @var Laminas\View\Renderer\PhpRenderer $this
- * @var Laminas\Form\FormInterface $form
+ * @var Laminas\Form\Form $form
  */
 
-if ($form->getMessages() === []) {
+$errors = $this->prepareFormPresentation($form);
+
+if ([] === $errors) {
     return;
 }
-
-// Messages are nested the way the fields are, so follow each fieldset down to its elements
-$errors = [];
-$collect = static function (FieldsetInterface $fieldset, array $messages, string $context) use (&$collect, &$errors): void {
-    foreach ($messages as $name => $found) {
-        $element = $fieldset->get((string) $name);
-
-        if ($element instanceof FieldsetInterface) {
-            $label = (string) $element->getLabel();
-            $collect($element, $found, $label === '' ? $context : $context . $label . ': ');
-            continue;
-        }
-
-        foreach ($found as $message) {
-            $errors[] = [$element, $context . $message];
-        }
-    }
-};
-$collect($form, $form->getMessages(), '');
 ?>
 <div class="error-summary" role="alert" tabindex="-1" autofocus aria-labelledby="error-summary-title">
     <h2 id="error-summary-title">There is a problem</h2>

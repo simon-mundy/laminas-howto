@@ -6,6 +6,7 @@ namespace App\Forms\Contact;
 
 use App\Forms\Csrf\AbstractCsrfProtectedForm;
 use Laminas\Filter\StringTrim;
+use Laminas\Filter\StripNewlines;
 use Laminas\Form\Element\Email;
 use Laminas\Form\Element\Submit;
 use Laminas\Form\Element\Text;
@@ -28,7 +29,7 @@ final class ContactForm extends AbstractCsrfProtectedForm implements InputFilter
         return [
             'name'    => [
                 'required'   => true,
-                'filters'    => [['name' => StringTrim::class]],
+                'filters'    => [['name' => StripNewlines::class], ['name' => StringTrim::class]],
                 'validators' => [
                     $this->notEmpty('Enter your name'),
                     [
@@ -43,6 +44,7 @@ final class ContactForm extends AbstractCsrfProtectedForm implements InputFilter
             'email'   => [
                 'required'      => true,
                 'filters'       => [['name' => StringTrim::class]],
+                'validators'    => [['name' => StringLength::class, 'options' => ['max' => 254]]],
                 'error_message' => 'Enter an email address in the format name@example.com',
             ],
             'message' => [
@@ -85,6 +87,7 @@ final class ContactForm extends AbstractCsrfProtectedForm implements InputFilter
             'attributes' => [
                 'id'             => 'email',
                 'required'       => true,
+                'maxlength'      => 254,
                 'autocomplete'   => 'email',
                 'autocapitalize' => 'none',
                 'spellcheck'     => 'false',

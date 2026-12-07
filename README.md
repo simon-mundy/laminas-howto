@@ -30,6 +30,12 @@ If `php` on your `PATH` is not 8.4, set `PHP_BINARY`, for example `PHP_BINARY=/o
 
 Before the first run, install the browsers with `cd e2e && npm ci && npx playwright install`.
 
+## Preview the site
+
+```bash
+bin/docs serve   # http://localhost:8000
+```
+
 ## Run an example
 
 ```bash

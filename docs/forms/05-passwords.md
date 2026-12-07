@@ -4,7 +4,7 @@ You will build the three password pages, reusing the password rules from registr
 
 **Try it:** [Mezzio](https://mezzio.practical-code.dev/forgot-password) · [laminas-mvc](https://mvc.practical-code.dev/forgot-password)
 
-**Assumes you have done** [chapter 0](00-setup.md), [chapter 2](02-login.md) and [chapter 3](03-register.md).
+**Assumes you have done** [chapter 0](00-setup.md), [chapter 2](02-login/index.md) and [chapter 3](03-register.md).
 
 | Page | Address | Who uses it |
 |---|---|---|
@@ -128,7 +128,7 @@ Start by accepting the new password. The token is not checked yet, so **do not u
     --8<-- "examples/forms/steps/05-passwords/mvc/ResetPasswordController.1.php"
     ```
 
-A successful reset sends people to the sign-in page from [chapter 2](02-login.md), which shows the confirmation.
+A successful reset sends people to the sign-in page from [chapter 2](02-login/index.md), which shows the confirmation.
 
 ### Step 5: Check the token
 
@@ -140,13 +140,13 @@ Look the token up before showing the form or accepting a password. A wrong, used
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Handler/ResetPasswordHandler.php" hl_lines="9 23 31 37-43 59"
+    ```php title="mezzio/src/App/Handler/ResetPasswordHandler.php" hl_lines="9 23 30 36-42 58"
     --8<-- "examples/forms/steps/05-passwords/mezzio/ResetPasswordHandler.2.php"
     ```
 
 === "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Controller/ResetPasswordController.php" hl_lines="9 14 19 27 32-45 61"
+    ```php title="mvc/module/Application/src/Controller/ResetPasswordController.php" hl_lines="9 14 19 26 31-44 60"
     --8<-- "examples/forms/steps/05-passwords/mvc/ResetPasswordController.2.php"
     ```
 
@@ -156,13 +156,13 @@ Try it at `/reset-password?token=demo-reset-token`.
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Handler/ResetPasswordHandler.php" hl_lines="37-38 44 65 69"
+    ```php title="mezzio/src/App/Handler/ResetPasswordHandler.php" hl_lines="36-37 43 64 68"
     --8<-- "examples/forms/steps/05-passwords/mezzio/ResetPasswordHandler.3.php"
     ```
 
 === "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Controller/ResetPasswordController.php" hl_lines="34-35"
+    ```php title="mvc/module/Application/src/Controller/ResetPasswordController.php" hl_lines="33-34"
     --8<-- "examples/forms/steps/05-passwords/mvc/ResetPasswordController.3.php"
     ```
 
@@ -180,7 +180,7 @@ The current password is not checked until step 9, so **do not use steps 7 and 8 
 --8<-- "examples/forms/steps/05-passwords/shared/change-password.1.phtml"
 ```
 
-The change page also uses the credential check from [chapter 2](02-login.md) and the signed-in person's profile from [chapter 4](04-profile.md):
+The change page also uses the credential check from [chapter 2](02-login/index.md) and the signed-in person's profile from [chapter 4](04-profile.md):
 
 ```php title="shared/src/Login/CredentialCheckerInterface.php"
 --8<-- "examples/forms/shared/src/Login/CredentialCheckerInterface.php"
@@ -228,7 +228,7 @@ The change page also uses the credential check from [chapter 2](02-login.md) and
 
 ### Step 8: Ask for the current password
 
-```php title="shared/src/Password/ChangePasswordForm.php" hl_lines="7 9-10 20 22-36 43-48"
+```php title="shared/src/Password/ChangePasswordForm.php" hl_lines="7 9-10 18 20-34 41-46"
 --8<-- "examples/forms/steps/05-passwords/shared/ChangePasswordForm.2.php"
 ```
 
@@ -240,7 +240,7 @@ The change page also uses the credential check from [chapter 2](02-login.md) and
 
 Let the form report a wrong password:
 
-```php title="shared/src/Password/ChangePasswordForm.php" hl_lines="16-17 24 63-66"
+```php title="shared/src/Password/ChangePasswordForm.php" hl_lines="16-17 22 61-64"
 --8<-- "examples/forms/steps/05-passwords/shared/ChangePasswordForm.3.php"
 ```
 
@@ -248,13 +248,13 @@ Then check it before accepting the new one:
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Handler/ChangePasswordHandler.php" hl_lines="8 10 30-31 52-53 55-63"
+    ```php title="mezzio/src/App/Handler/ChangePasswordHandler.php" hl_lines="8 10 29-30 51-52 54-62"
     --8<-- "examples/forms/steps/05-passwords/mezzio/ChangePasswordHandler.2.php"
     ```
 
 === "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Controller/ChangePasswordController.php" hl_lines="8 10 25-26 46-47 49-57"
+    ```php title="mvc/module/Application/src/Controller/ChangePasswordController.php" hl_lines="8 10 24-25 45-46 48-56"
     --8<-- "examples/forms/steps/05-passwords/mvc/ChangePasswordController.2.php"
     ```
 

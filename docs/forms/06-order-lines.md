@@ -118,7 +118,7 @@ Once the number of lines can change, a request decides what arrives. Make it saf
 
 The form tidies the lines, adds a blank one when asked, and counts them so there can be a limit:
 
-```php title="shared/src/Order/OrderForm.php" hl_lines="10 15 19-23 27-29 37-39 45 62-66 90 92-108 136-140 154-180"
+```php title="shared/src/Order/OrderForm.php" hl_lines="10 15 19-23 27-29 35-37 43 60-64 88 90-106 134-138 152-178"
 --8<-- "examples/forms/steps/06-order-lines/shared/OrderForm.2.php"
 ```
 
@@ -130,13 +130,13 @@ Adding a line only shows the form again, without validating or saving:
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Handler/OrderHandler.php" hl_lines="51-52"
+    ```php title="mezzio/src/App/Handler/OrderHandler.php" hl_lines="50-51"
     --8<-- "examples/forms/steps/06-order-lines/mezzio/OrderHandler.2.php"
     ```
 
 === "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Controller/OrderController.php" hl_lines="45-46"
+    ```php title="mvc/module/Application/src/Controller/OrderController.php" hl_lines="44-45"
     --8<-- "examples/forms/steps/06-order-lines/mvc/OrderController.2.php"
     ```
 
@@ -144,11 +144,11 @@ Adding a line only shows the form again, without validating or saving:
 
 ### Step 8: Add a button to each line
 
-```php title="shared/src/Order/LineFieldset.php" hl_lines="8 53 85-95 111"
+```php title="shared/src/Order/LineFieldset.php" hl_lines="8 51 83-93 109"
 --8<-- "examples/forms/steps/06-order-lines/shared/LineFieldset.2.php"
 ```
 
-```php title="shared/src/Order/OrderForm.php" hl_lines="28 89-94 139 171"
+```php title="shared/src/Order/OrderForm.php" hl_lines="28 87-92 137 169"
 --8<-- "examples/forms/steps/06-order-lines/shared/OrderForm.3.php"
 ```
 
@@ -162,7 +162,7 @@ The extra "Save order" button at the top stops the Enter key removing a line:
 
 ### Step 9: Move focus and say what changed
 
-```php title="shared/src/Order/OrderForm.php" hl_lines="18 23 43-44 163-174 176 190 201-209 214-220"
+```php title="shared/src/Order/OrderForm.php" hl_lines="18 23 41-42 161-172 174 188 199-207 212-218"
 --8<-- "examples/forms/steps/06-order-lines/shared/OrderForm.4.php"
 ```
 
@@ -186,7 +186,7 @@ The extra "Save order" button at the top stops the Enter key removing a line:
 
 **New objects, not reused ones.** By default the collection gives the first submitted line to the first existing object, the second to the second, and so on. Remove line 1, and line 2's values land in line 1's object. Properties that are not fields, such as a database ID, would then belong to the wrong line. `create_new_objects` builds fresh objects instead.
 
-**Each line needs its own ids and a name.** `prepare()` numbers the lines. The `legend` tells a screen reader which "Quantity" this is, and the error summary repeats it.
+**Each line needs its own ids and a name.** The form's `prepare()` numbers the lines, and `prepareFormPresentation()` calls it. The `legend` tells a screen reader which "Quantity" this is, and the error summary repeats it.
 
 **Keep your place.** After adding a line, focus moves to it. After removing one, focus moves to "Add another line", so keyboard users are not sent back to the top of the page.
 

@@ -4,7 +4,7 @@ You will give a form a dependency, check a value against your data, compare two 
 
 **Try it:** [Mezzio](https://mezzio.practical-code.dev/register) · [laminas-mvc](https://mvc.practical-code.dev/register)
 
-**Assumes you have done** [chapter 0](00-setup.md) and [chapter 2](02-login.md).
+**Assumes you have done** [chapter 0](00-setup.md) and [chapter 2](02-login/index.md).
 
 You will build the form one step at a time. Each changed file is shown whole, with new and changed lines highlighted.
 
@@ -26,7 +26,7 @@ The `Email` element has its own format validator. This sets its message, and mak
 
 ### Step 3: Handle the request
 
-This is the pattern from [chapter 1](01-contact.md), and it does not change again in this chapter.
+This is the pattern from [chapter 1](01-contact/index.md), and it does not change again in this chapter.
 
 === "Mezzio"
 
@@ -96,7 +96,7 @@ A small validator turns the answer into an error message:
 
 The form receives the interface in its constructor:
 
-```php title="shared/src/Register/RegisterForm.php" hl_lines="22-23 32-36 63"
+```php title="shared/src/Register/RegisterForm.php" hl_lines="22-23 30-34 61"
 --8<-- "examples/forms/steps/03-register/shared/RegisterForm.2.php"
 ```
 
@@ -110,7 +110,7 @@ Register the stand-in with your services, and the factory under `form_elements`:
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/RegisterConfigProvider.php" hl_lines="7-10 13 23-25 27-34"
+    ```php title="mezzio/src/App/RegisterConfigProvider.php" hl_lines="7-10 13 22-24 26-33"
     --8<-- "examples/forms/steps/03-register/mezzio/RegisterConfigProvider.2.php"
     ```
 
@@ -138,7 +138,7 @@ The rules live in an input filter of their own, because [chapter 5](05-passwords
 
 Extend the new base class and add the fields:
 
-```php title="shared/src/Register/RegisterForm.php" hl_lines="7 26 28 100"
+```php title="shared/src/Register/RegisterForm.php" hl_lines="7 24 26 98"
 --8<-- "examples/forms/steps/03-register/shared/RegisterForm.3.php"
 ```
 
@@ -150,11 +150,11 @@ Extend the new base class and add the fields:
 
 ### Step 9: Add the terms checkbox
 
-```php title="shared/src/Register/RegisterForm.php" hl_lines="9 15 68-73 111-117"
+```php title="shared/src/Register/RegisterForm.php" hl_lines="9 15 66-71 109-115"
 --8<-- "examples/forms/steps/03-register/shared/RegisterForm.4.php"
 ```
 
-The template uses the checkbox partial from [chapter 2](02-login.md). Register it under `forms::checkbox` if you skipped that chapter:
+The template uses the checkbox partial from [chapter 2](02-login/index.md). Register it under `forms::checkbox` if you skipped that chapter:
 
 ```php+html title="shared/templates/checkbox.phtml"
 --8<-- "examples/forms/shared/templates/checkbox.phtml"

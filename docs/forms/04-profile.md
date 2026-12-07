@@ -44,7 +44,7 @@ The handler or controller asks for the signed-in person's profile through a one-
 
 ### Step 4: Handle the request
 
-This is the pattern from [chapter 1](01-contact.md). The fields start empty.
+This is the pattern from [chapter 1](01-contact/index.md). The fields start empty.
 
 === "Mezzio"
 
@@ -100,13 +100,13 @@ In `laminas-mvc`, merge the file into your module configuration, as `Module` doe
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Handler/ProfileHandler.php" hl_lines="8 10 30 43-44 52-55"
+    ```php title="mezzio/src/App/Handler/ProfileHandler.php" hl_lines="8 10 29 42-43 51-54"
     --8<-- "examples/forms/steps/04-profile/mezzio/ProfileHandler.2.php"
     ```
 
 === "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Controller/ProfileController.php" hl_lines="8 10 25 32-33 46-49"
+    ```php title="mvc/module/Application/src/Controller/ProfileController.php" hl_lines="8 10 24 31-32 45-48"
     --8<-- "examples/forms/steps/04-profile/mvc/ProfileController.2.php"
     ```
 
@@ -114,7 +114,7 @@ In `laminas-mvc`, merge the file into your module configuration, as `Module` doe
 
 ### Step 7: A select
 
-```php title="shared/src/Profile/ProfileForm.php" hl_lines="10 30-36 45 53 58-61 101-111"
+```php title="shared/src/Profile/ProfileForm.php" hl_lines="10 28-34 43 51 56-59 99-109"
 --8<-- "examples/forms/steps/04-profile/shared/ProfileForm.2.php"
 ```
 
@@ -126,7 +126,7 @@ In `laminas-mvc`, merge the file into your module configuration, as `Module` doe
 
 A website and a short description. `ToNull` turns an empty box into `null`.
 
-```php title="shared/src/Profile/ProfileForm.php" hl_lines="9 14-15 20 66-77 128-141 154-159"
+```php title="shared/src/Profile/ProfileForm.php" hl_lines="9 14-15 20 64-75 126-139 152-157"
 --8<-- "examples/forms/steps/04-profile/shared/ProfileForm.3.php"
 ```
 
@@ -136,7 +136,7 @@ A website and a short description. `ToNull` turns an empty box into `null`.
 
 ### Step 9: Radio buttons
 
-```php title="shared/src/Profile/ProfileForm.php" hl_lines="11 41-46 85-88 153-159"
+```php title="shared/src/Profile/ProfileForm.php" hl_lines="11 39-44 83-86 151-157"
 --8<-- "examples/forms/steps/04-profile/shared/ProfileForm.4.php"
 ```
 
@@ -176,7 +176,7 @@ People must be able to keep their own address, which that lookup reports as take
 
 ### Step 11: Give the form the dependency
 
-```php title="shared/src/Profile/ProfileForm.php" hl_lines="8-9 30-31 55-59 65-67 82"
+```php title="shared/src/Profile/ProfileForm.php" hl_lines="8-9 31-32 53-57 63-65 80"
 --8<-- "examples/forms/steps/04-profile/shared/ProfileForm.5.php"
 ```
 
@@ -188,7 +188,7 @@ Register the lookup with your services, and the factory under `form_elements`:
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/ProfileConfigProvider.php" hl_lines="8-9 11-12 24 26-27 30-37"
+    ```php title="mezzio/src/App/ProfileConfigProvider.php" hl_lines="8-9 11-12 23 25-26 29-36"
     --8<-- "examples/forms/steps/04-profile/mezzio/ProfileConfigProvider.2.php"
     ```
 

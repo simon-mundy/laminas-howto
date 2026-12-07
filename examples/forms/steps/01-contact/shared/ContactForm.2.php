@@ -6,6 +6,7 @@ namespace App\Forms\Contact;
 
 use App\Forms\Csrf\AbstractCsrfProtectedForm;
 use Laminas\Filter\StringTrim;
+use Laminas\Filter\StripNewlines;
 use Laminas\Form\Element\Email;
 use Laminas\Form\Element\Submit;
 use Laminas\Form\Element\Text;
@@ -24,18 +25,9 @@ final class ContactForm extends AbstractCsrfProtectedForm implements InputFilter
     public function getInputFilterSpecification(): array
     {
         return [
-            'name'    => [
-                'required' => true,
-                'filters'  => [['name' => StringTrim::class]],
-            ],
-            'email'   => [
-                'required' => true,
-                'filters'  => [['name' => StringTrim::class]],
-            ],
-            'message' => [
-                'required' => true,
-                'filters'  => [['name' => StringTrim::class]],
-            ],
+            'name'    => ['filters' => [['name' => StripNewlines::class], ['name' => StringTrim::class]]],
+            'email'   => ['filters' => [['name' => StringTrim::class]]],
+            'message' => ['filters' => [['name' => StringTrim::class]]],
         ];
     }
 
@@ -48,7 +40,7 @@ final class ContactForm extends AbstractCsrfProtectedForm implements InputFilter
             'name'       => 'name',
             'type'       => Text::class,
             'options'    => ['label' => 'Your name'],
-            'attributes' => ['id' => 'name', 'required' => true, 'maxlength' => 100, 'autocomplete' => 'name'],
+            'attributes' => ['id' => 'name', 'autocomplete' => 'name'],
         ]);
 
         $this->add([
@@ -57,7 +49,6 @@ final class ContactForm extends AbstractCsrfProtectedForm implements InputFilter
             'options'    => ['label' => 'Email address'],
             'attributes' => [
                 'id'             => 'email',
-                'required'       => true,
                 'autocomplete'   => 'email',
                 'autocapitalize' => 'none',
                 'spellcheck'     => 'false',
@@ -67,8 +58,8 @@ final class ContactForm extends AbstractCsrfProtectedForm implements InputFilter
         $this->add([
             'name'       => 'message',
             'type'       => Textarea::class,
-            'options'    => ['label' => 'Message', 'hint' => 'Between 10 and 5,000 characters.'],
-            'attributes' => ['id' => 'message', 'required' => true, 'rows' => 6],
+            'options'    => ['label' => 'Message'],
+            'attributes' => ['id' => 'message', 'rows' => 6],
         ]);
 
         $this->add([

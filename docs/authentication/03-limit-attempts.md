@@ -40,7 +40,7 @@ Count each attempt against the email address, and refuse after five.
 
 Someone can try one common password against many accounts. Count the visitor's IP address as well.
 
-```php title="shared/src/SignInThrottle.php" hl_lines="11 19 31-32 34 36-39"
+```php title="shared/src/SignInThrottle.php" hl_lines="11 17 29-30 32 34-37"
 --8<-- "examples/authentication/steps/03-limit-attempts/shared/SignInThrottle.2.php"
 ```
 
@@ -48,7 +48,7 @@ Someone can try one common password against many accounts. Count the visitor's I
 
 A person who gets in should not carry their typing mistakes forward.
 
-```php title="shared/src/SignInThrottle.php" hl_lines="42-46"
+```php title="shared/src/SignInThrottle.php" hl_lines="40-44"
 --8<-- "examples/authentication/steps/03-limit-attempts/shared/SignInThrottle.3.php"
 ```
 
@@ -64,7 +64,7 @@ A person who gets in should not carry their typing mistakes forward.
     --8<-- "examples/authentication/mezzio/src/App/SignInLimitConfigProvider.php"
     ```
 
-    ```php title="mezzio/src/App/Handler/LoginHandlerFactory.php" hl_lines="7 22"
+    ```php title="mezzio/src/App/Handler/LoginHandlerFactory.php" hl_lines="7 21"
     --8<-- "examples/authentication/steps/03-limit-attempts/mezzio/LoginHandlerFactory.1.php"
     ```
 
@@ -76,7 +76,7 @@ A person who gets in should not carry their typing mistakes forward.
     --8<-- "examples/authentication/mvc/module/Application/config/sign-in-limit.config.php"
     ```
 
-    ```php title="mvc/module/Application/src/Controller/LoginControllerFactory.php" hl_lines="7 26"
+    ```php title="mvc/module/Application/src/Controller/LoginControllerFactory.php" hl_lines="7 25"
     --8<-- "examples/authentication/steps/03-limit-attempts/mvc/LoginControllerFactory.1.php"
     ```
 
@@ -90,13 +90,13 @@ When the limiter says no, check nothing. Answer with status 429 and say how long
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="8 34 62-73"
+    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="8 33 61-72"
     --8<-- "examples/authentication/steps/03-limit-attempts/mezzio/LoginHandler.1.php"
     ```
 
 === "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="8 16 34 61-73"
+    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="8 16 33 60-72"
     --8<-- "examples/authentication/steps/03-limit-attempts/mvc/LoginController.1.php"
     ```
 
@@ -104,13 +104,13 @@ When the limiter says no, check nothing. Answer with status 429 and say how long
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="76"
+    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="75"
     --8<-- "examples/authentication/steps/03-limit-attempts/mezzio/LoginHandler.2.php"
     ```
 
 === "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="80"
+    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="79"
     --8<-- "examples/authentication/steps/03-limit-attempts/mvc/LoginController.2.php"
     ```
 

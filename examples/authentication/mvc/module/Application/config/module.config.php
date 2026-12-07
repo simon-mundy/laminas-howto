@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Application;
 
 use App\Forms\Csrf\CsrfGuardInterface;
+use App\Forms\View\PrepareFormPresentation;
+use Laminas\ServiceManager\Factory\InvokableFactory;
 use Laminas\Session\Storage\SessionArrayStorage;
 
 return [
@@ -19,6 +21,10 @@ return [
     ],
     'session_storage' => [
         'type' => SessionArrayStorage::class,
+    ],
+    'view_helpers'    => [
+        'aliases'   => ['prepareFormPresentation' => PrepareFormPresentation::class],
+        'factories' => [PrepareFormPresentation::class => InvokableFactory::class],
     ],
     'view_manager'    => [
         'doctype'            => 'HTML5',

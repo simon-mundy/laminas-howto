@@ -8,7 +8,7 @@ declare(strict_types=1);
  * @var string|null $status
  */
 
-$form->prepare();
+$this->prepareFormPresentation($form);
 $this->headTitle($form->getMessages() === [] ? 'Contact us' : 'Error: Contact us', 'SET');
 ?>
 <?= $this->partial('forms::error-summary', ['form' => $form]) ?>

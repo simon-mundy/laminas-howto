@@ -9,9 +9,19 @@ nav:
   - Home: index.md
   - Forms:
       - Overview: forms/index.md
-      - "0. Wire up laminas-form": forms/00-setup.md
-      - "1. Contact form": forms/01-contact.md
-      - "2. Sign-in form": forms/02-login.md
+      - Setup: forms/00-setup.md
+      - "1. Contact form":
+          - Overview: forms/01-contact/index.md
+          - Build the form: forms/01-contact/build.md
+          - Process submissions: forms/01-contact/process.md
+          - Polish: forms/01-contact/polish.md
+          - Next steps: forms/01-contact/next-steps.md
+      - "2. Sign-in form":
+          - Overview: forms/02-login/index.md
+          - Build the form: forms/02-login/build.md
+          - Check sign-ins: forms/02-login/sign-ins.md
+          - Polish: forms/02-login/polish.md
+          - Next steps: forms/02-login/next-steps.md
       - "3. Registration form": forms/03-register.md
       - "4. Edit profile form": forms/04-profile.md
       - "5. Password forms": forms/05-passwords.md
@@ -30,11 +40,14 @@ nav:
       - Set up an MVC controller: prerequisites/mvc/controller.md
       - Register routes: prerequisites/routes.md
       - Set up sessions: prerequisites/sessions.md
+  - Glossary: glossary.md
 theme:
   language: en
   features:
     - content.code.copy
     - content.tabs.link
+    - content.tooltips
+    - navigation.footer
 markdown_extensions:
   - admonition
   - tables
@@ -45,3 +58,4 @@ markdown_extensions:
   - pymdownx.snippets:
       base_path: ["."]
       check_paths: true
+  - listing_filter
