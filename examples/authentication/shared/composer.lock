@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fff950cea8a728cea7ab720e8d16176c",
+    "content-hash": "7b421770de8f4acc36081fa5d0f200f4",
     "packages": [
         {
             "name": "laminas-howto/forms-shared",
@@ -2908,7 +2908,8 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": "~8.4.0"
+        "php": "~8.4.0",
+        "ext-pdo_sqlite": "*"
     },
     "platform-dev": {},
     "plugin-api-version": "2.9.0"

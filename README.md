@@ -18,7 +18,7 @@ An independent project, not affiliated with the Laminas Project.
 
 ## Requirements
 
-PHP 8.4 with `intl` and `fileinfo`, Composer, [Mago](https://mago.carthage.software/), Node and [uv](https://docs.astral.sh/uv/).
+PHP 8.4 with `intl` and `fileinfo`, Composer, [Mago](https://mago.carthage.software/) 1.62.0 (the version CI uses), Node and [uv](https://docs.astral.sh/uv/).
 
 ## Check everything
 

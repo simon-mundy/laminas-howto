@@ -31,7 +31,7 @@ jobs:
           php-version: "8.4"
           extensions: intl
           coverage: pcov
-          tools: mago
+          tools: mago:1.62.0
       - run: composer "$DEPENDENCIES" --no-interaction --no-progress
       - run: composer cs-check
       - run: composer static-analysis
