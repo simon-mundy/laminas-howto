@@ -34,3 +34,16 @@ cd examples/forms/shared && composer install && composer check
 cd ../mezzio && composer install && composer check
 cd ../mvc && composer install && composer check
 ```
+
+## Change the examples' styles
+
+The compiled stylesheet is committed, so the examples need no build tools. To change it, you need Node. Run these from `examples/forms/assets`:
+
+```bash
+npm ci
+npm run watch   # rebuild while you edit
+npm run build   # build once, for all four example applications
+npm run check   # confirm each application's copy is up to date
+```
+
+Edit the `.scss` files, never the compiled CSS. [Styling forms](styling.md) explains what each file does.
