@@ -1,27 +1,23 @@
 # Preface
 
-It was around Y2K time that I was a web designer trying desperately to learn ‘real’ code so that I could bypass having to work with a team of very conservative back-end coders and instead bring my static visuals to life in a ‘real’ website.
+Around Y2K, I was a web designer often stuck waiting on a team of very conservative back-end coders who weren’t so keen to push the envelope. I actually wanted to bring my designs to life myself - and free myself from the shackles of ‘no’ - so I taught myself PHP 4 on my little iMac, right about the time Mac OS X Server was released. I'd programmed in BASIC as a kid, so code wasn't foreign, but the learning curve was steep and I dived right into it.
 
-Around that time we had no such luxury of AI, nor such rich Google results, nor even the incredible diversity of back-end tools we have now. I tried in vain to learn ASP, but the reality was I didn’t really like the aesthetics of it nor having to switch my brain to using Windows-based software to run my experiments. I needed something a little more accessible and able to be installed on my little iMac. Mac OS X Server was a start, and it came with PHP 4 and the promise of going it alone. I used to program in BASIC as a kid so the concept of programming wasn’t foreign. But the learning curve was steep. As a graphic designer turned digital developer I had to dive in the deep end and hope I could swim.
+I dog-paddled hard for a good while.
 
-I dog-paddled hard for a good period of time.
+What held me down most wasn't the code dialect itself. It was code that didn't explain itself. Poorly named methods. What is that variable for? Why are we doing that? Why did you pick this arbitrary value for validation? The examples I learned from showed *what* to type, rarely *why* or *when*.
 
-I’ve often found that it’s taken me way longer to learn code if I can’t see it, and it also needs to speak to me in a way I can understand in plain-speak. What is that variable? Why are we doing that? Why did you pick this arbitrary value for validation?
+My shining light for front end design back in those days was Jakob Nielsen:
 
-My textbook for understanding all things front-end around that time was written by Jakob Nielsen, and it really spoke to my soul.
-
-> By leveraging existing mental models, we can create superior user experiences in which the users can focus on their tasks rather than on learning new models.
+> On the Web, usability is a necessary condition for survival. If a website is difficult to use, people leave. If the homepage fails to clearly state what a company offers and what users can do on the site, people leave. If users get lost on a website, they leave. If a website's information is hard to read or doesn't answer users' key questions, they leave. Note a pattern here?.
 >
-> — Jakob Nielsen
+> — "Usability 101: Introduction to Usability" by Jakob Nielsen
 
-Made perfect sense to me. Be clear, be accessible, be open to the way others like to work.
+The same can be said of code tutorials. We should be clear, be accessible, and meet people where they are.
 
-Above all, I also wanted to create ‘beautiful’ code that solved problems in the most direct, simple and elegant way possible. Problem was, most of the PHP textbooks of the time did not. I don’t wish to be disparaging of all the wonderful samples of code I absorbed at the time. Especially the O’Reilly series, they lifted me far above my ability at the time and turbocharged my learning. But it wasn’t until the next year or two that I really got the grasp of OOP and the power that it brought.
+What finally worked for me was starting from a practical problem and working backwards to the parts that solve it. I'd put them together, tear them apart and reassemble them until I had something I was proud of, even if nobody else ever saw it.
 
-All this to say... I needed practical examples to help me visualise my problems and what I wanted to solve. Nothing really provided this in the way I needed to learn. By starting with the practical problem I could better grasp a solution by working backwards and ending up with the component parts I needed. Then I put them together, tore them apart, re-assembled ad nauseum until they resembled something I was proud of, even if no-one ever saw the raw code.
+That's what these examples are for. Each starts with a real-world problem, solves it directly, and explains every decision along the way. They draw on over 25 years of writing PHP, much of it with Zend Framework and now [Laminas](https://getlaminas.org/) and Mezzio, and on the wonderful people I've learned from along the way. Every listing is tested, so you can rely on it as a reference and attempts to apply best-practice, convention and standards as of 2026.
 
-These practical examples represent over 25 years of my understanding of programming, solving problems in a direct and simple way, and using one of the best frameworks I’ve been involved in - [the Laminas Project](https://getlaminas.org/) (formerly Zend Framework) and Mezzio. And I’ve had some wonderful minds to learn from to help me become a better and more disciplined coder.
-
-I hope you find them useful, I hope you use them to leap from platform to platform making better applications, and most importantly I hope they save the most precious resource of all, your time.
+I hope they help you build better applications, on whatever platform you land on next. Most of all, I hope they save you the most precious resource of all: your time.
 
 — Simon Mundy, PeptoLab
