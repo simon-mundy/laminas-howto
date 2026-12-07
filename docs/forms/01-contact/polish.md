@@ -6,11 +6,11 @@ Before calling it done, we'll make the form accessible and check for common mist
 
 The form works, and now we want it to work well for everyone, including people who use a screen reader or only a keyboard. This is where we replace the quick `formRow()` approach from [step 2](build.md#step-2-write-a-template).
 
-`formRow()` doesn't show hints, flag a field as wrong with `aria-invalid`, or connect an error message to its field with `aria-describedby`. It also puts errors after the field, where they're easy to miss. The [field partial](../00-setup.md#accessible-field-and-error-templates) from your component setup does all of these.
+`formRow()` doesn't show hints, flag a field as wrong with `aria-invalid`, or connect an error message to its field with `aria-describedby`. It also puts errors after the field, where they're easy to miss. The [field partial](../00-setup.md#accessible-field-and-error-templates) from your component setup does all of these, helped by `prepareFormPresentation()`, which now takes the place of `$form->prepare()`. It prepares the form as before, and also connects each field to its hint and error.
 
 We also add an error summary at the top, which lists every problem with a link to each field, tell visitors that all fields are required, and start the page title with "Error:" when something needs fixing.
 
-```php+html title="shared/templates/contact.phtml" hl_lines="12 14 22 26-28"
+```php+html title="shared/templates/contact.phtml" hl_lines="11-12 14 22 26-28"
 --8<-- "examples/forms/steps/01-contact/shared/contact.3.phtml"
 ```
 

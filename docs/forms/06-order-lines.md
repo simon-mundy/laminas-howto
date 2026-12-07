@@ -186,7 +186,7 @@ The extra "Save order" button at the top stops the Enter key removing a line:
 
 **New objects, not reused ones.** By default the collection gives the first submitted line to the first existing object, the second to the second, and so on. Remove line 1, and line 2's values land in line 1's object. Properties that are not fields, such as a database ID, would then belong to the wrong line. `create_new_objects` builds fresh objects instead.
 
-**Each line needs its own ids and a name.** `prepare()` numbers the lines. The `legend` tells a screen reader which "Quantity" this is, and the error summary repeats it.
+**Each line needs its own ids and a name.** The form's `prepare()` numbers the lines, and `prepareFormPresentation()` calls it. The `legend` tells a screen reader which "Quantity" this is, and the error summary repeats it.
 
 **Keep your place.** After adding a line, focus moves to it. After removing one, focus moves to "Add another line", so keyboard users are not sent back to the top of the page.
 

@@ -9,10 +9,6 @@ declare(strict_types=1);
 
 $id = (string) $element->getAttribute('id');
 $hasErrors = $element->getMessages() !== [];
-
-if ($hasErrors) {
-    $element->setAttribute('aria-invalid', 'true');
-}
 ?>
 <fieldset class="field checkboxes"<?= $hasErrors ? ' aria-describedby="' . $this->escapeHtmlAttr($id) . '-error"' : '' ?>>
     <legend><?= $this->escapeHtml($element->getLabel()) ?></legend>

@@ -9,7 +9,7 @@ declare(strict_types=1);
  */
 
 // Preparing a form with a file field sets enctype="multipart/form-data"
-$form->prepare();
+$this->prepareFormPresentation($form);
 $this->headTitle($form->getMessages() === [] ? 'Change your photo' : 'Error: Change your photo', 'SET');
 ?>
 <?= $this->partial('forms::error-summary', ['form' => $form]) ?>

@@ -130,7 +130,7 @@ When a request is bigger than PHP allows, no fields or files arrive at all. See 
 
 **The page helps before anything is sent.** The hint states the rules and is tied to the field with `aria-describedby`. `accept` narrows what the file chooser offers. Neither replaces the validators.
 
-**`multipart/form-data` comes from `prepare()`.** Without it the browser sends only the file's name. Call `prepare()` before opening the form.
+**`multipart/form-data` comes from `prepare()`.** Without it the browser sends only the file's name. `prepareFormPresentation()` calls `prepare()`, so use it before opening the form.
 
 **A file field cannot be refilled.** After any error the person has to choose the file again.
 
@@ -177,7 +177,7 @@ None of these are built or tested here. Add the ones your site needs.
 
 - Trusting the file name, extension or browser supplied type.
 - Using `IsImage` for pictures you will show to other people.
-- Forgetting `prepare()`, so the form is not multipart.
+- Forgetting `prepareFormPresentation()`, so the form is not multipart.
 - Allowing more in `Size` than `upload_max_filesize` permits.
 - Assuming a POST request always has fields.
 - Storing uploads where the web server will run them.
