@@ -10,7 +10,7 @@ My shining light for front end design back in those days was Jakob Nielsen:
 
 > On the Web, usability is a necessary condition for survival. If a website is difficult to use, people leave. If the homepage fails to clearly state what a company offers and what users can do on the site, people leave. If users get lost on a website, they leave. If a website's information is hard to read or doesn't answer users' key questions, they leave. Note a pattern here?
 >
-> — "Usability 101: Introduction to Usability" by Jakob Nielsen
+> — "[Usability 101: Introduction to Usability](https://www.nngroup.com/articles/usability-101-introduction-to-usability/jn/)" by Jakob Nielsen
 
 Tutorials are no different. If readers get lost, they leave too. We should be clear, be accessible, and meet people where they are.
 
