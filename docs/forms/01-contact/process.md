@@ -1,0 +1,100 @@
+# Process submissions
+
+Your form is on the page, but it doesn't yet do anything with what people send. Here you'll tidy and check each submission, then accept the ones that pass.
+
+## Step 5: Tidy the input
+
+People don't always type what you'd expect, and some of what arrives isn't typed by a person at all. Before we judge a submission, we want to tidy it.
+
+We do this with an [input filter][input-filter], defined on the form itself by implementing `InputFilterProviderInterface`. `StringTrim` removes stray spaces from the start and end of every field.
+
+The name also passes through `StripNewlines`. A name has no need for line breaks, but they matter if your mail code puts the name in a header such as the subject. A "name" carrying a line break followed by `Bcc:` could then send copies of your email to strangers. Removing the line breaks leaves it as one harmless, odd-looking name. The message keeps its line breaks, because people write in paragraphs.
+
+```php title="shared/src/Contact/ContactForm.php" hl_lines="8-9 14 20 22-30"
+--8<-- "examples/forms/steps/01-contact/shared/ContactForm.2.php"
+```
+
+You won't see any difference in your browser yet. [Filters][filter] only run when the form is checked, which we'll do in step 7.
+
+## Step 6: Decide what to accept
+
+Tidy input can still be empty, far too long or an advert. Now we describe what we're willing to accept, and what to tell someone whose submission doesn't fit.
+
+Every field is `required`. Filters run before these checks, so a message made only of spaces is trimmed to nothing and counts as empty.
+
+| Field | Rule | Why |
+|---|---|---|
+| Name | At most 100 characters | Room for almost any real name, but not a paragraph of advertising |
+| Email | Shaped like an address | The `Email` element brings this check with it. It can't tell you whether the address exists |
+| Email | At most 254 characters | The longest address that mail systems can deliver to. The `Email` element's check sets no overall limit |
+| Message | At least 10 characters | Catches "hi" and "test". It also rejects "Call me", so lower it if that suits your site |
+| Message | At most 5,000 characters | Several pages of text, while stopping huge submissions being stored or emailed |
+| Message | No HTML or `[url]` links | A plain message has no use for them, and spam often does |
+
+The email limit comes from the mail standards. The other numbers are our own judgement, so change them to suit your site.
+
+For HTML, we reject the message and say why, instead of quietly removing tags. A filter such as `StripTags` would also cut honest text: "I <3 your site" would arrive as "I". Our `Regex` [validator][validator] only looks for things shaped like tags, so that message and ordinary web addresses are accepted. It deters some spam, not all of it.
+
+Each rule has its own message, saying what to do next in everyday words. `break_chain_on_failure` stops at the first problem, so someone who leaves a box empty isn't also told it's too short. For the email address, `error_message` replaces all the messages with a single one showing the expected format.
+
+We also tell the browser about these rules, so it can help your visitor: `required` on each field, `maxlength` on the name and email, and a hint under the message. We leave `maxlength` off the message, because a browser would silently cut a long pasted message short. Anyone can send a request without using your page, so the validators are what protect you.
+
+```php title="shared/src/Contact/ContactForm.php" hl_lines="15-17 25 31-76 89 98-99 109-110 120-128"
+--8<-- "examples/forms/steps/01-contact/shared/ContactForm.3.php"
+```
+
+## Step 7: Check the submission
+
+The form now knows its rules, so we can hand it what the visitor sent and ask whether it passes.
+
+Opening the page is a `GET` request, and pressing send is a `POST`. On a `POST`, your [handler][handler] or [controller][controller] reads the submitted values from the request, passes them to the form with `setData()`, then calls `isValid()`. That one call runs the filters, then the checks, including the [CSRF][csrf] value.
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/ContactHandler.php" hl_lines="35-43"
+    --8<-- "examples/forms/steps/01-contact/mezzio/ContactHandler.2.php"
+    ```
+
+=== "Laminas MVC"
+
+    ```php title="mvc/module/Application/src/Controller/ContactController.php" hl_lines="10 12 27-38"
+    --8<-- "examples/forms/steps/01-contact/mvc/ContactController.2.php"
+    ```
+
+Try sending a message that just says "Hi", and your wording appears beside it. A complete message comes back still filled in, because we haven't told the application what to do with it. That's step 8.
+
+## Step 8: Accept the message
+
+The message has passed, so this is where your application does something with it. Look for the "Send the message here" comment: that's the place to email it, save it or both. Always use the values from `getData()`, which have been through your filters, rather than the raw request.
+
+Passing validation doesn't make a message safe everywhere. If you show it on a page, escape it with `escapeHtml()`. If you email it, send it as plain text from your own address, and use the visitor's address only as `Reply-To`.
+
+We then want the visitor to know it worked. We store a short confirmation as a [flash message][flash-message], which lasts just long enough to appear on the next page, and redirect back to `/contact`. We redirect with a `303` status, which tells the browser to fetch the page afresh with a `GET`. Refreshing then only shows the page again, rather than sending the same message twice.
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/ContactHandler.php" hl_lines="10 14-15 34-35 46-49 54-55"
+    --8<-- "examples/forms/steps/01-contact/mezzio/ContactHandler.3.php"
+    ```
+
+=== "Laminas MVC"
+
+    ```php title="mvc/module/Application/src/Controller/ContactController.php" hl_lines="11 13 24 31-32 40-43 48-49"
+    --8<-- "examples/forms/steps/01-contact/mvc/ContactController.3.php"
+    ```
+
+Finally, show the confirmation in your template. The `role="status"` and `autofocus` attributes make sure people using a screen reader or keyboard are taken to it.
+
+```php+html title="shared/templates/contact.phtml" hl_lines="8 16-18"
+--8<-- "examples/forms/steps/01-contact/shared/contact.2.phtml"
+```
+
+Send a complete message now and you'll see the thank you. Nothing has really been sent until you replace that comment with your own code.
+
+[controller]: ../../glossary.md#controller "In Laminas MVC, a class that groups actions. Each action responds to a request, usually by preparing what a page needs."
+[csrf]: ../../glossary.md#csrf "Cross-site request forgery: another website making a visitor’s browser submit your form without them meaning to. A hidden value, checked on arrival, prevents it."
+[filter]: ../../glossary.md#filter "A rule that tidies a value before it’s checked, such as trimming spaces."
+[flash-message]: ../../glossary.md#flash-message "A short message kept just long enough to appear on the next page, such as a confirmation after a redirect."
+[handler]: ../../glossary.md#handler "In Mezzio, a class that takes a request and returns a response."
+[input-filter]: ../../glossary.md#input-filter "The description of the data a form accepts: which fields are required, and their filters and validators."
+[validator]: ../../glossary.md#validator "A check that decides whether a value is acceptable, and explains why if it isn’t."

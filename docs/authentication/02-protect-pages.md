@@ -76,13 +76,13 @@ Then store the address:
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Authentication/RequireSignInMiddleware.php" hl_lines="7 11-12 36-43"
+    ```php title="mezzio/src/App/Authentication/RequireSignInMiddleware.php" hl_lines="7 11-12 35-42"
     --8<-- "examples/authentication/steps/02-protect-pages/mezzio/RequireSignInMiddleware.2.php"
     ```
 
 === "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Authentication/RequireSignInListener.php" hl_lines="7 11 14-15 27 43-52"
+    ```php title="mvc/module/Application/src/Authentication/RequireSignInListener.php" hl_lines="7 11 14-15 25 41-50"
     --8<-- "examples/authentication/steps/02-protect-pages/mvc/RequireSignInListener.2.php"
     ```
 
@@ -92,7 +92,7 @@ Only Mezzio needs this. PHP already sends the header when `laminas-mvc` starts t
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Authentication/RequireSignInMiddleware.php" hl_lines="33-35"
+    ```php title="mezzio/src/App/Authentication/RequireSignInMiddleware.php" hl_lines="32-34"
     --8<-- "examples/authentication/steps/02-protect-pages/mezzio/RequireSignInMiddleware.3.php"
     ```
 
@@ -106,7 +106,7 @@ Only Mezzio needs this. PHP already sends the header when `laminas-mvc` starts t
 
 Add a method that accepts only a path on your own site.
 
-```php title="shared/src/ReturnPath.php" hl_lines="7-8 19-27"
+```php title="shared/src/ReturnPath.php" hl_lines="7-8 17-25"
 --8<-- "examples/authentication/steps/02-protect-pages/shared/ReturnPath.2.php"
 ```
 
@@ -116,13 +116,13 @@ The sign-in page from [chapter 1](01-sign-in.md) always goes to the home page. C
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="7 18-19 64-69"
+    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="7 18-19 63-68"
     --8<-- "examples/authentication/steps/02-protect-pages/mezzio/LoginHandler.1.php"
     ```
 
 === "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="7 19 68-72"
+    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="7 19 67-71"
     --8<-- "examples/authentication/steps/02-protect-pages/mvc/LoginController.1.php"
     ```
 

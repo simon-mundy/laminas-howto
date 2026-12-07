@@ -84,7 +84,7 @@ In Mezzio, add the provider to `config/config.php`. In `laminas-mvc`, merge the 
 
 ### Step 5: Categories, stock and sort order
 
-```php title="shared/src/Search/ProductSearchForm.php" hl_lines="8-9 11 29-38 43 45 58-60 76-96"
+```php title="shared/src/Search/ProductSearchForm.php" hl_lines="8-9 11 27-36 41 43 56-58 74-94"
 --8<-- "examples/forms/steps/08-search/shared/ProductSearchForm.2.php"
 ```
 
@@ -110,7 +110,7 @@ The single checkbox uses the partial from [chapter 2](02-login.md):
 
 A link may carry only `?q=lamp`, and a query string can hold anything. Until this step, an address such as `?q[]=x` breaks the page.
 
-```php title="shared/src/Search/ProductSearchForm.php" hl_lines="16-23 29-30 49 110-131"
+```php title="shared/src/Search/ProductSearchForm.php" hl_lines="16-23 29-30 47 108-129"
 --8<-- "examples/forms/steps/08-search/shared/ProductSearchForm.3.php"
 ```
 
@@ -118,13 +118,13 @@ A link may carry only `?q=lamp`, and a query string can hold anything. Until thi
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Handler/SearchHandler.php" hl_lines="7 23 30 33-41 44-46"
+    ```php title="mezzio/src/App/Handler/SearchHandler.php" hl_lines="7 22 29 32-40 43-45"
     --8<-- "examples/forms/steps/08-search/mezzio/SearchHandler.2.php"
     ```
 
 === "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Controller/SearchController.php" hl_lines="7 20 31 34-35 37-44"
+    ```php title="mvc/module/Application/src/Controller/SearchController.php" hl_lines="7 19 30 33-34 36-43"
     --8<-- "examples/forms/steps/08-search/mvc/SearchController.2.php"
     ```
 
@@ -142,7 +142,7 @@ The Mezzio route already allows only `GET`. `ImplicitHeadMiddleware` answers `HE
 
 In `laminas-mvc`, the controller does it:
 
-```php title="mvc/module/Application/src/Controller/SearchController.php" hl_lines="11 24 29-35"
+```php title="mvc/module/Application/src/Controller/SearchController.php" hl_lines="11 23 28-34"
 --8<-- "examples/forms/steps/08-search/mvc/SearchController.3.php"
 ```
 

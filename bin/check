@@ -26,4 +26,4 @@ echo "== browser"
 echo "== docs"
 python3 -I bin/check-docs.py
 python3 -I bin/check-steps.py
-uvx --from zensical==0.1.5 zensical build --clean
+bin/docs build --clean

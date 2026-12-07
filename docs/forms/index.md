@@ -24,3 +24,13 @@ The examples aim at WCAG 2.2 level AA:
 - error messages say how to fix the problem
 
 Automated checks (axe) run against the empty, invalid and successful states. They catch only some problems, so test your own pages with a keyboard and a screen reader too.
+
+## Run the examples' tests
+
+Every form in these tutorials is tested in the repository. If you've cloned it and want to try changes to the examples, run these from the top of the repository:
+
+```bash
+cd examples/forms/shared && composer install && composer check
+cd ../mezzio && composer install && composer check
+cd ../mvc && composer install && composer check
+```

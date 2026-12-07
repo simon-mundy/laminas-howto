@@ -27,7 +27,7 @@ final class ContactForm extends AbstractCsrfProtectedForm
             'name'       => 'name',
             'type'       => Text::class,
             'options'    => ['label' => 'Your name'],
-            'attributes' => ['id' => 'name', 'required' => true, 'maxlength' => 100, 'autocomplete' => 'name'],
+            'attributes' => ['id' => 'name', 'autocomplete' => 'name'],
         ]);
 
         $this->add([
@@ -36,7 +36,6 @@ final class ContactForm extends AbstractCsrfProtectedForm
             'options'    => ['label' => 'Email address'],
             'attributes' => [
                 'id'             => 'email',
-                'required'       => true,
                 'autocomplete'   => 'email',
                 'autocapitalize' => 'none',
                 'spellcheck'     => 'false',
@@ -46,8 +45,8 @@ final class ContactForm extends AbstractCsrfProtectedForm
         $this->add([
             'name'       => 'message',
             'type'       => Textarea::class,
-            'options'    => ['label' => 'Message', 'hint' => 'Between 10 and 5,000 characters.'],
-            'attributes' => ['id' => 'message', 'required' => true, 'rows' => 6],
+            'options'    => ['label' => 'Message'],
+            'attributes' => ['id' => 'message', 'rows' => 6],
         ]);
 
         $this->add([

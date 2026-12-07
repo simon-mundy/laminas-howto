@@ -4,7 +4,7 @@ You will add a password field and a checkbox, and handle credentials that are we
 
 **Try it:** [Mezzio](https://mezzio.practical-code.dev/login) · [laminas-mvc](https://mvc.practical-code.dev/login)
 
-**Assumes you have done** [chapter 0](00-setup.md) and [chapter 1](01-contact.md).
+**Assumes you have done** [chapter 0](00-setup.md) and [chapter 1](01-contact/index.md).
 
 You will build the form one step at a time. Each step shows the whole file, with new and changed lines highlighted.
 
@@ -90,7 +90,7 @@ The factories already pass the credential checker. PHP ignores the extra argumen
 
 The email address is trimmed. The password is only required.
 
-```php title="shared/src/Login/LoginForm.php" hl_lines="8 12-13 26 28-47"
+```php title="shared/src/Login/LoginForm.php" hl_lines="8 12-13 24 26-45"
 --8<-- "examples/forms/steps/02-login/shared/LoginForm.2.php"
 ```
 
@@ -98,13 +98,13 @@ The email address is trimmed. The password is only required.
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="36-44"
+    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="35-43"
     --8<-- "examples/forms/steps/02-login/mezzio/LoginHandler.2.php"
     ```
 
 === "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="10 12 28-39"
+    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="10 12 27-38"
     --8<-- "examples/forms/steps/02-login/mvc/LoginController.2.php"
     ```
 
@@ -112,7 +112,7 @@ The email address is trimmed. The password is only required.
 
 First, let the form report a failed sign-in:
 
-```php title="shared/src/Login/LoginForm.php" hl_lines="28 83-89"
+```php title="shared/src/Login/LoginForm.php" hl_lines="26 81-87"
 --8<-- "examples/forms/steps/02-login/shared/LoginForm.3.php"
 ```
 
@@ -120,13 +120,13 @@ Then ask the checker, and redirect on success:
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="8 11 15-16 29 37-38 49-60 65-66"
+    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="8 11 15-16 28 36-37 48-59 64-65"
     --8<-- "examples/forms/steps/02-login/mezzio/LoginHandler.3.php"
     ```
 
 === "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="8 12 14 24 27 34-35 43-54 59-60"
+    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="8 12 14 23 26 33-34 42-53 58-59"
     --8<-- "examples/forms/steps/02-login/mvc/LoginController.3.php"
     ```
 
@@ -142,7 +142,7 @@ Show the confirmation in the template:
 
 Add the element and its rule:
 
-```php title="shared/src/Login/LoginForm.php" hl_lines="9 35 79-85"
+```php title="shared/src/Login/LoginForm.php" hl_lines="9 33 77-83"
 --8<-- "examples/forms/steps/02-login/shared/LoginForm.4.php"
 ```
 

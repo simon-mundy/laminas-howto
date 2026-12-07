@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Build or preview the site, for example: bin/docs serve, or bin/docs build --clean
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+uvx="$(command -v uvx || echo "$HOME/.local/bin/uvx")"
+
+PYTHONPATH=bin exec "$uvx" --from zensical==0.1.5 zensical "$@"

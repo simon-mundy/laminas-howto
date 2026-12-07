@@ -1,0 +1,51 @@
+# Glossary
+
+Short explanations of the terms used in these tutorials.
+
+## Controller
+
+In Laminas MVC, a class that groups actions. Each action responds to a request, usually by preparing what a page needs.
+
+## CSRF
+
+Cross-site request forgery: another website making a visitor’s browser submit your form without them meaning to. A hidden value, checked on arrival, prevents it.
+
+## Factory
+
+A small class that creates another object, fetching everything it needs and passing it in.
+
+## Filter
+
+A rule that tidies a value before it’s checked, such as trimming spaces.
+
+## Flash message
+
+A short message kept just long enough to appear on the next page, such as a confirmation after a redirect.
+
+## Handler
+
+In Mezzio, a class that takes a request and returns a response.
+
+## Input filter
+
+The description of the data a form accepts: which fields are required, and their filters and validators.
+
+## Middleware
+
+Code that sits between the request and your handler, doing a shared job such as starting a session before passing the request on.
+
+## Route
+
+A rule that connects an address, such as /contact, to the code that responds to it.
+
+## Service manager
+
+The Laminas container. It creates objects when you ask for them, using factories you register.
+
+## Validator
+
+A check that decides whether a value is acceptable, and explains why if it isn’t.
+
+## View helper
+
+Something you call from a template to produce output, such as the HTML for a field.

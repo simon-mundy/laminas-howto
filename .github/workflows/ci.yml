@@ -113,7 +113,7 @@ jobs:
           php-version: "8.4"
       - run: python3 -I bin/check-docs.py
       - run: python3 -I bin/check-steps.py
-      - run: uvx --from zensical==0.1.5 zensical build --clean
+      - run: bin/docs build --clean
       - if: github.ref == 'refs/heads/main' && !github.event.repository.private
         uses: actions/upload-pages-artifact@v5
         with:

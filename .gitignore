@@ -2,6 +2,7 @@ vendor/
 .phpunit.cache/
 /site/
 /.cache/
+__pycache__/
 node_modules/
 test-results/
 playwright-report/

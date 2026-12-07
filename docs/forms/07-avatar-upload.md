@@ -72,7 +72,7 @@ In Mezzio, add the provider to `config/config.php`. In `laminas-mvc`, merge the 
 
 This step accepts **any** file, so **do not use step 5 for real**. `UploadFile` checks only that a file arrived.
 
-```php title="shared/src/Avatar/AvatarForm.php" hl_lines="10-12 15-16 20-21 27 29-65 93-107"
+```php title="shared/src/Avatar/AvatarForm.php" hl_lines="10-12 15-16 21-22 25 27-63 91-105"
 --8<-- "examples/forms/steps/07-avatar-upload/shared/AvatarForm.2.php"
 ```
 
@@ -80,13 +80,13 @@ Then handle the request:
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Handler/AvatarHandler.php" hl_lines="10 20 42-54"
+    ```php title="mezzio/src/App/Handler/AvatarHandler.php" hl_lines="10 20 41-53"
     --8<-- "examples/forms/steps/07-avatar-upload/mezzio/AvatarHandler.2.php"
     ```
 
 === "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Controller/AvatarController.php" hl_lines="10-11 14 25 30-31 35-49"
+    ```php title="mvc/module/Application/src/Controller/AvatarController.php" hl_lines="10-11 14 24 29-30 34-48"
     --8<-- "examples/forms/steps/07-avatar-upload/mvc/AvatarController.2.php"
     ```
 
@@ -94,13 +94,13 @@ Then handle the request:
 
 ### Step 6: Limit the size and type
 
-```php title="shared/src/Avatar/AvatarForm.php" hl_lines="12-13 24 38 64-87"
+```php title="shared/src/Avatar/AvatarForm.php" hl_lines="12-13 24 36 62-85"
 --8<-- "examples/forms/steps/07-avatar-upload/shared/AvatarForm.3.php"
 ```
 
 ### Step 7: Check the dimensions
 
-```php title="shared/src/Avatar/AvatarForm.php" hl_lines="12 92-108"
+```php title="shared/src/Avatar/AvatarForm.php" hl_lines="12 90-106"
 --8<-- "examples/forms/steps/07-avatar-upload/shared/AvatarForm.4.php"
 ```
 
@@ -110,7 +110,7 @@ Then handle the request:
 
 When a request is bigger than PHP allows, no fields or files arrive at all. See [File size limits](#file-size-limits).
 
-```php title="shared/src/Avatar/AvatarForm.php" hl_lines="143 147-152"
+```php title="shared/src/Avatar/AvatarForm.php" hl_lines="141 145-150"
 --8<-- "examples/forms/steps/07-avatar-upload/shared/AvatarForm.5.php"
 ```
 
