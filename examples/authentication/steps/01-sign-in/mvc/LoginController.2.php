@@ -5,11 +5,17 @@ declare(strict_types=1);
 namespace Application\Controller;
 
 use App\Forms\Csrf\CsrfGuardInterface;
+use App\Forms\Login\CredentialCheckerInterface;
 use App\Forms\Login\LoginForm;
+use Application\Authentication\CredentialAdapter;
+use Laminas\Authentication\AuthenticationService;
+use Laminas\Authentication\Exception\RuntimeException;
 use Laminas\Form\FormElementManager;
 use Laminas\Http\Request;
+use Laminas\Http\Response;
 use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\Mvc\Plugin\FlashMessenger\FlashMessenger;
+use Laminas\Session\ManagerInterface;
 use Laminas\Stdlib\Parameters;
 use Laminas\View\Model\ViewModel;
 
@@ -19,10 +25,18 @@ final class LoginController extends AbstractActionController
     public function __construct(
         private readonly FormElementManager $forms,
         private readonly CsrfGuardInterface $guard,
+        private readonly CredentialCheckerInterface $credentials,
+        private readonly AuthenticationService $authentication,
+        private readonly ManagerInterface $session,
     ) {}
 
-    public function formAction(): ViewModel
+    /** @throws RuntimeException If the authentication service is not set up. */
+    public function formAction(): Response|ViewModel
     {
+        if ($this->authentication->hasIdentity()) {
+            return $this->redirect()->toRoute('home')->setStatusCode(303);
+        }
+
         $form = $this->forms->get(LoginForm::class);
         $form->setCsrfGuard($this->guard);
 
@@ -40,7 +54,19 @@ final class LoginController extends AbstractActionController
                 /** @var array{email: string, password: string, remember: string} $data */
                 $data = $form->getData();
 
-                // The credentials are checked in the next step
+                // Limit repeated attempts here, per account and per IP address
+                $result = $this->authentication->authenticate(
+                    new CredentialAdapter($this->credentials, $data['email'], $data['password']),
+                );
+
+                if ($result->isValid()) {
+                    $this->session->regenerateId();
+                    $flash->addMessage('You are signed in.');
+
+                    return $this->redirect()->toRoute('home')->setStatusCode(303);
+                }
+
+                $form->rejectCredentials();
             }
         }
 

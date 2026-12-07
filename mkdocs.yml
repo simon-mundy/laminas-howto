@@ -67,7 +67,12 @@ nav:
   - Authentication:
       - Overview: authentication/index.md
       - "0. Wire up authentication": authentication/00-setup.md
-      - "1. Sign in and out": authentication/01-sign-in.md
+      - "1. Sign in and out":
+          - Overview: authentication/01-sign-in/index.md
+          - Sign in: authentication/01-sign-in/sign-in.md
+          - Sign out: authentication/01-sign-in/sign-out.md
+          - Polish: authentication/01-sign-in/polish.md
+          - Next steps: authentication/01-sign-in/next-steps.md
       - "2. Protect pages": authentication/02-protect-pages.md
       - "3. Limit sign-in attempts": authentication/03-limit-attempts.md
   - Prerequisites:

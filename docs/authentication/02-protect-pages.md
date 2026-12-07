@@ -2,7 +2,7 @@
 
 You will keep a page for signed-in people only, and return a visitor to it after they sign in.
 
-**Assumes you have done** [chapter 1](01-sign-in.md).
+**Assumes you have done** [chapter 1](01-sign-in/index.md).
 
 You will add an account page, guard it one step at a time, then bring visitors back to it after they sign in. Each step shows the whole file, with new and changed lines highlighted.
 
@@ -112,7 +112,7 @@ Add a method that accepts only a path on your own site.
 
 ### Step 2: Redirect there
 
-The sign-in page from [chapter 1](01-sign-in.md) always goes to the home page. Change it to read the remembered page, forget it, and redirect there.
+The sign-in page from [chapter 1](01-sign-in/index.md) always goes to the home page. Change it to read the remembered page, forget it, and redirect there.
 
 === "Mezzio"
 

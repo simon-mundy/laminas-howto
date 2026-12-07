@@ -7,7 +7,9 @@ namespace App\Handler;
 use App\Csrf\MezzioCsrfGuard;
 use App\Forms\Login\LoginForm;
 use Laminas\Diactoros\Response\HtmlResponse;
+use Laminas\Diactoros\Response\RedirectResponse;
 use Laminas\Form\FormElementManager;
+use Mezzio\Authentication\AuthenticationInterface;
 use Mezzio\Csrf\CsrfGuardInterface;
 use Mezzio\Csrf\CsrfMiddleware;
 use Mezzio\Flash\FlashMessageMiddleware;
@@ -24,11 +26,17 @@ final readonly class LoginHandler implements RequestHandlerInterface
     public function __construct(
         private FormElementManager $forms,
         private TemplateRendererInterface $renderer,
+        private AuthenticationInterface $authentication,
     ) {}
 
     #[Override]
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
+        // Asking with GET reads the session only. With POST it would also try the unvalidated body
+        if (null !== $this->authentication->authenticate($request->withMethod('GET'))) {
+            return new RedirectResponse('/', 303);
+        }
+
         /** @var CsrfGuardInterface $guard */
         $guard = $request->getAttribute(CsrfMiddleware::GUARD_ATTRIBUTE);
         /** @var FlashMessagesInterface $flash */
@@ -46,7 +54,14 @@ final readonly class LoginHandler implements RequestHandlerInterface
                 /** @var array{email: string, password: string, remember: string} $data */
                 $data = $form->getData();
 
-                // The credentials are checked in the next step
+                // Limit repeated attempts here, per account and per IP address
+                if (null !== $this->authentication->authenticate($request->withParsedBody($data))) {
+                    $flash->flash('status', 'You are signed in.');
+
+                    return new RedirectResponse('/', 303);
+                }
+
+                $form->rejectCredentials();
             }
         }
 

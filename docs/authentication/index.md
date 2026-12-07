@@ -7,7 +7,7 @@ These chapters build on [Forms](../forms/index.md). The sign-in form, its templa
 | Chapter | What it adds |
 |---|---|
 | [0. Wire up authentication](00-setup.md) | The packages, and how they find your users |
-| [1. Sign in and out](01-sign-in.md) | A signed-in session, and a safe way to end it |
+| [1. Sign in and out](01-sign-in/index.md) | A signed-in session, and a safe way to end it |
 | [2. Protect pages](02-protect-pages.md) | Pages only signed-in people can open |
 | [3. Limit sign-in attempts](03-limit-attempts.md) | A brake on password guessing |
 

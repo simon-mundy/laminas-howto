@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace App\Handler;
 
 use App\Csrf\MezzioCsrfGuard;
+use App\Forms\Login\CredentialCheckerInterface;
 use App\Forms\Login\LoginForm;
 use Laminas\Diactoros\Response\HtmlResponse;
+use Laminas\Diactoros\Response\RedirectResponse;
 use Laminas\Form\FormElementManager;
+use Mezzio\Authentication\AuthenticationInterface;
 use Mezzio\Csrf\CsrfGuardInterface;
 use Mezzio\Csrf\CsrfMiddleware;
 use Mezzio\Flash\FlashMessageMiddleware;
@@ -24,11 +27,18 @@ final readonly class LoginHandler implements RequestHandlerInterface
     public function __construct(
         private FormElementManager $forms,
         private TemplateRendererInterface $renderer,
+        private CredentialCheckerInterface $credentials,
+        private AuthenticationInterface $authentication,
     ) {}
 
     #[Override]
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
+        // Asking with GET reads the session only. With POST it would also try the unvalidated body
+        if (null !== $this->authentication->authenticate($request->withMethod('GET'))) {
+            return new RedirectResponse('/', 303);
+        }
+
         /** @var CsrfGuardInterface $guard */
         $guard = $request->getAttribute(CsrfMiddleware::GUARD_ATTRIBUTE);
         /** @var FlashMessagesInterface $flash */
@@ -36,6 +46,27 @@ final readonly class LoginHandler implements RequestHandlerInterface
 
         $form = $this->forms->get(LoginForm::class);
         $form->setCsrfGuard(new MezzioCsrfGuard($guard));
+
+        if ($request->getMethod() === 'POST') {
+            /** @var array<string, mixed> $post */
+            $post = $request->getParsedBody();
+            $form->setData($post);
+
+            if ($form->isValid()) {
+                /** @var array{email: string, password: string, remember: string} $data */
+                $data = $form->getData();
+
+                // Limit repeated attempts here, per account and per IP address
+                if ($this->credentials->check($data['email'], $data['password'])) {
+                    // Regenerate the session ID, then sign the user in. Honour $data['remember'] here
+                    $flash->flash('status', 'You are signed in.');
+
+                    return new RedirectResponse('/login', 303);
+                }
+
+                $form->rejectCredentials();
+            }
+        }
 
         return new HtmlResponse($this->renderer->render('forms::login', [
             'form'   => $form,

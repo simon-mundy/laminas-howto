@@ -10,7 +10,7 @@ A registration form is where new members arrive, and where unwanted sign-ups try
 | Stop automated sign-ups | Form or [middleware][middleware] | Add a hidden "honeypot" field, a challenge service, or limits per IP address |
 | Block disposable addresses | Input filter | Add a validator that checks the domain against a list |
 | Offer passkeys | A separate WebAuthn flow | Let people register without a password |
-| Sign in straight away | Where the "Create the account here" comment is | Regenerate the session ID first, as [Sign in and out](../../authentication/01-sign-in.md) does |
+| Sign in straight away | Where the "Create the account here" comment is | Regenerate the session ID first, as [Sign in and out](../../authentication/01-sign-in/index.md) does |
 | Ask for more later | An [edit profile form](../04-profile/index.md) | Keep registration short, and collect the rest after sign-up |
 
 [controller]: ../../glossary.md#controller "In Laminas MVC, a class that groups actions. Each action responds to a request, usually by preparing what a page needs."

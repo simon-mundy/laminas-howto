@@ -50,6 +50,10 @@ In Mezzio, a class that takes a request and returns a response.
 
 An object that copies values between an array, such as a form’s data, and an object’s properties, in both directions.
 
+## Identity
+
+What your application remembers about who is signed in, such as an email address or account ID.
+
 ## Input filter
 
 The description of the data a form accepts: which fields are required, and their filters and validators.
@@ -69,6 +73,10 @@ A rule that connects an address, such as /contact, to the code that responds to 
 ## Service manager
 
 The Laminas container. It creates objects when you ask for them, using factories you register.
+
+## Session
+
+What your application remembers about one visitor between requests. The visitor’s browser keeps only a random ID, in a cookie.
 
 ## Validator
 

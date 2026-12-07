@@ -7,15 +7,11 @@ namespace Application\Controller;
 use App\Forms\Csrf\CsrfGuardInterface;
 use App\Forms\Login\CredentialCheckerInterface;
 use App\Forms\Login\LoginForm;
-use Application\Authentication\CredentialAdapter;
-use Laminas\Authentication\AuthenticationService;
-use Laminas\Authentication\Exception\RuntimeException;
 use Laminas\Form\FormElementManager;
 use Laminas\Http\Request;
 use Laminas\Http\Response;
 use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\Mvc\Plugin\FlashMessenger\FlashMessenger;
-use Laminas\Session\ManagerInterface;
 use Laminas\Stdlib\Parameters;
 use Laminas\View\Model\ViewModel;
 
@@ -26,11 +22,8 @@ final class LoginController extends AbstractActionController
         private readonly FormElementManager $forms,
         private readonly CsrfGuardInterface $guard,
         private readonly CredentialCheckerInterface $credentials,
-        private readonly AuthenticationService $authentication,
-        private readonly ManagerInterface $session,
     ) {}
 
-    /** @throws RuntimeException If the authentication service is not set up. */
     public function formAction(): Response|ViewModel
     {
         $form = $this->forms->get(LoginForm::class);
@@ -51,15 +44,11 @@ final class LoginController extends AbstractActionController
                 $data = $form->getData();
 
                 // Limit repeated attempts here, per account and per IP address
-                $result = $this->authentication->authenticate(
-                    new CredentialAdapter($this->credentials, $data['email'], $data['password']),
-                );
+                if ($this->credentials->check($data['email'], $data['password'])) {
+                    // Regenerate the session ID, then sign the user in. Honour $data['remember'] here
+                    $flash->addSuccessMessage('You are signed in.');
 
-                if ($result->isValid()) {
-                    $this->session->regenerateId();
-                    $flash->addMessage('You are signed in.');
-
-                    return $this->redirect()->toRoute('home')->setStatusCode(303);
+                    return $this->redirect()->toRoute('login')->setStatusCode(303);
                 }
 
                 $form->rejectCredentials();
@@ -68,7 +57,7 @@ final class LoginController extends AbstractActionController
 
         $view = new ViewModel([
             'form'   => $form,
-            'status' => $flash->getMessages()[0] ?? null,
+            'status' => $flash->getSuccessMessages()[0] ?? null,
         ]);
 
         return $view->setTemplate('forms::login');

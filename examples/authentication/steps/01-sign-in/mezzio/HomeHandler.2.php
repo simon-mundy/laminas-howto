@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\Handler;
 
+use App\Auth\SignOutForm;
 use App\Csrf\MezzioCsrfGuard;
-use App\Forms\Login\LoginForm;
 use Laminas\Diactoros\Response\HtmlResponse;
-use Laminas\Diactoros\Response\RedirectResponse;
 use Laminas\Form\FormElementManager;
 use Mezzio\Authentication\AuthenticationInterface;
 use Mezzio\Csrf\CsrfGuardInterface;
@@ -21,7 +20,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /** @api */
-final readonly class LoginHandler implements RequestHandlerInterface
+final readonly class HomeHandler implements RequestHandlerInterface
 {
     public function __construct(
         private FormElementManager $forms,
@@ -37,32 +36,18 @@ final readonly class LoginHandler implements RequestHandlerInterface
         /** @var FlashMessagesInterface $flash */
         $flash = $request->getAttribute(FlashMessageMiddleware::FLASH_ATTRIBUTE);
 
-        $form = $this->forms->get(LoginForm::class);
-        $form->setCsrfGuard(new MezzioCsrfGuard($guard));
+        $user = $this->authentication->authenticate($request);
+        $form = null;
 
-        if ($request->getMethod() === 'POST') {
-            /** @var array<string, mixed> $post */
-            $post = $request->getParsedBody();
-            $form->setData($post);
-
-            if ($form->isValid()) {
-                /** @var array{email: string, password: string, remember: string} $data */
-                $data = $form->getData();
-
-                // Limit repeated attempts here, per account and per IP address
-                if (null !== $this->authentication->authenticate($request->withParsedBody($data))) {
-                    $flash->flash('status', 'You are signed in.');
-
-                    return new RedirectResponse('/', 303);
-                }
-
-                $form->rejectCredentials();
-            }
+        if (null !== $user) {
+            $form = $this->forms->get(SignOutForm::class);
+            $form->setCsrfGuard(new MezzioCsrfGuard($guard));
         }
 
-        return new HtmlResponse($this->renderer->render('forms::login', [
-            'form'   => $form,
-            'status' => $flash->getFlash('status'),
+        return new HtmlResponse($this->renderer->render('auth::home', [
+            'identity' => $user?->getIdentity(),
+            'form'     => $form,
+            'status'   => $flash->getFlash('status'),
         ]));
     }
 }
