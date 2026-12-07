@@ -4,7 +4,9 @@
 
 ## You do not need Node to use it
 
-The compiled file is included in each example application. Copy it to `public/css/app.css` in yours and link it from your layout:
+The compiled file is included in each example application. Copy it to `public/css/app.css` in yours and link it from your layout.
+
+Add the stylesheet's `<link>` line to your own layout, rather than copying ours. Our layouts also print a note for the running examples, in the `demo::intro` line, which will fail in your application.
 
 === "Layout (Mezzio)"
 
@@ -23,8 +25,6 @@ The compiled file is included in each example application. Copy it to `public/cs
     ```css title="mezzio/public/css/app.css"
     --8<-- "examples/forms/mezzio/public/css/app.css"
     ```
-
-The `demo::intro` line in each layout prints the note on the running examples. Leave it out of yours.
 
 ## Changing the styles
 

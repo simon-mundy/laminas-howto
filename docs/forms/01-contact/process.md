@@ -76,6 +76,8 @@ Opening the page is a `GET` request, and pressing send is a `POST`. On a `POST`,
 
 Try it: enter your name, `sam@example.com` as the email address and `Hi` as the message, then send. "Your message must be at least 10 characters" appears beside the message. Now make the message longer and send again. The form comes back still filled in, with no errors, because we haven't told the application what to do with it. That's step 9.
 
+The hidden value's own errors don't show yet. If you'd like to be sure it passed, add `<?= $this->formElementErrors($form->get('csrf')) ?>` below the hidden field for now. [Step 10](polish.md#step-10-make-it-accessible) replaces this with an error summary that includes it.
+
 ## Step 9: Accept the message
 
 The message has passed, so this is where your application does something with it. Look for the "Send the message here" comment: that's the place to email it, save it or both. Always use the values from `getData()`, which have been through your filters, rather than the raw request.
@@ -92,6 +94,8 @@ We then want the visitor to know it worked. We store a short confirmation as a [
 
 === "Laminas MVC"
 
+    `$this->plugin('flashMessenger')` fetches a [controller plugin][controller-plugin], a ready-made tool for controllers, added by one of the packages you installed.
+
     ```php title="mvc/module/Application/src/Controller/ContactController.php" hl_lines="11 13 24 31-32 40-43 48-49"
     --8<-- "examples/forms/steps/01-contact/mvc/ContactController.3.php"
     ```
@@ -105,6 +109,7 @@ Finally, show the confirmation in your template. The `role="status"` and `autofo
 Send your longer message again and you'll see the thank you. If the form simply comes back instead, the CSRF check has probably failed, so check the session and CSRF settings from your [component setup](../00-setup.md). Nothing has really been sent until you replace that comment with your own code.
 
 [controller]: ../../glossary.md#controller "In Laminas MVC, a class that groups actions. Each action responds to a request, usually by preparing what a page needs."
+[controller-plugin]: ../../glossary.md#controller-plugin "In Laminas MVC, a ready-made tool that any controller can call on, such as the one for flash messages."
 [csrf]: ../../glossary.md#csrf "Cross-site request forgery: another website making a visitor’s browser submit your form without them meaning to. A hidden value, checked on arrival, prevents it."
 [filter]: ../../glossary.md#filter "A rule that tidies a value before it’s checked, such as trimming spaces."
 [flash-message]: ../../glossary.md#flash-message "A short message kept just long enough to appear on the next page, such as a confirmation after a redirect."

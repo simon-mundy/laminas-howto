@@ -28,6 +28,7 @@ If something isn't behaving, it's worth checking for these:
 - **Stray spaces or line breaks in your emails:** you're reading values straight from the request, which skips your [filters][filter]. Use `getData()`.
 - **Entries longer than your form allows:** the limit is only in an HTML attribute, which is easily bypassed. Add a [validator][validator] that enforces it too.
 - **Visitors forgetting what a field was for:** you've used placeholder text in place of a label, and it disappears as they type. Give every field a label.
+- **A class or template "not found":** a file isn't where your application looks for it. Check it against the folders in your [component setup](../00-setup.md).
 
 [filter]: ../../glossary.md#filter "A rule that tidies a value before it’s checked, such as trimming spaces."
 [validator]: ../../glossary.md#validator "A check that decides whether a value is acceptable, and explains why if it isn’t."

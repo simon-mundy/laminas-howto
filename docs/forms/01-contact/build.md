@@ -24,6 +24,8 @@ You'll want to set up your view template to see your form in action. The quickes
 
 In the template, `headTitle()` sets the page title and `prepare()` gets the form ready to be displayed. `openTag()` and `closeTag()` write the `<form>` element itself, which submits with `POST`. The hidden CSRF value and the send button need no label, so `formElement()` renders just the control for each.
 
+Save it as `templates/forms/contact.phtml` in Mezzio, or `module/Application/view/forms/contact.phtml` in Laminas MVC.
+
 ```php+html title="shared/templates/contact.phtml"
 --8<-- "examples/forms/steps/01-contact/shared/contact.1.phtml"
 ```
@@ -58,7 +60,7 @@ There's no need to register `ContactForm` anywhere, as the `FormElementManager` 
 
 Your handler or controller is ready, but your application doesn't yet know when to use it. We need to tell it two things: how to build the class, and which address should lead to it.
 
-A handler or controller is created by a [factory][factory], a small class that fetches everything it needs and passes it in as it's constructed. The most important of these here is the `FormElementManager`. When you ask it for a form, it creates the form, gives it access to the [filters][filter] and [validators][validator] it will need, and calls `init()`, so it's ready for processing.
+A handler or controller is created by a [factory][factory], a small class that fetches everything it needs and passes it in as it's constructed. Each factory is handed the [container][container]: the application's own service manager, which can supply anything registered with it. The most important of these here is the `FormElementManager`. When you ask it for a form, it creates the form, gives it access to the [filters][filter] and [validators][validator] it will need, and calls `init()`, so it's ready for processing.
 
 We then register the factory in the configuration, and add a [route][route] so that `/contact` leads to your handler or controller. The same address will show the form now and receive submissions later.
 
@@ -88,10 +90,11 @@ We then register the factory in the configuration, and add a [route][route] so t
 
 **In Mezzio,** open `config/config.php` and add `App\ContactConfigProvider::class,` to the list, after `App\ConfigProvider::class,`. Then open `config/routes.php` and add this line inside the function: `(require __DIR__ . '/routes/contact.php')($app);`. Mezzio finds the `forms::contact` template through the `forms` path from your [component setup](../00-setup.md).
 
-**In Laminas MVC,** copy the `contact` route, the controller factory and the `forms::contact` entry into the matching `router`, `controllers` and `view_manager` sections of your `module.config.php`. Add `use Laminas\Router\Http\Literal;` at the top if it isn't there, and change the template path to wherever you saved `contact.phtml`.
+**In Laminas MVC,** copy the `contact` route, the controller factory and the `forms::contact` entry into the matching `router`, `controllers` and `view_manager` sections of your `module.config.php`. Add `use Laminas\Router\Http\Literal;` at the top if it isn't there, and change the template path to `__DIR__ . '/../view/forms/contact.phtml'`.
 
 Open `/contact` in your browser and you'll see your form. Sending it only shows an empty form again for now, which is what we'll work on next.
 
+[container]: ../../glossary.md#container "The object that holds everything your application knows how to build, and supplies it when asked. These tutorials use a service manager."
 [controller]: ../../glossary.md#controller "In Laminas MVC, a class that groups actions. Each action responds to a request, usually by preparing what a page needs."
 [csrf]: ../../glossary.md#csrf "Cross-site request forgery: another website making a visitor’s browser submit your form without them meaning to. A hidden value, checked on arrival, prevents it."
 [factory]: ../../glossary.md#factory "A small class that creates another object, fetching everything it needs and passing it in."

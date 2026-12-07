@@ -20,6 +20,7 @@ Make sure you:
 - Have a working Mezzio or Laminas MVC application
 - Run PHP 8.4 with the `intl` extension, which `laminas-i18n` needs for the form [view helpers][view-helper]
 - Can run Composer commands in your project
+- Use `laminas-view` for your templates, with a layout that prints `headTitle()`
 
 ## Install
 
@@ -28,13 +29,13 @@ Run this from the top of your project. It adds `laminas-form`, along with what's
 === "Mezzio"
 
     ```bash title="mezzio/bin/install.sh"
-    --8<-- "examples/forms/mezzio/bin/install.sh"
+    --8<-- "examples/forms/mezzio/bin/install.sh:4"
     ```
 
 === "Laminas MVC"
 
     ```bash title="mvc/bin/install.sh"
-    --8<-- "examples/forms/mvc/bin/install.sh"
+    --8<-- "examples/forms/mvc/bin/install.sh:4"
     ```
 
 `laminas-hydrator` and `laminas-uri` are first needed in the [edit profile form](04-profile.md).
@@ -90,13 +91,15 @@ Copy these from its `examples/forms/` folder into your application.
     composer dump-autoload
     ```
 
-The code listings in these tutorials are titled with their path in the repository. In your application, leave off the leading `mezzio/` or `mvc/`, and read `shared/src/` as your `Forms` folder. For example, `shared/src/Contact/ContactForm.php` goes in `Forms/Contact/`.
+The code listings in these tutorials are titled with their path in the repository. In your application, leave off the leading `mezzio/` or `mvc/`, and read `shared/src/` as your `Forms` folder. For example, `shared/src/Contact/ContactForm.php` goes in `Forms/Contact/`. In Mezzio's modular layout, also read `mezzio/src/App/` as `src/App/src/`. For example, `mezzio/src/App/Handler/ContactHandler.php` goes in `src/App/src/Handler/`.
 
 ## Register the components
 
 Your application now has the code, but needs to be told about it. These are the settings every form shares. Each tutorial then adds the few its own form needs.
 
 === "Mezzio"
+
+    A [`ConfigProvider`][configprovider] is a class that hands your application a package's settings, including how to build its objects.
 
     Check that `config/config.php` lists each of these, and add any that are missing above `App\ConfigProvider::class`. Each one registers a package's services.
 
@@ -112,7 +115,7 @@ Your application now has the code, but needs to be told about it. These are the 
     - `Mezzio\Session\ConfigProvider::class`
     - `Mezzio\Session\Ext\ConfigProvider::class`
 
-    Next, add the settings below to your `App\ConfigProvider`. Add them to what's there rather than replacing the file.
+    Next, add the highlighted lines to your `App\ConfigProvider`. Add them to what's there rather than replacing the file. If yours builds `templates` in a separate method, such as `getTemplates()`, add the `forms` path there. A second `templates` entry would silently replace the first.
 
     - `doctype` tells the view helpers to write HTML5. Without it they write older markup, including an empty `action` on forms, which HTML5 doesn't allow. The `<!DOCTYPE html>` in your layout isn't enough
     - `view_helpers` registers `prepareFormPresentation()`, a view helper of our own that the [templates](#accessible-field-and-error-templates) rely on. Add its two `use` lines too
@@ -120,11 +123,11 @@ Your application now has the code, but needs to be told about it. These are the 
     - The `forms` path says where your copied templates are: `__DIR__ . '/../../templates/forms'` in the flat layout, or `__DIR__ . '/../../../templates/forms'` in the modular one
     - Leave out the `demo` path, which prints the note on our running examples, and keep your own `error` and `layout` paths
 
-    ```php title="mezzio/src/App/ConfigProvider.php"
+    ```php title="mezzio/src/App/ConfigProvider.php" hl_lines="7-8 19-27 33"
     --8<-- "examples/forms/mezzio/src/App/ConfigProvider.php"
     ```
 
-    Last, add the session, flash and CSRF lines to `config/pipeline.php`, after `ErrorHandler`, and leave your other [middleware][middleware] where it is. The order matters: the session starts first, because flash messages and CSRF both store things in it.
+    Last, add the session, flash and CSRF lines to `config/pipeline.php`: three `pipe()` calls after `ErrorHandler`, and their three `use` lines at the top. Leave your other [middleware][middleware] where it is. The [pipeline][pipeline] is the list of middleware that every request passes through, in order. The order matters: the session starts first, because flash messages and CSRF both store things in it.
 
     ```php title="mezzio/config/pipeline.php"
     --8<-- "examples/forms/mezzio/config/pipeline.php"
@@ -138,7 +141,7 @@ Your application now has the code, but needs to be told about it. These are the 
     --8<-- "examples/forms/mvc/config/application.config.php"
     ```
 
-    Next, add the settings below to your `module/Application/config/module.config.php`, with the `use` lines at the top. Add them to what's there rather than replacing the file.
+    Next, add the settings below to your `module/Application/config/module.config.php`, with the `use` lines at the top. The file also needs `namespace Application;`, so that the class names resolve. Add them to what's there rather than replacing the file.
 
     - `service_manager` says how to build the CSRF guard, using a [factory][factory]
     - `view_helpers` registers `prepareFormPresentation()`, a view helper of our own that the [templates](#accessible-field-and-error-templates) rely on
@@ -154,7 +157,7 @@ Your application now has the code, but needs to be told about it. These are the 
 
     In the example application, each form has its own configuration file, and the [`Module` class](https://github.com/simon-mundy/laminas-howto/blob/main/examples/forms/mvc/module/Application/src/Module.php) merges them. You can do the same, or copy each form's entries into `module.config.php`.
 
-Reload a page of your application. It should look as it did before, with no errors. If a class can't be found, check that its folder matches the tables above.
+Reload a page of your application. It should look as it did before, with no errors. This checks your configuration; the copied classes are first used when you build a form.
 
 ## Protect forms against CSRF
 
@@ -162,7 +165,7 @@ Without protection, another website could make a visitor's browser submit your f
 
 `laminas-form` has a `Csrf` element, but the [validator][validator] behind it is deprecated, so these tutorials use a small element of our own. Each form class has its own token, so opening one form doesn't expire another left open elsewhere. A token works once: if the same form is open in two tabs, only the newer one can be submitted, and the older one asks the visitor to submit again.
 
-You've already copied the code. Here's what each part does.
+You've already copied the code, so there's nothing to type here. Read on to see how it works, or skip to [Add the stylesheet](#add-the-stylesheet).
 
 ### Shared by both frameworks
 
@@ -261,8 +264,10 @@ Before any of them are used, a form's template calls `prepareFormPresentation()`
 
 That's the shared groundwork done. Next, [build your first form](01-contact/index.md).
 
+[configprovider]: ../glossary.md#configprovider "A class that hands your application a package’s settings, including how to build its objects."
 [csrf]: ../glossary.md#csrf "Cross-site request forgery: another website making a visitor’s browser submit your form without them meaning to. A hidden value, checked on arrival, prevents it."
 [factory]: ../glossary.md#factory "A small class that creates another object, fetching everything it needs and passing it in."
 [middleware]: ../glossary.md#middleware "Code that sits between the request and your handler, doing a shared job such as starting a session before passing the request on."
+[pipeline]: ../glossary.md#pipeline "In Mezzio, the list of middleware that every request passes through, in order."
 [validator]: ../glossary.md#validator "A check that decides whether a value is acceptable, and explains why if it isn’t."
 [view-helper]: ../glossary.md#view-helper "Something you call from a template to produce output, such as the HTML for a field."

@@ -2,9 +2,21 @@
 
 Short explanations of the terms used in these tutorials.
 
+## ConfigProvider
+
+A class that hands your application a package’s settings, including how to build its objects.
+
+## Container
+
+The object that holds everything your application knows how to build, and supplies it when asked. These tutorials use a service manager.
+
 ## Controller
 
 In Laminas MVC, a class that groups actions. Each action responds to a request, usually by preparing what a page needs.
+
+## Controller plugin
+
+In Laminas MVC, a ready-made tool that any controller can call on, such as the one for flash messages.
 
 ## CSRF
 
@@ -33,6 +45,10 @@ The description of the data a form accepts: which fields are required, and their
 ## Middleware
 
 Code that sits between the request and your handler, doing a shared job such as starting a session before passing the request on.
+
+## Pipeline
+
+In Mezzio, the list of middleware that every request passes through, in order.
 
 ## Route
 

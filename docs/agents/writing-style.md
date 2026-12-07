@@ -102,6 +102,7 @@ A reader should finish a step knowing why, not only what to type.
 - When behaviour comes from our own code, such as a base class, say so. Never let a reader think the library does it.
 
 - Never show code without text. Say before it where we are, what the application needs next and why.
+- When a section is only for understanding, say so, and offer a way past it.
 - Describe only what the code at this step does. When more follows, say which steps add it.
 - Say "as explained in" only when that page does explain it.
 
