@@ -26,7 +26,7 @@ Reload the page, and Australia is already chosen, because the hydrator read it f
 
 Not everyone has a website, or wants to describe themselves, so these two fields can be left empty. `required` is `false` for both, and a field left empty skips its checks entirely. Their labels say "(optional)", and the template's opening line now says that all fields are required unless marked optional. Marking the few optional fields is clearer than marking every required one.
 
-An empty box still sends an empty string. The `Profile` properties are `?string`, where `null` means "not given", so we tidy each value with `StringTrim` and then `ToNull`, which turns an empty string into `null`. A box holding only spaces becomes `null` too. `emptyToNull()` is another small method of our own, as both fields use it.
+An empty box still sends an empty string. The `Profile` properties are `?string`, where `null` means "not given", so we tidy each value with `StringTrim` and then `ToNull`, which turns an empty string into `null`. Its `type` option limits it to empty strings, as by default it would also turn `"0"` into `null`. A box holding only spaces becomes `null` too.
 
 The `Url` element suits a web address. It brings up a keyboard with `/` and `.com` on devices with an on-screen one, and `autocomplete="url"` lets the browser offer an address. Its own check accepts any absolute address, though, including `javascript:` ones, which run code when someone clicks them in a link. So we add a `Regex` check that accepts only addresses starting with `http://` or `https://`.
 
@@ -34,7 +34,7 @@ We also limit the address to 2,048 characters. That's our own judgement, and a c
 
 The description is a `Textarea`, limited to 500 characters, enough for a short paragraph, and the hint says so. As with the contact form's message, we leave `maxlength` off, because a browser would silently cut a long pasted description short.
 
-```php title="shared/src/Profile/ProfileForm.php" hl_lines="9 14-15 20 42 66-80 131-144 157-162"
+```php title="shared/src/Profile/ProfileForm.php" hl_lines="9 14-15 20 42 66-86 137-150"
 --8<-- "examples/forms/steps/04-profile/shared/ProfileForm.3.php"
 ```
 
@@ -56,7 +56,7 @@ Save it as `templates/forms/radios.phtml` in Mezzio, or `module/Application/view
 --8<-- "examples/forms/shared/templates/radios.phtml"
 ```
 
-```php title="shared/src/Profile/ProfileForm.php" hl_lines="11 39-44 88-91 156-162"
+```php title="shared/src/Profile/ProfileForm.php" hl_lines="11 39-44 94-97 162-168"
 --8<-- "examples/forms/steps/04-profile/shared/ProfileForm.4.php"
 ```
 

@@ -69,7 +69,10 @@ final class ProfileForm extends AbstractCsrfProtectedForm implements InputFilter
             // The Url element also accepts "javascript:" addresses, which are dangerous in a link
             'website' => [
                 'required'      => false,
-                'filters'       => [['name' => StringTrim::class], $this->emptyToNull()],
+                'filters'       => [
+                    ['name' => StringTrim::class],
+                    ['name' => ToNull::class, 'options' => ['type' => ToNull::TYPE_STRING]],
+                ],
                 'validators'    => [
                     ['name' => Regex::class, 'options' => ['pattern' => '#\Ahttps?://#i']],
                     ['name' => StringLength::class, 'options' => ['max' => self::WEBSITE_MAX]],
@@ -78,7 +81,10 @@ final class ProfileForm extends AbstractCsrfProtectedForm implements InputFilter
             ],
             'bio'     => [
                 'required'   => false,
-                'filters'    => [['name' => StringTrim::class], $this->emptyToNull()],
+                'filters'    => [
+                    ['name' => StringTrim::class],
+                    ['name' => ToNull::class, 'options' => ['type' => ToNull::TYPE_STRING]],
+                ],
                 'validators' => [$this->maxLength(500, 'Your description must be 500 characters or fewer')],
             ],
         ];
@@ -156,12 +162,6 @@ final class ProfileForm extends AbstractCsrfProtectedForm implements InputFilter
         $element = $this->get('email');
 
         return $element instanceof Email ? $element : throw new LogicException('The email element is missing');
-    }
-
-    /** @return array{name: class-string<ToNull>, options: array{type: int}} */
-    private function emptyToNull(): array
-    {
-        return ['name' => ToNull::class, 'options' => ['type' => ToNull::TYPE_STRING]];
     }
 
     /** @return array{name: class-string<StringLength>, options: array{max: int, messages: array<string, string>}} */
