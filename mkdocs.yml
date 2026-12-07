@@ -60,6 +60,8 @@ nav:
       - Register routes: prerequisites/routes.md
       - Set up sessions: prerequisites/sessions.md
   - Glossary: glossary.md
+  - About:
+      - Colophon: colophon.md
 theme:
   language: en
   features:
