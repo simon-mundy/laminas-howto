@@ -61,6 +61,7 @@ nav:
       - Set up sessions: prerequisites/sessions.md
   - Glossary: glossary.md
   - About:
+      - About the author: about.md
       - Colophon: colophon.md
 theme:
   language: en
