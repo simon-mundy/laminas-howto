@@ -4,7 +4,7 @@ You will edit an order that has any number of lines, using a fieldset repeated b
 
 **Try it:** [Mezzio](https://mezzio.practical-code.dev/order) · [laminas-mvc](https://mvc.practical-code.dev/order)
 
-**Assumes you have done** [chapter 0](00-setup.md) and [chapter 4](04-profile.md).
+**Assumes you have done** [chapter 0](00-setup.md) and [chapter 4](04-profile/index.md).
 
 You will build the form one step at a time. Where a file changes between steps, it is shown whole, with new and changed lines highlighted.
 
@@ -60,7 +60,7 @@ The error summary from chapter 0 follows each fieldset down to its fields, and p
 
 ### Step 4: Handle the request
 
-Bind the order, as in [chapter 4](04-profile.md).
+Bind the order, as in [chapter 4](04-profile/bind.md#step-6-fill-the-form-from-the-profile).
 
 === "Mezzio"
 

@@ -29,7 +29,13 @@ nav:
           - Choose a password: forms/03-register/passwords.md
           - Polish: forms/03-register/polish.md
           - Next steps: forms/03-register/next-steps.md
-      - "4. Edit profile form": forms/04-profile.md
+      - "4. Edit profile form":
+          - Overview: forms/04-profile/index.md
+          - Build the form: forms/04-profile/build.md
+          - Fill it from the profile: forms/04-profile/bind.md
+          - Add more fields: forms/04-profile/fields.md
+          - Polish: forms/04-profile/polish.md
+          - Next steps: forms/04-profile/next-steps.md
       - "5. Password forms": forms/05-passwords.md
       - "6. Order lines": forms/06-order-lines.md
       - "7. Photo upload": forms/07-avatar-upload.md

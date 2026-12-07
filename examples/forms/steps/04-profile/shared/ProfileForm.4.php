@@ -48,6 +48,8 @@ final class ProfileForm extends AbstractCsrfProtectedForm implements InputFilter
 
     private const string EMAIL_FORMAT = 'Enter an email address in the format name@example.com';
 
+    private const int WEBSITE_MAX = 2048;
+
     /** @throws LogicException If the email element has been replaced by another type. */
     #[Override]
     public function getInputFilterSpecification(): array
@@ -75,7 +77,10 @@ final class ProfileForm extends AbstractCsrfProtectedForm implements InputFilter
             'website' => [
                 'required'      => false,
                 'filters'       => [['name' => StringTrim::class], $this->emptyToNull()],
-                'validators'    => [['name' => Regex::class, 'options' => ['pattern' => '#\Ahttps?://#i']]],
+                'validators'    => [
+                    ['name' => Regex::class, 'options' => ['pattern' => '#\Ahttps?://#i']],
+                    ['name' => StringLength::class, 'options' => ['max' => self::WEBSITE_MAX]],
+                ],
                 'error_message' => 'Enter a web address that starts with http:// or https://',
             ],
             'bio'     => [
@@ -139,7 +144,7 @@ final class ProfileForm extends AbstractCsrfProtectedForm implements InputFilter
             'name'       => 'website',
             'type'       => Url::class,
             'options'    => ['label' => 'Website (optional)', 'hint' => 'For example, https://example.com.'],
-            'attributes' => ['id' => 'website', 'maxlength' => 2048, 'autocomplete' => 'url'],
+            'attributes' => ['id' => 'website', 'maxlength' => self::WEBSITE_MAX, 'autocomplete' => 'url'],
         ]);
 
         $this->add([

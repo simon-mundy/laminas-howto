@@ -180,7 +180,7 @@ The current password is not checked until step 9, so **do not use steps 7 and 8 
 --8<-- "examples/forms/steps/05-passwords/shared/change-password.1.phtml"
 ```
 
-The change page also uses the credential check from [chapter 2](02-login/index.md) and the signed-in person's profile from [chapter 4](04-profile.md):
+The change page also uses the credential check from [chapter 2](02-login/index.md) and the signed-in person's profile from [chapter 4](04-profile/build.md#step-3-describe-the-profile):
 
 ```php title="shared/src/Login/CredentialCheckerInterface.php"
 --8<-- "examples/forms/shared/src/Login/CredentialCheckerInterface.php"

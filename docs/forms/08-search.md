@@ -4,7 +4,7 @@ You will build a search form for a list of products: a name, some categories, a 
 
 **Try it:** [Mezzio](https://mezzio.practical-code.dev/search) · [laminas-mvc](https://mvc.practical-code.dev/search)
 
-**Assumes you have done** [chapter 0](00-setup.md) and [chapter 4](04-profile.md).
+**Assumes you have done** [chapter 0](00-setup.md) and [chapter 4](04-profile/index.md).
 
 You will build the form one step at a time. Where a file changes between steps, it is shown whole, with new and changed lines highlighted.
 

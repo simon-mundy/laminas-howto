@@ -38,6 +38,10 @@ A short message kept just long enough to appear on the next page, such as a conf
 
 In Mezzio, a class that takes a request and returns a response.
 
+## Hydrator
+
+An object that copies values between an array, such as a form’s data, and an object’s properties, in both directions.
+
 ## Input filter
 
 The description of the data a form accepts: which fields are required, and their filters and validators.

@@ -38,7 +38,7 @@ Run this from the top of your project. It adds `laminas-form`, along with what's
     --8<-- "examples/forms/mvc/bin/install.sh:4"
     ```
 
-`laminas-hydrator` and `laminas-uri` are first needed in the [edit profile form](04-profile.md).
+`laminas-hydrator` and `laminas-uri` are first needed in the [edit profile form](04-profile/index.md).
 
 Composer may do two things that look alarming but are expected. In the current Mezzio skeleton, it moves `mezzio-template` back from version 3 to 2, which the view renderer needs. It may also warn that `laminas-json` is abandoned, and for Laminas MVC `laminas-config` and `laminas-loader` too. The libraries above still require them.
 
