@@ -198,7 +198,7 @@ You've already copied the code, so there's nothing to type here. Read on to see 
     --8<-- "examples/forms/shared/src/Csrf/AbstractCsrfProtectedForm.php"
     ```
 
-**Why discard lists?** A request can send `name[]=x` where a field expects text. `laminas-form` can't print that back, so the page fails or shows "Array". The base form treats such a value as not sent, and a required field shows its usual message. Checkbox groups, multiple selects, fields for several files, CAPTCHAs and date selects still receive lists, and a field for one file still accepts the array PHP uses to describe it. Fields inside fieldsets aren't checked, so tidy those yourself, as the [order lines](06-order-lines.md) tutorial does. A form that doesn't extend this class needs the same care, as the [search form](08-search.md) shows.
+**Why discard lists?** A request can send `name[]=x` where a field expects text. `laminas-form` can't print that back, so the page fails or shows "Array". The base form treats such a value as not sent, and a required field shows its usual message. Checkbox groups, multiple selects, fields for several files, CAPTCHAs and date selects still receive lists, and a field for one file still accepts the array PHP uses to describe it. Fields inside fieldsets aren't checked, so tidy those yourself, as the [order lines](06-order-lines/build.md#step-3-tidy-what-is-sent) tutorial does. A form that doesn't extend this class needs the same care, as the [search form](08-search.md) shows.
 
 ### Connect it to your framework
 

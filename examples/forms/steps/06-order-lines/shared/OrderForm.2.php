@@ -18,15 +18,11 @@ use Laminas\Validator\StringLength;
 use Override;
 use Traversable;
 
-use function array_key_exists;
 use function iterator_to_array;
 use function sprintf;
 
 /**
  * Edits an Order and its lines. Bind one before validating
- *
- * Lines are added with a submit button, so no JavaScript is needed. After setData(), ask
- * linesWereChanged(): if it is true, show the form again instead of validating it.
  *
  * @api
  *
@@ -35,8 +31,6 @@ use function sprintf;
 final class OrderForm extends AbstractCsrfProtectedForm implements InputFilterProviderInterface
 {
     public const int MAX_LINES = 20;
-
-    private bool $linesChanged = false;
 
     #[Override]
     public function getInputFilterSpecification(): array
@@ -87,7 +81,6 @@ final class OrderForm extends AbstractCsrfProtectedForm implements InputFilterPr
             'type'    => Collection::class,
             'options' => [
                 'count'          => 1,
-                'allow_add'      => true,
                 'target_element' => ['type' => LineFieldset::class],
             ],
         ]);
@@ -96,17 +89,6 @@ final class OrderForm extends AbstractCsrfProtectedForm implements InputFilterPr
         $this->add([
             'name' => 'line_count',
             'type' => Hidden::class,
-        ]);
-
-        $this->add([
-            'name'       => 'add_line',
-            'type'       => Submit::class,
-            'attributes' => [
-                'id'             => 'add_line',
-                'value'          => 'Add another line',
-                'class'          => 'secondary',
-                'formnovalidate' => 'formnovalidate',
-            ],
         ]);
 
         $this->add([
@@ -133,12 +115,6 @@ final class OrderForm extends AbstractCsrfProtectedForm implements InputFilterPr
         return $lines;
     }
 
-    /** True when the last data asked to add a line, rather than to save */
-    public function linesWereChanged(): bool
-    {
-        return $this->linesChanged;
-    }
-
     #[Override]
     public function prepare(): static
     {
@@ -158,17 +134,10 @@ final class OrderForm extends AbstractCsrfProtectedForm implements InputFilterPr
     public function setData(iterable $data): static
     {
         $data  = $data instanceof Traversable ? iterator_to_array($data) : $data;
-        $add   = array_key_exists('add_line', $data);
         $lines = SubmittedLines::from($data['lines'] ?? null, self::MAX_LINES);
 
-        if ($add) {
-            $lines = $lines->withBlankRow(self::MAX_LINES);
-        }
-
-        $this->linesChanged = $add;
-
-        // The buttons keep their own labels
-        unset($data['add_line'], $data['save']);
+        // The button keeps its own label
+        unset($data['save']);
 
         parent::setData([
             ...$data,

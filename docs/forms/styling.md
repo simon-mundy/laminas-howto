@@ -101,9 +101,9 @@ npx sass --watch --no-source-map scss/app.scss:public/css/app.css
 | `[aria-invalid="true"]` | Set on the element by `prepareFormPresentation()` |
 | `.radios` | The radio group partial from [chapter 4](04-profile/fields.md#step-9-offer-a-choice-of-contact) |
 | `.checkboxes` | The checkbox group partial from [chapter 8](08-search.md) |
-| `.line` | The repeated fieldset in [chapter 6](06-order-lines.md) |
-| `.secondary` | Buttons that change a form without sending it, in [chapter 6](06-order-lines.md) |
-| `.visually-hidden` | The extra save button in [chapter 6](06-order-lines.md) |
+| `.line` | The repeated fieldset in [chapter 6](06-order-lines/index.md) |
+| `.secondary` | Buttons that change a form without sending it, in [chapter 6](06-order-lines/index.md) |
+| `.visually-hidden` | The extra save button in [chapter 6](06-order-lines/index.md) |
 | `.error-summary` | The error summary partial |
 | `.skip-link` | The layout |
 

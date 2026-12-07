@@ -15,12 +15,10 @@ use Laminas\InputFilter\InputFilterProviderInterface;
 use Laminas\Validator\Between;
 use Laminas\Validator\NotEmpty;
 use Laminas\Validator\StringLength;
-use LogicException;
 use Override;
 use Traversable;
 
 use function array_key_exists;
-use function count;
 use function iterator_to_array;
 use function sprintf;
 
@@ -39,9 +37,6 @@ final class OrderForm extends AbstractCsrfProtectedForm implements InputFilterPr
     public const int MAX_LINES = 20;
 
     private bool $linesChanged = false;
-
-    /** @var positive-int|null */
-    private ?int $removedLine = null;
 
     #[Override]
     public function getInputFilterSpecification(): array
@@ -160,20 +155,7 @@ final class OrderForm extends AbstractCsrfProtectedForm implements InputFilterPr
     }
 
     /**
-     * The number of the line the last data removed, so the page can say so
-     *
-     * Show the message in an element with the id "line-removed". It describes the "Add another line" button.
-     *
-     * @return positive-int|null
-     */
-    public function removedLine(): ?int
-    {
-        return $this->removedLine;
-    }
-
-    /**
      * @param iterable<mixed, mixed> $data
-     * @throws LogicException If there is no line to move to.
      */
     #[Override]
     public function setData(iterable $data): static
@@ -187,7 +169,6 @@ final class OrderForm extends AbstractCsrfProtectedForm implements InputFilterPr
         }
 
         $this->linesChanged = $add || null !== $lines->removed;
-        $this->removedLine  = $lines->removed;
 
         // The buttons keep their own labels
         unset($data['add_line'], $data['save']);
@@ -198,24 +179,6 @@ final class OrderForm extends AbstractCsrfProtectedForm implements InputFilterPr
             'line_count' => $lines->submitted,
         ]);
 
-        // Keeps keyboard and screen reader users where they were working
-        if ($add) {
-            $this->focusLastLine();
-        }
-
-        if (null !== $lines->removed && ! $add) {
-            // Describes the focused button, as a live region already on the page may not be announced
-            $this->get('add_line')->setAttribute('autofocus', true)->setAttribute('aria-describedby', 'line-removed');
-        }
-
         return $this;
-    }
-
-    /** @throws LogicException If there is no line to move to. */
-    private function focusLastLine(): void
-    {
-        $lines = $this->lines();
-        $last  = $lines[count($lines) - 1] ?? throw new LogicException('The order has no lines');
-        $last->get('description')->setAttribute('autofocus', true);
     }
 }

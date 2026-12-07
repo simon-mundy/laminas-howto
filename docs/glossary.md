@@ -2,6 +2,10 @@
 
 Short explanations of the terms used in these tutorials.
 
+## Collection
+
+A form element that repeats a fieldset, once for each item in a list.
+
 ## ConfigProvider
 
 A class that hands your application a package’s settings, including how to build its objects.
@@ -25,6 +29,10 @@ Cross-site request forgery: another website making a visitor’s browser submit 
 ## Factory
 
 A small class that creates another object, fetching everything it needs and passing it in.
+
+## Fieldset
+
+A group of related fields within a form, with rules of its own. It can fill in and read an object of its own.
 
 ## Filter
 

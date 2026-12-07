@@ -44,7 +44,12 @@ nav:
           - Change a password: forms/05-passwords/change.md
           - Polish: forms/05-passwords/polish.md
           - Next steps: forms/05-passwords/next-steps.md
-      - "6. Order lines": forms/06-order-lines.md
+      - "6. Order lines":
+          - Overview: forms/06-order-lines/index.md
+          - Edit the lines: forms/06-order-lines/build.md
+          - Add and remove lines: forms/06-order-lines/lines.md
+          - Polish: forms/06-order-lines/polish.md
+          - Next steps: forms/06-order-lines/next-steps.md
       - "7. Photo upload": forms/07-avatar-upload.md
       - "8. Search and filter": forms/08-search.md
       - Styling forms (front end): forms/styling.md
