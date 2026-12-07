@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var string $identity
+ * @var string|null $status
+ */
+
+$this->headTitle('Your account', 'SET');
+?>
+<h1>Your account</h1>
+
+<?php if ($status !== null): ?>
+    <p role="status" tabindex="-1" autofocus><?= $this->escapeHtml($status) ?></p>
+<?php endif; ?>
+
+<p>Only <strong><?= $this->escapeHtml($identity) ?></strong> can see this page.</p>
+<p><a href="/">Home</a></p>

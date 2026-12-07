@@ -19,10 +19,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        topic: [forms, authentication]
         project: [shared, mezzio, mvc]
     defaults:
       run:
-        working-directory: examples/forms/${{ matrix.project }}
+        working-directory: examples/${{ matrix.topic }}/${{ matrix.project }}
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
@@ -30,7 +31,7 @@ jobs:
           php-version: "8.4"
           extensions: intl
           coverage: pcov
-          tools: mago
+          tools: mago:1.62.0
       - run: composer "$DEPENDENCIES" --no-interaction --no-progress
       - run: composer cs-check
       - run: composer static-analysis
@@ -58,8 +59,8 @@ jobs:
         with:
           node-version: 24
       - run: |
-          for project in mezzio mvc; do
-              (cd "examples/forms/$project" && composer "$DEPENDENCIES" --no-interaction --no-progress)
+          for project in forms/mezzio forms/mvc authentication/mezzio authentication/mvc; do
+              (cd "examples/$project" && composer "$DEPENDENCIES" --no-interaction --no-progress)
           done
       - run: npm ci && npx playwright install --with-deps && npx playwright test
         working-directory: e2e
@@ -84,6 +85,7 @@ jobs:
           cd "$RUNNER_TEMP/app"
           composer config allow-plugins.laminas/laminas-component-installer false
           bash "$GITHUB_WORKSPACE/examples/forms/${{ matrix.project }}/bin/install.sh" --no-interaction --no-progress
+          bash "$GITHUB_WORKSPACE/examples/authentication/${{ matrix.project }}/bin/install.sh" --no-interaction --no-progress
 
   container:
     runs-on: ubuntu-24.04
@@ -106,7 +108,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
       - run: python3 -I bin/check-docs.py
+      - run: python3 -I bin/check-steps.py
       - run: uvx --from zensical==0.1.5 zensical build --clean
       - if: github.ref == 'refs/heads/main' && !github.event.repository.private
         uses: actions/upload-pages-artifact@v5

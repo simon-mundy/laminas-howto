@@ -6,17 +6,41 @@ You will build a form that takes a new profile photo, checks what is really in t
 
 **Assumes you have done** [chapter 0](00-setup.md). PHP needs the `fileinfo` extension.
 
-=== "Form"
+You will build the form one step at a time. Where a file changes between steps, it is shown whole, with new and changed lines highlighted.
 
-    ```php title="shared/src/Avatar/AvatarForm.php"
-    --8<-- "examples/forms/shared/src/Avatar/AvatarForm.php"
+## Show the form
+
+### Step 1: Add a file field
+
+The form needs no factory. `FormElementManager` creates it and calls `init()`.
+
+```php title="shared/src/Avatar/AvatarForm.php"
+--8<-- "examples/forms/steps/07-avatar-upload/shared/AvatarForm.1.php"
+```
+
+### Step 2: Write a template
+
+```php+html title="shared/templates/avatar.phtml"
+--8<-- "examples/forms/shared/templates/avatar.phtml"
+```
+
+### Step 3: Render it
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/AvatarHandler.php"
+    --8<-- "examples/forms/steps/07-avatar-upload/mezzio/AvatarHandler.1.php"
     ```
 
-=== "Setup"
+=== "laminas-mvc"
 
-    The form needs no factory. `FormElementManager` creates it and calls `init()`.
+    ```php title="mvc/module/Application/src/Controller/AvatarController.php"
+    --8<-- "examples/forms/steps/07-avatar-upload/mvc/AvatarController.1.php"
+    ```
 
-    **Mezzio**
+### Step 4: Connect the route
+
+=== "Mezzio"
 
     ```php title="mezzio/src/App/Handler/AvatarHandlerFactory.php"
     --8<-- "examples/forms/mezzio/src/App/Handler/AvatarHandlerFactory.php"
@@ -26,41 +50,69 @@ You will build a form that takes a new profile photo, checks what is really in t
     --8<-- "examples/forms/mezzio/src/App/AvatarConfigProvider.php"
     ```
 
-    Add the provider to `config/config.php`, and register the route:
-
     ```php title="mezzio/config/routes/avatar.php"
     --8<-- "examples/forms/mezzio/config/routes/avatar.php"
     ```
 
-    **laminas-mvc**
+=== "laminas-mvc"
 
     ```php title="mvc/module/Application/src/Controller/AvatarControllerFactory.php"
     --8<-- "examples/forms/mvc/module/Application/src/Controller/AvatarControllerFactory.php"
     ```
 
-    Merge this file into your module configuration, as `Module` does in [chapter 0](00-setup.md):
-
     ```php title="mvc/module/Application/config/avatar.config.php"
     --8<-- "examples/forms/mvc/module/Application/config/avatar.config.php"
     ```
 
-=== "Template"
+In Mezzio, add the provider to `config/config.php`. In `laminas-mvc`, merge the file into your module configuration, as `Module` does in [chapter 0](00-setup.md).
 
-    ```php+html title="shared/templates/avatar.phtml"
-    --8<-- "examples/forms/shared/templates/avatar.phtml"
+## Receive the file
+
+### Step 5: Take it from the uploads
+
+This step accepts **any** file, so **do not use step 5 for real**. `UploadFile` checks only that a file arrived.
+
+```php title="shared/src/Avatar/AvatarForm.php" hl_lines="10-12 15-16 20-21 27 29-65 93-107"
+--8<-- "examples/forms/steps/07-avatar-upload/shared/AvatarForm.2.php"
+```
+
+Then handle the request:
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/AvatarHandler.php" hl_lines="10 20 42-54"
+    --8<-- "examples/forms/steps/07-avatar-upload/mezzio/AvatarHandler.2.php"
     ```
 
-=== "Handler (Mezzio)"
+=== "laminas-mvc"
 
-    ```php title="mezzio/src/App/Handler/AvatarHandler.php"
-    --8<-- "examples/forms/mezzio/src/App/Handler/AvatarHandler.php"
+    ```php title="mvc/module/Application/src/Controller/AvatarController.php" hl_lines="10-11 14 25 30-31 35-49"
+    --8<-- "examples/forms/steps/07-avatar-upload/mvc/AvatarController.2.php"
     ```
 
-=== "AvatarController (MVC)"
+## Check what is in it
 
-    ```php title="mvc/module/Application/src/Controller/AvatarController.php"
-    --8<-- "examples/forms/mvc/module/Application/src/Controller/AvatarController.php"
-    ```
+### Step 6: Limit the size and type
+
+```php title="shared/src/Avatar/AvatarForm.php" hl_lines="12-13 24 38 64-87"
+--8<-- "examples/forms/steps/07-avatar-upload/shared/AvatarForm.3.php"
+```
+
+### Step 7: Check the dimensions
+
+```php title="shared/src/Avatar/AvatarForm.php" hl_lines="12 92-108"
+--8<-- "examples/forms/steps/07-avatar-upload/shared/AvatarForm.4.php"
+```
+
+## Explain a request that is too large
+
+### Step 8: Notice when nothing arrives
+
+When a request is bigger than PHP allows, no fields or files arrive at all. See [File size limits](#file-size-limits).
+
+```php title="shared/src/Avatar/AvatarForm.php" hl_lines="143 147-152"
+--8<-- "examples/forms/steps/07-avatar-upload/shared/AvatarForm.5.php"
+```
 
 ## How it works
 

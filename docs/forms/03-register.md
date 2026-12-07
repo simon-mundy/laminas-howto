@@ -6,99 +6,163 @@ You will give a form a dependency, check a value against your data, compare two 
 
 **Assumes you have done** [chapter 0](00-setup.md) and [chapter 2](02-login.md).
 
-=== "Form"
+You will build the form one step at a time. Each changed file is shown whole, with new and changed lines highlighted.
 
-    ```php title="shared/src/Register/RegisterForm.php"
-    --8<-- "examples/forms/shared/src/Register/RegisterForm.php"
-    ```
+## Start with a name and an email address
 
-    The password rules live in an input filter of their own, because [chapter 5](05-passwords.md) uses them again. A base class adds the two fields and attaches it:
+### Step 1: Describe the fields and their rules
 
-    ```php title="shared/src/Password/NewPasswordInputFilter.php"
-    --8<-- "examples/forms/shared/src/Password/NewPasswordInputFilter.php"
-    ```
+The `Email` element has its own format validator. This sets its message, and makes a blank field report only once.
 
-    ```php title="shared/src/Password/AbstractNewPasswordForm.php"
-    --8<-- "examples/forms/shared/src/Password/AbstractNewPasswordForm.php"
-    ```
+```php title="shared/src/Register/RegisterForm.php"
+--8<-- "examples/forms/steps/03-register/shared/RegisterForm.1.php"
+```
 
-=== "Setup"
+### Step 2: Write a template
 
-    The form asks one question of your data, through a one-method interface:
+```php+html title="shared/templates/register.phtml"
+--8<-- "examples/forms/steps/03-register/shared/register.1.phtml"
+```
 
-    ```php title="shared/src/Register/EmailAvailabilityInterface.php"
-    --8<-- "examples/forms/shared/src/Register/EmailAvailabilityInterface.php"
-    ```
+### Step 3: Handle the request
 
-    A small validator turns the answer into an error message:
+This is the pattern from [chapter 1](01-contact.md), and it does not change again in this chapter.
 
-    ```php title="shared/src/Register/EmailAvailableValidator.php"
-    --8<-- "examples/forms/shared/src/Register/EmailAvailableValidator.php"
-    ```
-
-    The form receives the interface in its constructor, so it needs a factory:
-
-    ```php title="shared/src/Register/RegisterFormFactory.php"
-    --8<-- "examples/forms/shared/src/Register/RegisterFormFactory.php"
-    ```
-
-    This stand-in treats `sam@example.com` and `pat@example.com` as taken. Replace it with a query against your user storage:
-
-    ```php title="shared/src/Register/DemoEmailAvailability.php"
-    --8<-- "examples/forms/shared/src/Register/DemoEmailAvailability.php"
-    ```
-
-    **Mezzio**
-
-    ```php title="mezzio/src/App/Handler/RegisterHandlerFactory.php"
-    --8<-- "examples/forms/mezzio/src/App/Handler/RegisterHandlerFactory.php"
-    ```
-
-    ```php title="mezzio/src/App/RegisterConfigProvider.php"
-    --8<-- "examples/forms/mezzio/src/App/RegisterConfigProvider.php"
-    ```
-
-    Add the provider to `config/config.php`, and register the route:
-
-    ```php title="mezzio/config/routes/register.php"
-    --8<-- "examples/forms/mezzio/config/routes/register.php"
-    ```
-
-    **laminas-mvc**
-
-    ```php title="mvc/module/Application/src/Controller/RegisterControllerFactory.php"
-    --8<-- "examples/forms/mvc/module/Application/src/Controller/RegisterControllerFactory.php"
-    ```
-
-    Merge this file into your module configuration, as `Module` does in [chapter 0](00-setup.md):
-
-    ```php title="mvc/module/Application/config/register.config.php"
-    --8<-- "examples/forms/mvc/module/Application/config/register.config.php"
-    ```
-
-=== "Template"
-
-    ```php+html title="shared/templates/register.phtml"
-    --8<-- "examples/forms/shared/templates/register.phtml"
-    ```
-
-    It uses the checkbox partial from [chapter 2](02-login.md). Register it under `forms::checkbox` if you skipped that chapter:
-
-    ```php+html title="shared/templates/checkbox.phtml"
-    --8<-- "examples/forms/shared/templates/checkbox.phtml"
-    ```
-
-=== "Handler (Mezzio)"
+=== "Mezzio"
 
     ```php title="mezzio/src/App/Handler/RegisterHandler.php"
     --8<-- "examples/forms/mezzio/src/App/Handler/RegisterHandler.php"
     ```
 
-=== "RegisterController (MVC)"
+    ```php title="mezzio/src/App/Handler/RegisterHandlerFactory.php"
+    --8<-- "examples/forms/mezzio/src/App/Handler/RegisterHandlerFactory.php"
+    ```
+
+=== "laminas-mvc"
 
     ```php title="mvc/module/Application/src/Controller/RegisterController.php"
     --8<-- "examples/forms/mvc/module/Application/src/Controller/RegisterController.php"
     ```
+
+    ```php title="mvc/module/Application/src/Controller/RegisterControllerFactory.php"
+    --8<-- "examples/forms/mvc/module/Application/src/Controller/RegisterControllerFactory.php"
+    ```
+
+### Step 4: Connect the route
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/RegisterConfigProvider.php"
+    --8<-- "examples/forms/steps/03-register/mezzio/RegisterConfigProvider.1.php"
+    ```
+
+=== "laminas-mvc"
+
+    ```php title="mvc/module/Application/config/register.config.php"
+    --8<-- "examples/forms/steps/03-register/mvc/register.config.1.php"
+    ```
+
+In Mezzio, add the provider to `config/config.php` and register the route:
+
+```php title="mezzio/config/routes/register.php"
+--8<-- "examples/forms/mezzio/config/routes/register.php"
+```
+
+In `laminas-mvc`, merge the file into your module configuration, as `Module` does in [chapter 0](00-setup.md).
+
+## Reject an address that is taken
+
+### Step 5: Ask your data
+
+The form asks one question, through a one-method interface:
+
+```php title="shared/src/Register/EmailAvailabilityInterface.php"
+--8<-- "examples/forms/shared/src/Register/EmailAvailabilityInterface.php"
+```
+
+This stand-in treats `sam@example.com` and `pat@example.com` as taken. Replace it with a query against your user storage:
+
+```php title="shared/src/Register/DemoEmailAvailability.php"
+--8<-- "examples/forms/shared/src/Register/DemoEmailAvailability.php"
+```
+
+A small validator turns the answer into an error message:
+
+```php title="shared/src/Register/EmailAvailableValidator.php"
+--8<-- "examples/forms/shared/src/Register/EmailAvailableValidator.php"
+```
+
+### Step 6: Give the form the dependency
+
+The form receives the interface in its constructor:
+
+```php title="shared/src/Register/RegisterForm.php" hl_lines="22-23 32-36 63"
+--8<-- "examples/forms/steps/03-register/shared/RegisterForm.2.php"
+```
+
+So it needs a factory:
+
+```php title="shared/src/Register/RegisterFormFactory.php"
+--8<-- "examples/forms/shared/src/Register/RegisterFormFactory.php"
+```
+
+Register the stand-in with your services, and the factory under `form_elements`:
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/RegisterConfigProvider.php" hl_lines="7-10 13 23-25 27-34"
+    --8<-- "examples/forms/steps/03-register/mezzio/RegisterConfigProvider.2.php"
+    ```
+
+=== "laminas-mvc"
+
+    ```php title="mvc/module/Application/config/register.config.php" hl_lines="7-10 12 15 26 31-45"
+    --8<-- "examples/forms/steps/03-register/mvc/register.config.2.php"
+    ```
+
+## Choose a password
+
+### Step 7: Write the password rules
+
+The rules live in an input filter of their own, because [chapter 5](05-passwords.md) uses them again. A base class adds the two fields and attaches it:
+
+```php title="shared/src/Password/NewPasswordInputFilter.php"
+--8<-- "examples/forms/shared/src/Password/NewPasswordInputFilter.php"
+```
+
+```php title="shared/src/Password/AbstractNewPasswordForm.php"
+--8<-- "examples/forms/shared/src/Password/AbstractNewPasswordForm.php"
+```
+
+### Step 8: Use them in the form
+
+Extend the new base class and add the fields:
+
+```php title="shared/src/Register/RegisterForm.php" hl_lines="7 26 28 100"
+--8<-- "examples/forms/steps/03-register/shared/RegisterForm.3.php"
+```
+
+```php+html title="shared/templates/register.phtml" hl_lines="28-29"
+--8<-- "examples/forms/steps/03-register/shared/register.2.phtml"
+```
+
+## Require agreement
+
+### Step 9: Add the terms checkbox
+
+```php title="shared/src/Register/RegisterForm.php" hl_lines="9 15 68-73 111-117"
+--8<-- "examples/forms/steps/03-register/shared/RegisterForm.4.php"
+```
+
+The template uses the checkbox partial from [chapter 2](02-login.md). Register it under `forms::checkbox` if you skipped that chapter:
+
+```php+html title="shared/templates/checkbox.phtml"
+--8<-- "examples/forms/shared/templates/checkbox.phtml"
+```
+
+```php+html title="shared/templates/register.phtml" hl_lines="30"
+--8<-- "examples/forms/steps/03-register/shared/register.3.phtml"
+```
 
 ## How it works
 

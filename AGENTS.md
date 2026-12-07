@@ -8,11 +8,12 @@ Tested, accessible how-to examples for Laminas and Mezzio.
 - Target the latest released `laminas-form` and the newest versions it allows. Use nothing marked `@deprecated`.
 - Examples aim at WCAG 2.2 AA, with `autocomplete` and other helpful HTML attributes.
 - Mezzio and laminas-mvc share form classes and form templates, and must pass the same scenarios.
-- Styles are written in `examples/forms/assets/scss/`. Compiled CSS is committed, so readers need no build tools.
+- Styles for every topic are written in `examples/forms/assets/scss/`. Compiled CSS is committed, so readers need no build tools.
 - Each chapter has its own configuration and route files, so its listings show only that form.
-- Each chapter ends its explanation with a "Further opportunities" section suited to that form type.
-- Text that only explains a running demo belongs in `examples/forms/shared/demo/`, which the tutorial does not list.
-- Keep dependencies few. Mark pre and post tasks (sending, saving, logging in) with a short comment instead of implementing them.
+- Each chapter ends its explanation with a "Further opportunities" section suited to what it builds.
+- Text that only explains a running demo belongs in the topic's `shared/demo/`, which the tutorial does not list.
+- Keep dependencies few. Mark pre and post tasks (sending, saving, logging in) with a short comment instead of implementing them. Authentication is the exception: it signs people in and out for real, against a stand-in account.
+- Chapters build their code up in steps, showing each changed file whole with its new and changed lines highlighted. Step files are `examples/<topic>/steps/<chapter>/<shared|mezzio|mvc>/Name.<number>.php` or `.phtml`, and the last step of each file matches the tested one. Only tested files get behaviour tests. After editing a step, run `bin/check-steps.py --fix` to update the highlighting.
 - `bin/check` must pass before a change is ready to commit.
 
 ## Agent skills

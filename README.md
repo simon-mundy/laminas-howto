@@ -1,6 +1,6 @@
 # Practical Code
 
-Tested, accessible examples for Laminas and Mezzio. The first topic is forms.
+Tested, accessible examples for Laminas and Mezzio. The topics are forms and authentication.
 
 An independent project, not affiliated with the Laminas Project.
 
@@ -11,11 +11,14 @@ An independent project, not affiliated with the Laminas Project.
 | `examples/forms/mezzio/` | Mezzio application |
 | `examples/forms/mvc/` | laminas-mvc application |
 | `examples/forms/assets/` | SCSS source for the stylesheet both apps use |
+| `examples/authentication/shared/` | Authentication code and templates used by both apps |
+| `examples/authentication/mezzio/` | Mezzio application |
+| `examples/authentication/mvc/` | laminas-mvc application |
 | `e2e/` | Browser and accessibility tests |
 
 ## Requirements
 
-PHP 8.4 with `intl` and `fileinfo`, Composer, [Mago](https://mago.carthage.software/), Node and [uv](https://docs.astral.sh/uv/).
+PHP 8.4 with `intl` and `fileinfo`, Composer, [Mago](https://mago.carthage.software/) 1.62.0 (the version CI uses), Node and [uv](https://docs.astral.sh/uv/).
 
 ## Check everything
 
@@ -32,6 +35,8 @@ Before the first run, install the browsers with `cd e2e && npm ci && npx playwri
 ```bash
 cd examples/forms/mezzio && composer install && composer serve   # http://127.0.0.1:8081/contact and /login, /register, /profile, /forgot-password, /change-password, /order, /avatar, /search
 cd examples/forms/mvc && composer install && composer serve      # http://127.0.0.1:8082/contact and /login, /register, /profile, /forgot-password, /change-password, /order, /avatar, /search
+cd examples/authentication/mezzio && composer install && composer serve   # http://127.0.0.1:8083/
+cd examples/authentication/mvc && composer install && composer serve      # http://127.0.0.1:8084/
 ```
 
 ## Licence

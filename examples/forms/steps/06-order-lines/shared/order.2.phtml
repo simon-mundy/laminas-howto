@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var App\Forms\Order\OrderForm $form
+ * @var string|null $status
+ */
+
+$form->prepare();
+$this->headTitle($form->getMessages() === [] ? 'Edit order' : 'Error: Edit order', 'SET');
+$lines = $form->lines();
+?>
+<?= $this->partial('forms::error-summary', ['form' => $form]) ?>
+
+<h1>Edit order</h1>
+
+<?php if ($status !== null): ?>
+    <p role="status" tabindex="-1" autofocus><?= $this->escapeHtml($status) ?></p>
+<?php endif; ?>
+
+<p>All fields are required.</p>
+
+<?= $this->form()->openTag($form) ?>
+    <?= $this->formElement($form->get('csrf')) ?>
+    <?= $this->partial('forms::field', ['element' => $form->get('reference')]) ?>
+
+    <?php foreach ($lines as $line): ?>
+        <fieldset class="line">
+            <legend><?= $this->escapeHtml($line->getLabel()) ?></legend>
+            <?= $this->partial('forms::field', ['element' => $line->get('description')]) ?>
+            <?= $this->partial('forms::field', ['element' => $line->get('quantity')]) ?>
+            <?= $this->partial('forms::field', ['element' => $line->get('price')]) ?>
+        </fieldset>
+    <?php endforeach; ?>
+
+    <?php if (count($lines) < $form::MAX_LINES): ?>
+        <p><?= $this->formElement($form->get('add_line')) ?></p>
+    <?php endif; ?>
+
+    <?= $this->formElement($form->get('save')) ?>
+<?= $this->form()->closeTag() ?>

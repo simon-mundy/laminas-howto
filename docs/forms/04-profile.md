@@ -6,106 +6,196 @@ You will bind an object to a form, so that it fills the fields and receives the 
 
 **Assumes you have done** [chapter 0](00-setup.md) and [chapter 3](03-register.md).
 
-=== "Form"
+You will build the form one step at a time. Each changed file is shown whole, with new and changed lines highlighted.
 
-    ```php title="shared/src/Profile/ProfileForm.php"
-    --8<-- "examples/forms/shared/src/Profile/ProfileForm.php"
+## Show the form
+
+### Step 1: Start with two fields
+
+The hydrator is what will later copy values between the form and an object. The `Url` element used further down needs `laminas-uri`, and the hydrator comes from `laminas-hydrator`. Both are in the [install command](00-setup.md#install).
+
+```php title="shared/src/Profile/ProfileForm.php"
+--8<-- "examples/forms/steps/04-profile/shared/ProfileForm.1.php"
+```
+
+### Step 2: Write a template
+
+```php+html title="shared/templates/profile.phtml"
+--8<-- "examples/forms/steps/04-profile/shared/profile.1.phtml"
+```
+
+### Step 3: Describe what is being edited
+
+The object the form edits:
+
+```php title="shared/src/Profile/Profile.php"
+--8<-- "examples/forms/shared/src/Profile/Profile.php"
+```
+
+The handler or controller asks for the signed-in person's profile through a one-method interface:
+
+```php title="shared/src/Profile/ProfileProviderInterface.php"
+--8<-- "examples/forms/shared/src/Profile/ProfileProviderInterface.php"
+```
+
+```php title="shared/src/Profile/DemoProfileProvider.php"
+--8<-- "examples/forms/shared/src/Profile/DemoProfileProvider.php"
+```
+
+### Step 4: Handle the request
+
+This is the pattern from [chapter 1](01-contact.md). The fields start empty.
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/ProfileHandler.php"
+    --8<-- "examples/forms/steps/04-profile/mezzio/ProfileHandler.1.php"
     ```
 
-    The object the form edits:
+=== "laminas-mvc"
 
-    ```php title="shared/src/Profile/Profile.php"
-    --8<-- "examples/forms/shared/src/Profile/Profile.php"
+    ```php title="mvc/module/Application/src/Controller/ProfileController.php"
+    --8<-- "examples/forms/steps/04-profile/mvc/ProfileController.1.php"
     ```
 
-=== "Setup"
+### Step 5: Connect the route
 
-    The handler or controller asks for the signed-in person's profile through a one-method interface:
-
-    ```php title="shared/src/Profile/ProfileProviderInterface.php"
-    --8<-- "examples/forms/shared/src/Profile/ProfileProviderInterface.php"
-    ```
-
-    ```php title="shared/src/Profile/DemoProfileProvider.php"
-    --8<-- "examples/forms/shared/src/Profile/DemoProfileProvider.php"
-    ```
-
-    People must be able to keep their own email address, which the lookup from chapter 3 reports as taken:
-
-    ```php title="shared/src/Profile/OwnAddressAvailability.php"
-    --8<-- "examples/forms/shared/src/Profile/OwnAddressAvailability.php"
-    ```
-
-    The lookup and its validator are the ones from [chapter 3](03-register.md):
-
-    ```php title="shared/src/Register/EmailAvailabilityInterface.php"
-    --8<-- "examples/forms/shared/src/Register/EmailAvailabilityInterface.php"
-    ```
-
-    ```php title="shared/src/Register/EmailAvailableValidator.php"
-    --8<-- "examples/forms/shared/src/Register/EmailAvailableValidator.php"
-    ```
-
-    ```php title="shared/src/Register/DemoEmailAvailability.php"
-    --8<-- "examples/forms/shared/src/Register/DemoEmailAvailability.php"
-    ```
-
-    ```php title="shared/src/Profile/ProfileFormFactory.php"
-    --8<-- "examples/forms/shared/src/Profile/ProfileFormFactory.php"
-    ```
-
-    The `Url` element needs `laminas-uri`, and the hydrator comes from `laminas-hydrator`. Both are in the [install command](00-setup.md#install).
-
-    **Mezzio**
+=== "Mezzio"
 
     ```php title="mezzio/src/App/Handler/ProfileHandlerFactory.php"
     --8<-- "examples/forms/mezzio/src/App/Handler/ProfileHandlerFactory.php"
     ```
 
-    ```php title="mezzio/src/App/ProfileConfigProvider.php"
-    --8<-- "examples/forms/mezzio/src/App/ProfileConfigProvider.php"
-    ```
-
-    Add the provider to `config/config.php`, and register the route:
-
-    ```php title="mezzio/config/routes/profile.php"
-    --8<-- "examples/forms/mezzio/config/routes/profile.php"
-    ```
-
-    **laminas-mvc**
+=== "laminas-mvc"
 
     ```php title="mvc/module/Application/src/Controller/ProfileControllerFactory.php"
     --8<-- "examples/forms/mvc/module/Application/src/Controller/ProfileControllerFactory.php"
     ```
 
-    Merge this file into your module configuration, as `Module` does in [chapter 0](00-setup.md):
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/ProfileConfigProvider.php"
+    --8<-- "examples/forms/steps/04-profile/mezzio/ProfileConfigProvider.1.php"
+    ```
+
+=== "laminas-mvc"
 
     ```php title="mvc/module/Application/config/profile.config.php"
-    --8<-- "examples/forms/mvc/module/Application/config/profile.config.php"
+    --8<-- "examples/forms/steps/04-profile/mvc/profile.config.1.php"
     ```
 
-=== "Template"
+In Mezzio, add the provider to `config/config.php` and register the route:
 
-    ```php+html title="shared/templates/profile.phtml"
-    --8<-- "examples/forms/shared/templates/profile.phtml"
+```php title="mezzio/config/routes/profile.php"
+--8<-- "examples/forms/mezzio/config/routes/profile.php"
+```
+
+In `laminas-mvc`, merge the file into your module configuration, as `Module` does in [chapter 0](00-setup.md).
+
+## Edit an object
+
+### Step 6: Bind the profile
+
+`bind()` fills the fields from the object, and writes valid values back to it.
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/ProfileHandler.php" hl_lines="8 10 30 43-44 52-55"
+    --8<-- "examples/forms/steps/04-profile/mezzio/ProfileHandler.2.php"
     ```
 
-    Radio buttons need their own partial, which names the group with a `fieldset` and `legend`:
+=== "laminas-mvc"
 
-    ```php+html title="shared/templates/radios.phtml"
-    --8<-- "examples/forms/shared/templates/radios.phtml"
+    ```php title="mvc/module/Application/src/Controller/ProfileController.php" hl_lines="8 10 25 32-33 46-49"
+    --8<-- "examples/forms/steps/04-profile/mvc/ProfileController.2.php"
     ```
 
-=== "Handler (Mezzio)"
+## Add the other fields
 
-    ```php title="mezzio/src/App/Handler/ProfileHandler.php"
-    --8<-- "examples/forms/mezzio/src/App/Handler/ProfileHandler.php"
+### Step 7: A select
+
+```php title="shared/src/Profile/ProfileForm.php" hl_lines="10 30-36 45 53 58-61 101-111"
+--8<-- "examples/forms/steps/04-profile/shared/ProfileForm.2.php"
+```
+
+```php+html title="shared/templates/profile.phtml" hl_lines="28"
+--8<-- "examples/forms/steps/04-profile/shared/profile.2.phtml"
+```
+
+### Step 8: Optional fields
+
+A website and a short description. `ToNull` turns an empty box into `null`.
+
+```php title="shared/src/Profile/ProfileForm.php" hl_lines="9 14-15 20 66-77 128-141 154-159"
+--8<-- "examples/forms/steps/04-profile/shared/ProfileForm.3.php"
+```
+
+```php+html title="shared/templates/profile.phtml" hl_lines="22 29-30"
+--8<-- "examples/forms/steps/04-profile/shared/profile.3.phtml"
+```
+
+### Step 9: Radio buttons
+
+```php title="shared/src/Profile/ProfileForm.php" hl_lines="11 41-46 85-88 153-159"
+--8<-- "examples/forms/steps/04-profile/shared/ProfileForm.4.php"
+```
+
+Radio buttons need their own partial, which names the group with a `fieldset` and `legend`:
+
+```php+html title="shared/templates/radios.phtml"
+--8<-- "examples/forms/shared/templates/radios.phtml"
+```
+
+```php+html title="shared/templates/profile.phtml" hl_lines="31"
+--8<-- "examples/forms/steps/04-profile/shared/profile.4.phtml"
+```
+
+## Check the email address
+
+### Step 10: Let people keep their own
+
+The lookup and its validator are the ones from [chapter 3](03-register.md):
+
+```php title="shared/src/Register/EmailAvailabilityInterface.php"
+--8<-- "examples/forms/shared/src/Register/EmailAvailabilityInterface.php"
+```
+
+```php title="shared/src/Register/EmailAvailableValidator.php"
+--8<-- "examples/forms/shared/src/Register/EmailAvailableValidator.php"
+```
+
+```php title="shared/src/Register/DemoEmailAvailability.php"
+--8<-- "examples/forms/shared/src/Register/DemoEmailAvailability.php"
+```
+
+People must be able to keep their own address, which that lookup reports as taken:
+
+```php title="shared/src/Profile/OwnAddressAvailability.php"
+--8<-- "examples/forms/shared/src/Profile/OwnAddressAvailability.php"
+```
+
+### Step 11: Give the form the dependency
+
+```php title="shared/src/Profile/ProfileForm.php" hl_lines="8-9 30-31 55-59 65-67 82"
+--8<-- "examples/forms/steps/04-profile/shared/ProfileForm.5.php"
+```
+
+```php title="shared/src/Profile/ProfileFormFactory.php"
+--8<-- "examples/forms/shared/src/Profile/ProfileFormFactory.php"
+```
+
+Register the lookup with your services, and the factory under `form_elements`:
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/ProfileConfigProvider.php" hl_lines="8-9 11-12 24 26-27 30-37"
+    --8<-- "examples/forms/steps/04-profile/mezzio/ProfileConfigProvider.2.php"
     ```
 
-=== "ProfileController (MVC)"
+=== "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Controller/ProfileController.php"
-    --8<-- "examples/forms/mvc/module/Application/src/Controller/ProfileController.php"
+    ```php title="mvc/module/Application/config/profile.config.php" hl_lines="8-9 11-12 35-36 39-45"
+    --8<-- "examples/forms/steps/04-profile/mvc/profile.config.2.php"
     ```
 
 ## How it works

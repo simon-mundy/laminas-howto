@@ -12,158 +12,250 @@ You will build the three password pages, reusing the password rules from registr
 | Reset password | `/reset-password?token=…` | The same person, following the emailed link |
 | Change password | `/change-password` | Someone who is signed in |
 
-=== "Form"
+You will build the pages one at a time. Where a file changes between steps, it is shown whole, with new and changed lines highlighted.
 
-    ```php title="shared/src/Password/ForgotPasswordForm.php"
-    --8<-- "examples/forms/shared/src/Password/ForgotPasswordForm.php"
-    ```
+## Forgot password
 
-    ```php title="shared/src/Password/ResetPasswordForm.php"
-    --8<-- "examples/forms/shared/src/Password/ResetPasswordForm.php"
-    ```
+### Step 1: Ask for the address
 
-    ```php title="shared/src/Password/ChangePasswordForm.php"
-    --8<-- "examples/forms/shared/src/Password/ChangePasswordForm.php"
-    ```
+```php title="shared/src/Password/ForgotPasswordForm.php"
+--8<-- "examples/forms/shared/src/Password/ForgotPasswordForm.php"
+```
 
-    The last two share the input filter and base class from [chapter 3](03-register.md):
+```php+html title="shared/templates/forgot-password.phtml"
+--8<-- "examples/forms/shared/templates/forgot-password.phtml"
+```
 
-    ```php title="shared/src/Password/NewPasswordInputFilter.php"
-    --8<-- "examples/forms/shared/src/Password/NewPasswordInputFilter.php"
-    ```
+### Step 2: Give everyone the same answer
 
-    ```php title="shared/src/Password/AbstractNewPasswordForm.php"
-    --8<-- "examples/forms/shared/src/Password/AbstractNewPasswordForm.php"
-    ```
-
-=== "Setup"
-
-    Checking a reset link needs your token storage, behind a one-method interface:
-
-    ```php title="shared/src/Password/ResetTokenLookupInterface.php"
-    --8<-- "examples/forms/shared/src/Password/ResetTokenLookupInterface.php"
-    ```
-
-    ```php title="shared/src/Password/DemoResetTokenLookup.php"
-    --8<-- "examples/forms/shared/src/Password/DemoResetTokenLookup.php"
-    ```
-
-    The change page also uses the credential check from [chapter 2](02-login.md) and the signed-in person's profile from [chapter 4](04-profile.md):
-
-    ```php title="shared/src/Login/CredentialCheckerInterface.php"
-    --8<-- "examples/forms/shared/src/Login/CredentialCheckerInterface.php"
-    ```
-
-    ```php title="shared/src/Login/DemoCredentialChecker.php"
-    --8<-- "examples/forms/shared/src/Login/DemoCredentialChecker.php"
-    ```
-
-    ```php title="shared/src/Profile/ProfileProviderInterface.php"
-    --8<-- "examples/forms/shared/src/Profile/ProfileProviderInterface.php"
-    ```
-
-    ```php title="shared/src/Profile/DemoProfileProvider.php"
-    --8<-- "examples/forms/shared/src/Profile/DemoProfileProvider.php"
-    ```
-
-    ```php title="shared/src/Profile/Profile.php"
-    --8<-- "examples/forms/shared/src/Profile/Profile.php"
-    ```
-
-    None of the three forms needs a factory.
-
-    **Mezzio**
-
-    ```php title="mezzio/src/App/Handler/ForgotPasswordHandlerFactory.php"
-    --8<-- "examples/forms/mezzio/src/App/Handler/ForgotPasswordHandlerFactory.php"
-    ```
-
-    ```php title="mezzio/src/App/Handler/ResetPasswordHandlerFactory.php"
-    --8<-- "examples/forms/mezzio/src/App/Handler/ResetPasswordHandlerFactory.php"
-    ```
-
-    ```php title="mezzio/src/App/Handler/ChangePasswordHandlerFactory.php"
-    --8<-- "examples/forms/mezzio/src/App/Handler/ChangePasswordHandlerFactory.php"
-    ```
-
-    ```php title="mezzio/src/App/PasswordConfigProvider.php"
-    --8<-- "examples/forms/mezzio/src/App/PasswordConfigProvider.php"
-    ```
-
-    Add the provider to `config/config.php`, and register the routes:
-
-    ```php title="mezzio/config/routes/password.php"
-    --8<-- "examples/forms/mezzio/config/routes/password.php"
-    ```
-
-    **laminas-mvc**
-
-    ```php title="mvc/module/Application/src/Controller/ForgotPasswordControllerFactory.php"
-    --8<-- "examples/forms/mvc/module/Application/src/Controller/ForgotPasswordControllerFactory.php"
-    ```
-
-    ```php title="mvc/module/Application/src/Controller/ResetPasswordControllerFactory.php"
-    --8<-- "examples/forms/mvc/module/Application/src/Controller/ResetPasswordControllerFactory.php"
-    ```
-
-    ```php title="mvc/module/Application/src/Controller/ChangePasswordControllerFactory.php"
-    --8<-- "examples/forms/mvc/module/Application/src/Controller/ChangePasswordControllerFactory.php"
-    ```
-
-    Merge this file into your module configuration, as `Module` does in [chapter 0](00-setup.md):
-
-    ```php title="mvc/module/Application/config/password.config.php"
-    --8<-- "examples/forms/mvc/module/Application/config/password.config.php"
-    ```
-
-    A successful reset sends people to the sign-in page from [chapter 2](02-login.md), which shows the confirmation.
-
-=== "Template"
-
-    ```php+html title="shared/templates/forgot-password.phtml"
-    --8<-- "examples/forms/shared/templates/forgot-password.phtml"
-    ```
-
-    ```php+html title="shared/templates/reset-password.phtml"
-    --8<-- "examples/forms/shared/templates/reset-password.phtml"
-    ```
-
-    Shown instead of the form when the link is wrong, used or out of date:
-
-    ```php+html title="shared/templates/reset-expired.phtml"
-    --8<-- "examples/forms/shared/templates/reset-expired.phtml"
-    ```
-
-    ```php+html title="shared/templates/change-password.phtml"
-    --8<-- "examples/forms/shared/templates/change-password.phtml"
-    ```
-
-=== "Handlers (Mezzio)"
+=== "Mezzio"
 
     ```php title="mezzio/src/App/Handler/ForgotPasswordHandler.php"
     --8<-- "examples/forms/mezzio/src/App/Handler/ForgotPasswordHandler.php"
     ```
 
-    ```php title="mezzio/src/App/Handler/ResetPasswordHandler.php"
-    --8<-- "examples/forms/mezzio/src/App/Handler/ResetPasswordHandler.php"
+    ```php title="mezzio/src/App/Handler/ForgotPasswordHandlerFactory.php"
+    --8<-- "examples/forms/mezzio/src/App/Handler/ForgotPasswordHandlerFactory.php"
     ```
 
-    ```php title="mezzio/src/App/Handler/ChangePasswordHandler.php"
-    --8<-- "examples/forms/mezzio/src/App/Handler/ChangePasswordHandler.php"
-    ```
-
-=== "Controllers (MVC)"
+=== "laminas-mvc"
 
     ```php title="mvc/module/Application/src/Controller/ForgotPasswordController.php"
     --8<-- "examples/forms/mvc/module/Application/src/Controller/ForgotPasswordController.php"
     ```
 
-    ```php title="mvc/module/Application/src/Controller/ResetPasswordController.php"
-    --8<-- "examples/forms/mvc/module/Application/src/Controller/ResetPasswordController.php"
+    ```php title="mvc/module/Application/src/Controller/ForgotPasswordControllerFactory.php"
+    --8<-- "examples/forms/mvc/module/Application/src/Controller/ForgotPasswordControllerFactory.php"
     ```
 
+### Step 3: Connect the routes
+
+This registers all three pages. You will write the other two next. None of the three forms needs a factory.
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/PasswordConfigProvider.php"
+    --8<-- "examples/forms/mezzio/src/App/PasswordConfigProvider.php"
+    ```
+
+    ```php title="mezzio/config/routes/password.php"
+    --8<-- "examples/forms/mezzio/config/routes/password.php"
+    ```
+
+=== "laminas-mvc"
+
+    ```php title="mvc/module/Application/config/password.config.php"
+    --8<-- "examples/forms/mvc/module/Application/config/password.config.php"
+    ```
+
+In Mezzio, add the provider to `config/config.php`. In `laminas-mvc`, merge the file into your module configuration, as `Module` does in [chapter 0](00-setup.md).
+
+## Reset password
+
+### Step 4: Choose a new password
+
+The form uses the input filter and base class from [chapter 3](03-register.md):
+
+```php title="shared/src/Password/NewPasswordInputFilter.php"
+--8<-- "examples/forms/shared/src/Password/NewPasswordInputFilter.php"
+```
+
+```php title="shared/src/Password/AbstractNewPasswordForm.php"
+--8<-- "examples/forms/shared/src/Password/AbstractNewPasswordForm.php"
+```
+
+```php title="shared/src/Password/ResetPasswordForm.php"
+--8<-- "examples/forms/shared/src/Password/ResetPasswordForm.php"
+```
+
+```php+html title="shared/templates/reset-password.phtml"
+--8<-- "examples/forms/shared/templates/reset-password.phtml"
+```
+
+Checking the link needs your token storage, behind a one-method interface:
+
+```php title="shared/src/Password/ResetTokenLookupInterface.php"
+--8<-- "examples/forms/shared/src/Password/ResetTokenLookupInterface.php"
+```
+
+```php title="shared/src/Password/DemoResetTokenLookup.php"
+--8<-- "examples/forms/shared/src/Password/DemoResetTokenLookup.php"
+```
+
+Start by accepting the new password. The token is not checked yet, so **do not use this step for real**.
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/ResetPasswordHandlerFactory.php"
+    --8<-- "examples/forms/mezzio/src/App/Handler/ResetPasswordHandlerFactory.php"
+    ```
+
+=== "laminas-mvc"
+
+    ```php title="mvc/module/Application/src/Controller/ResetPasswordControllerFactory.php"
+    --8<-- "examples/forms/mvc/module/Application/src/Controller/ResetPasswordControllerFactory.php"
+    ```
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/ResetPasswordHandler.php"
+    --8<-- "examples/forms/steps/05-passwords/mezzio/ResetPasswordHandler.1.php"
+    ```
+
+=== "laminas-mvc"
+
+    ```php title="mvc/module/Application/src/Controller/ResetPasswordController.php"
+    --8<-- "examples/forms/steps/05-passwords/mvc/ResetPasswordController.1.php"
+    ```
+
+A successful reset sends people to the sign-in page from [chapter 2](02-login.md), which shows the confirmation.
+
+### Step 5: Check the token
+
+Look the token up before showing the form or accepting a password. A wrong, used or old link gets its own page:
+
+```php+html title="shared/templates/reset-expired.phtml"
+--8<-- "examples/forms/shared/templates/reset-expired.phtml"
+```
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/ResetPasswordHandler.php" hl_lines="9 23 31 37-43 59"
+    --8<-- "examples/forms/steps/05-passwords/mezzio/ResetPasswordHandler.2.php"
+    ```
+
+=== "laminas-mvc"
+
+    ```php title="mvc/module/Application/src/Controller/ResetPasswordController.php" hl_lines="9 14 19 27 32-45 61"
+    --8<-- "examples/forms/steps/05-passwords/mvc/ResetPasswordController.2.php"
+    ```
+
+Try it at `/reset-password?token=demo-reset-token`.
+
+### Step 6: Keep the token private
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/ResetPasswordHandler.php" hl_lines="37-38 44 65 69"
+    --8<-- "examples/forms/steps/05-passwords/mezzio/ResetPasswordHandler.3.php"
+    ```
+
+=== "laminas-mvc"
+
+    ```php title="mvc/module/Application/src/Controller/ResetPasswordController.php" hl_lines="34-35"
+    --8<-- "examples/forms/steps/05-passwords/mvc/ResetPasswordController.3.php"
+    ```
+
+## Change password
+
+### Step 7: Choose a new password
+
+The current password is not checked until step 9, so **do not use steps 7 and 8 for real**.
+
+```php title="shared/src/Password/ChangePasswordForm.php"
+--8<-- "examples/forms/steps/05-passwords/shared/ChangePasswordForm.1.php"
+```
+
+```php+html title="shared/templates/change-password.phtml"
+--8<-- "examples/forms/steps/05-passwords/shared/change-password.1.phtml"
+```
+
+The change page also uses the credential check from [chapter 2](02-login.md) and the signed-in person's profile from [chapter 4](04-profile.md):
+
+```php title="shared/src/Login/CredentialCheckerInterface.php"
+--8<-- "examples/forms/shared/src/Login/CredentialCheckerInterface.php"
+```
+
+```php title="shared/src/Login/DemoCredentialChecker.php"
+--8<-- "examples/forms/shared/src/Login/DemoCredentialChecker.php"
+```
+
+```php title="shared/src/Profile/ProfileProviderInterface.php"
+--8<-- "examples/forms/shared/src/Profile/ProfileProviderInterface.php"
+```
+
+```php title="shared/src/Profile/DemoProfileProvider.php"
+--8<-- "examples/forms/shared/src/Profile/DemoProfileProvider.php"
+```
+
+```php title="shared/src/Profile/Profile.php"
+--8<-- "examples/forms/shared/src/Profile/Profile.php"
+```
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/ChangePasswordHandlerFactory.php"
+    --8<-- "examples/forms/mezzio/src/App/Handler/ChangePasswordHandlerFactory.php"
+    ```
+
+=== "laminas-mvc"
+
+    ```php title="mvc/module/Application/src/Controller/ChangePasswordControllerFactory.php"
+    --8<-- "examples/forms/mvc/module/Application/src/Controller/ChangePasswordControllerFactory.php"
+    ```
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/ChangePasswordHandler.php"
+    --8<-- "examples/forms/steps/05-passwords/mezzio/ChangePasswordHandler.1.php"
+    ```
+
+=== "laminas-mvc"
+
     ```php title="mvc/module/Application/src/Controller/ChangePasswordController.php"
-    --8<-- "examples/forms/mvc/module/Application/src/Controller/ChangePasswordController.php"
+    --8<-- "examples/forms/steps/05-passwords/mvc/ChangePasswordController.1.php"
+    ```
+
+### Step 8: Ask for the current password
+
+```php title="shared/src/Password/ChangePasswordForm.php" hl_lines="7 9-10 20 22-36 43-48"
+--8<-- "examples/forms/steps/05-passwords/shared/ChangePasswordForm.2.php"
+```
+
+```php+html title="shared/templates/change-password.phtml" hl_lines="24"
+--8<-- "examples/forms/steps/05-passwords/shared/change-password.2.phtml"
+```
+
+### Step 9: Check it
+
+Let the form report a wrong password:
+
+```php title="shared/src/Password/ChangePasswordForm.php" hl_lines="16-17 24 63-66"
+--8<-- "examples/forms/steps/05-passwords/shared/ChangePasswordForm.3.php"
+```
+
+Then check it before accepting the new one:
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/ChangePasswordHandler.php" hl_lines="8 10 30-31 52-53 55-63"
+    --8<-- "examples/forms/steps/05-passwords/mezzio/ChangePasswordHandler.2.php"
+    ```
+
+=== "laminas-mvc"
+
+    ```php title="mvc/module/Application/src/Controller/ChangePasswordController.php" hl_lines="8 10 25-26 46-47 49-57"
+    --8<-- "examples/forms/steps/05-passwords/mvc/ChangePasswordController.2.php"
     ```
 
 ## How it works

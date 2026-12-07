@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var App\Forms\Login\LoginForm $form
+ */
+
+$form->prepare();
+$this->headTitle($form->getMessages() === [] ? 'Sign in' : 'Error: Sign in', 'SET');
+?>
+<?= $this->partial('forms::error-summary', ['form' => $form]) ?>
+
+<h1>Sign in</h1>
+
+<?= $this->form()->openTag($form) ?>
+    <?= $this->formElement($form->get('csrf')) ?>
+    <?= $this->partial('forms::field', ['element' => $form->get('email')]) ?>
+    <?= $this->partial('forms::field', ['element' => $form->get('password')]) ?>
+    <?= $this->formElement($form->get('signin')) ?>
+<?= $this->form()->closeTag() ?>

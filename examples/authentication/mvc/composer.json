@@ -1,0 +1,72 @@
+{
+    "name": "laminas-howto/authentication-mvc",
+    "license": "BSD-3-Clause",
+    "type": "project",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../forms/shared"
+        },
+        {
+            "type": "path",
+            "url": "../shared"
+        }
+    ],
+    "require": {
+        "php": "~8.4.0",
+        "laminas-howto/authentication-shared": "@dev",
+        "laminas-howto/forms-shared": "@dev",
+        "laminas/laminas-authentication": "^2.21",
+        "laminas/laminas-form": "^3.25",
+        "laminas/laminas-hydrator": "^4.16",
+        "laminas/laminas-i18n": "^2.33",
+        "laminas/laminas-mvc": "^3.8",
+        "laminas/laminas-mvc-plugin-flashmessenger": "^1.11",
+        "laminas/laminas-mvc-plugin-identity": "^1.7",
+        "laminas/laminas-session": "^2.27",
+        "laminas/laminas-view": "^2.44"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^13.5",
+        "peptolab/peptolab-qa-tools": "^0.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Application\\": "module/Application/src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ApplicationTest\\": "tests/",
+            "AppTest\\Auth\\": "../shared/tests/",
+            "AppTest\\Forms\\": "../../forms/shared/tests/"
+        }
+    },
+    "scripts": {
+        "serve": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php -d display_startup_errors=0 -S 127.0.0.1:8084 -t public"
+        ],
+        "check": [
+            "@cs-check",
+            "@static-analysis",
+            "@test"
+        ],
+        "cs-check": [
+            "mago format --check",
+            "mago lint"
+        ],
+        "cs-fix": [
+            "mago format",
+            "mago lint --fix"
+        ],
+        "static-analysis": "mago analyze --minimum-fail-level warning",
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "laminas/laminas-component-installer": false
+        }
+    }
+}

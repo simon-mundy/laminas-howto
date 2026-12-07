@@ -6,29 +6,57 @@ You will add a password field and a checkbox, and handle credentials that are we
 
 **Assumes you have done** [chapter 0](00-setup.md) and [chapter 1](01-contact.md).
 
-=== "Form"
+You will build the form one step at a time. Each step shows the whole file, with new and changed lines highlighted.
 
-    ```php title="shared/src/Login/LoginForm.php"
-    --8<-- "examples/forms/shared/src/Login/LoginForm.php"
+## Show the form
+
+### Step 1: Describe the fields
+
+An email address, a password and a button.
+
+```php title="shared/src/Login/LoginForm.php"
+--8<-- "examples/forms/steps/02-login/shared/LoginForm.1.php"
+```
+
+### Step 2: Write a template
+
+This uses the error summary and field partial from [chapter 0](00-setup.md).
+
+```php+html title="shared/templates/login.phtml"
+--8<-- "examples/forms/steps/02-login/shared/login.1.phtml"
+```
+
+### Step 3: Render it
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/LoginHandler.php"
+    --8<-- "examples/forms/steps/02-login/mezzio/LoginHandler.1.php"
     ```
 
-=== "Setup"
+=== "laminas-mvc"
 
-
-    The form does not check credentials. The handler or controller asks a one-method interface:
-
-    ```php title="shared/src/Login/CredentialCheckerInterface.php"
-    --8<-- "examples/forms/shared/src/Login/CredentialCheckerInterface.php"
+    ```php title="mvc/module/Application/src/Controller/LoginController.php"
+    --8<-- "examples/forms/steps/02-login/mvc/LoginController.1.php"
     ```
 
-    Bind it to your user storage. This stand-in lets you try the example as `sam@example.com` with the password `correct horse battery staple`:
+### Step 4: Say how credentials are checked
 
-    ```php title="shared/src/Login/DemoCredentialChecker.php"
-    --8<-- "examples/forms/shared/src/Login/DemoCredentialChecker.php"
-    ```
+The form does not check credentials. The handler or controller asks a one-method interface:
 
+```php title="shared/src/Login/CredentialCheckerInterface.php"
+--8<-- "examples/forms/shared/src/Login/CredentialCheckerInterface.php"
+```
 
-    **Mezzio**
+Bind it to your user storage. This stand-in lets you try the example as `sam@example.com` with the password `correct horse battery staple`:
+
+```php title="shared/src/Login/DemoCredentialChecker.php"
+--8<-- "examples/forms/shared/src/Login/DemoCredentialChecker.php"
+```
+
+### Step 5: Connect the route
+
+=== "Mezzio"
 
     ```php title="mezzio/src/App/Handler/LoginHandlerFactory.php"
     --8<-- "examples/forms/mezzio/src/App/Handler/LoginHandlerFactory.php"
@@ -38,47 +66,97 @@ You will add a password field and a checkbox, and handle credentials that are we
     --8<-- "examples/forms/mezzio/src/App/LoginConfigProvider.php"
     ```
 
-    Add the provider to `config/config.php`, and register the route:
-
     ```php title="mezzio/config/routes/login.php"
     --8<-- "examples/forms/mezzio/config/routes/login.php"
     ```
 
-    **laminas-mvc**
+=== "laminas-mvc"
 
     ```php title="mvc/module/Application/src/Controller/LoginControllerFactory.php"
     --8<-- "examples/forms/mvc/module/Application/src/Controller/LoginControllerFactory.php"
     ```
 
-    Merge this file into your module configuration, as `Module` does in [chapter 0](00-setup.md):
-
     ```php title="mvc/module/Application/config/login.config.php"
     --8<-- "examples/forms/mvc/module/Application/config/login.config.php"
     ```
 
-=== "Template"
+In Mezzio, add the provider to `config/config.php`. In `laminas-mvc`, merge the file into your module configuration, as `Module` does in [chapter 0](00-setup.md).
 
-    ```php+html title="shared/templates/login.phtml"
-    --8<-- "examples/forms/shared/templates/login.phtml"
+The factories already pass the credential checker. PHP ignores the extra argument until step 8 uses it.
+
+## Check what is sent
+
+### Step 6: Add the rules
+
+The email address is trimmed. The password is only required.
+
+```php title="shared/src/Login/LoginForm.php" hl_lines="8 12-13 26 28-47"
+--8<-- "examples/forms/steps/02-login/shared/LoginForm.2.php"
+```
+
+### Step 7: Validate the submission
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="36-44"
+    --8<-- "examples/forms/steps/02-login/mezzio/LoginHandler.2.php"
     ```
 
-    A checkbox needs its own partial, with the control before its label:
+=== "laminas-mvc"
 
-    ```php+html title="shared/templates/checkbox.phtml"
-    --8<-- "examples/forms/shared/templates/checkbox.phtml"
+    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="10 12 28-39"
+    --8<-- "examples/forms/steps/02-login/mvc/LoginController.2.php"
     ```
 
-=== "Handler (Mezzio)"
+### Step 8: Check the credentials
 
-    ```php title="mezzio/src/App/Handler/LoginHandler.php"
-    --8<-- "examples/forms/mezzio/src/App/Handler/LoginHandler.php"
+First, let the form report a failed sign-in:
+
+```php title="shared/src/Login/LoginForm.php" hl_lines="28 83-89"
+--8<-- "examples/forms/steps/02-login/shared/LoginForm.3.php"
+```
+
+Then ask the checker, and redirect on success:
+
+=== "Mezzio"
+
+    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="8 11 15-16 29 37-38 49-60 65-66"
+    --8<-- "examples/forms/steps/02-login/mezzio/LoginHandler.3.php"
     ```
 
-=== "LoginController (MVC)"
+=== "laminas-mvc"
 
-    ```php title="mvc/module/Application/src/Controller/LoginController.php"
-    --8<-- "examples/forms/mvc/module/Application/src/Controller/LoginController.php"
+    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="8 12 14 24 27 34-35 43-54 59-60"
+    --8<-- "examples/forms/steps/02-login/mvc/LoginController.3.php"
     ```
+
+Show the confirmation in the template:
+
+```php+html title="shared/templates/login.phtml" hl_lines="8 18-20"
+--8<-- "examples/forms/steps/02-login/shared/login.2.phtml"
+```
+
+## Offer to stay signed in
+
+### Step 9: Add a checkbox
+
+Add the element and its rule:
+
+```php title="shared/src/Login/LoginForm.php" hl_lines="9 35 79-85"
+--8<-- "examples/forms/steps/02-login/shared/LoginForm.4.php"
+```
+
+A checkbox needs its own partial, with the control before its label:
+
+```php+html title="shared/templates/checkbox.phtml"
+--8<-- "examples/forms/shared/templates/checkbox.phtml"
+```
+
+Then add it to the template:
+
+```php+html title="shared/templates/login.phtml" hl_lines="26"
+--8<-- "examples/forms/steps/02-login/shared/login.3.phtml"
+```
 
 ## How it works
 

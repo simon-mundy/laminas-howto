@@ -2,7 +2,7 @@
     "name": "laminas-howto-forms-styles",
     "private": true,
     "scripts": {
-        "build": "bash build.sh ../mezzio/public/css/app.css ../mvc/public/css/app.css",
+        "build": "bash build.sh ../mezzio/public/css/app.css ../mvc/public/css/app.css ../../authentication/mezzio/public/css/app.css ../../authentication/mvc/public/css/app.css",
         "watch": "bash watch.sh",
         "check": "bash check.sh"
     },
