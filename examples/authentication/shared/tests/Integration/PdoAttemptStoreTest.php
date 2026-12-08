@@ -24,7 +24,7 @@ final class PdoAttemptStoreTest extends TestCase
     {
         $this->store->record('a');
 
-        static::assertSame([2, 1], [$this->store->record('a'), $this->store->record('b')]);
+        static::assertSame([2, 1], [$this->store->record('a')->attempts, $this->store->record('b')->attempts]);
     }
 
     #[Test]
@@ -33,7 +33,7 @@ final class PdoAttemptStoreTest extends TestCase
         $this->store->record('a');
         $this->store->forget('a');
 
-        static::assertSame(1, $this->store->record('a'));
+        static::assertSame(1, $this->store->record('a')->attempts);
     }
 
     #[Test]
@@ -43,7 +43,16 @@ final class PdoAttemptStoreTest extends TestCase
         $this->store->release('a');
         $this->store->release('a');
 
-        static::assertSame(1, $this->store->record('a'));
+        static::assertSame(1, $this->store->record('a')->attempts);
+    }
+
+    #[Test]
+    public function reportsTheTimeLeftSinceTheFirstAttempt(): void
+    {
+        $this->store->record('a');
+        $this->now += 300;
+
+        static::assertSame(600, $this->store->record('a')->secondsLeft);
     }
 
     #[Test]
@@ -54,7 +63,7 @@ final class PdoAttemptStoreTest extends TestCase
         $this->store->record('a');
         ++$this->now;
 
-        static::assertSame(1, $this->store->record('a'));
+        static::assertSame(1, $this->store->record('a')->attempts);
     }
 
     #[Test]
@@ -64,7 +73,7 @@ final class PdoAttemptStoreTest extends TestCase
         $this->store->record('a');
         $this->store->release('a');
 
-        static::assertSame(2, $this->store->record('a'));
+        static::assertSame(2, $this->store->record('a')->attempts);
     }
 
     #[Override]

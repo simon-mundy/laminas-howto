@@ -25,9 +25,9 @@ final class SignInThrottleFactoryTest extends TestCase
 
         $first = new SignInThrottleFactory()($container);
         for ($i = 0; $i < SignInThrottle::ACCOUNT_LIMIT; ++$i) {
-            $first->allows('sam@example.com', '203.0.113.1');
+            $first->wait('sam@example.com', '203.0.113.1');
         }
 
-        static::assertFalse(new SignInThrottleFactory()($container)->allows('sam@example.com', '203.0.113.1'));
+        static::assertGreaterThan(0, new SignInThrottleFactory()($container)->wait('sam@example.com', '203.0.113.1'));
     }
 }

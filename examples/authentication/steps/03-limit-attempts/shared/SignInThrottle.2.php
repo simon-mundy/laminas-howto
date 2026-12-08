@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Auth;
 
+use function ceil;
 use function hash;
+use function sprintf;
 use function strtolower;
 
 /**
@@ -20,23 +22,41 @@ final readonly class SignInThrottle
 
     public const int LIFETIME = 900;
 
-    public const string REFUSED = 'Too many sign-in attempts. Wait 15 minutes, then try again';
-
     public function __construct(
         private AttemptStoreInterface $attempts,
     ) {}
 
     /**
-     * Counts the attempt. Call it before checking the password, and check nothing when it answers false
+     * The message to show someone who must wait, in whole minutes
+     */
+    public static function refusal(int $seconds): string
+    {
+        $minutes = (int) ceil($seconds / 60);
+
+        return sprintf(
+            'Too many sign-in attempts. Try again in %d %s',
+            $minutes,
+            1 === $minutes ? 'minute' : 'minutes',
+        );
+    }
+
+    /**
+     * Counts the attempt, and answers how many seconds to wait, or 0 to go ahead. Call it before checking the
+     * password, and check nothing unless it answers 0
      *
      * The address is counted first, so a refused address cannot go on locking other people out.
      */
-    public function allows(string $email, string $address): bool
+    public function wait(string $email, string $address): int
     {
-        return (
-            $this->attempts->record($this->key('address', $address)) <= self::ADDRESS_LIMIT
-                && $this->attempts->record($this->key('account', $email)) <= self::ACCOUNT_LIMIT
-        );
+        $byAddress = $this->attempts->record($this->key('address', $address));
+
+        if ($byAddress->attempts > self::ADDRESS_LIMIT) {
+            return $byAddress->secondsLeft;
+        }
+
+        $byAccount = $this->attempts->record($this->key('account', $email));
+
+        return $byAccount->attempts > self::ACCOUNT_LIMIT ? $byAccount->secondsLeft : 0;
     }
 
     private function key(string $kind, string $value): string

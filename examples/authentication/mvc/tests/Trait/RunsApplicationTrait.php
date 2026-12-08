@@ -24,9 +24,10 @@ trait RunsApplicationTrait
 
     private ?InMemoryAttemptStore $attempts = null;
 
-    protected function expireAttempts(): void
+    protected function passTime(int $seconds): void
     {
-        $this->attempts?->expireAll();
+        $this->attempts ??= new InMemoryAttemptStore();
+        $this->attempts->passTime($seconds);
     }
 
     /** @return array{status: int, location: string, referrer: string, retryAfter: string, body: string} */

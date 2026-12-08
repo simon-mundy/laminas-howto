@@ -14,9 +14,9 @@ interface AttemptStoreInterface
     public function forget(string $key): void;
 
     /**
-     * Count one attempt and return the total, including this one, in a single step
+     * Count one attempt, in a single step, and return the total so far, including this one
      */
-    public function record(string $key): int;
+    public function record(string $key): AttemptCount;
 
     /**
      * Take back one counted attempt

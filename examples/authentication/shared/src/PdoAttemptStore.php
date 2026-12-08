@@ -35,21 +35,21 @@ final readonly class PdoAttemptStore implements AttemptStoreInterface
     }
 
     #[Override]
-    public function record(string $key): int
+    public function record(string $key): AttemptCount
     {
         $now = ($this->now)();
         $this->run('DELETE FROM sign_in_attempts WHERE expires <= ?', [$now]);
 
         $statement = $this->run(
             'INSERT INTO sign_in_attempts (id, attempts, expires) VALUES (?, 1, ?) '
-                . 'ON CONFLICT (id) DO UPDATE SET attempts = attempts + 1 RETURNING attempts',
+                . 'ON CONFLICT (id) DO UPDATE SET attempts = attempts + 1 RETURNING attempts, expires',
             [$key, $now + $this->lifetime],
         );
 
-        /** @var int|string $count */
-        $count = $statement->fetchColumn();
+        /** @var array{attempts: int|string, expires: int|string} $count */
+        $count = $statement->fetch(PDO::FETCH_ASSOC);
 
-        return (int) $count;
+        return new AttemptCount((int) $count['attempts'], (int) $count['expires'] - $now);
     }
 
     #[Override]

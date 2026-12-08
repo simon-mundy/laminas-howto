@@ -21,7 +21,7 @@ abstract class AbstractSignInLimitScenarios extends AbstractPageScenarios
     {
         $this->enterWrongPassword(SignInThrottle::ACCOUNT_LIMIT);
         static::assertSame(429, $this->signIn()['status']);
-        $this->expireAttempts();
+        $this->passTime(SignInThrottle::LIFETIME);
 
         static::assertSame(303, $this->signIn()['status']);
     }
@@ -63,7 +63,7 @@ abstract class AbstractSignInLimitScenarios extends AbstractPageScenarios
         $page = $this->signIn('alex@example.com', 'wrong password');
 
         static::assertSame(429, $page['status']);
-        static::assertStringContainsString(SignInThrottle::REFUSED, $page['body']);
+        static::assertStringContainsString(SignInThrottle::refusal(SignInThrottle::LIFETIME), $page['body']);
     }
 
     #[Test]
@@ -87,10 +87,24 @@ abstract class AbstractSignInLimitScenarios extends AbstractPageScenarios
         static::assertSame(429, $page['status']);
         static::assertSame('900', $page['retryAfter']);
         static::assertStringContainsString(
-            SignInThrottle::REFUSED,
+            SignInThrottle::refusal(SignInThrottle::LIFETIME),
             $this->element($page['body'], '[role="alert"]')->textContent ?? '',
         );
         static::assertStringContainsString('You are not signed in.', $this->request('GET', '/')['body']);
+    }
+
+    #[Test]
+    public function saysHowLongIsLeftOnTheCount(): void
+    {
+        $this->enterWrongPassword(SignInThrottle::ACCOUNT_LIMIT);
+        $this->passTime(600);
+        $page = $this->signIn();
+
+        static::assertSame('300', $page['retryAfter']);
+        static::assertStringContainsString(
+            'Too many sign-in attempts. Try again in 5 minutes',
+            $this->element($page['body'], '[role="alert"]')->textContent ?? '',
+        );
     }
 
     #[Test]
@@ -105,7 +119,7 @@ abstract class AbstractSignInLimitScenarios extends AbstractPageScenarios
         static::assertSame(303, $this->signIn()['status']);
     }
 
-    abstract protected function expireAttempts(): void;
+    abstract protected function passTime(int $seconds): void;
 
     abstract protected function useAddress(string $address): void;
 

@@ -27,4 +27,6 @@ Start with [Forms](forms/index.md). [Authentication](authentication/index.md) bu
 | laminas-authentication | 2.21 |
 | laminas-mvc-plugin-identity | 1.7 |
 
+Last checked against these versions on 8 December 2026.
+
 `laminas-form` 3.25 requires `laminas-validator` 2 and `laminas-servicemanager` 3, even though newer majors of both exist. Check you are reading the documentation for the versions above. `laminas-mvc` 3.8 does not support PHP 8.5.

@@ -61,13 +61,15 @@ final class LoginController extends AbstractActionController
                 /** @var string $address */
                 $address = $request->getServer('REMOTE_ADDR', '');
 
-                if (! $this->throttle->allows($data['email'], $address)) {
-                    $form->get('email')->setMessages([SignInThrottle::REFUSED]);
+                $wait = $this->throttle->wait($data['email'], $address);
+
+                if ($wait > 0) {
+                    $form->get('email')->setMessages([SignInThrottle::refusal($wait)]);
 
                     /** @var Response $response */
                     $response = $this->getResponse();
                     $response->setStatusCode(429);
-                    $response->getHeaders()->addHeaderLine('Retry-After', (string) SignInThrottle::LIFETIME);
+                    $response->getHeaders()->addHeaderLine('Retry-After', (string) $wait);
 
                     return new ViewModel(['form' => $form, 'status' => null])->setTemplate('forms::login');
                 }

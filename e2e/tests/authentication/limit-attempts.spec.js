@@ -20,7 +20,9 @@ test('repeated attempts are refused with an accessible explanation', async ({ pa
     const refused = await tryPassword(page, email);
 
     expect(refused.status()).toBe(429);
-    expect(refused.headers()['retry-after']).toBe('900');
-    await expect(page.getByRole('alert')).toContainText('Too many sign-in attempts');
+    const retryAfter = Number(refused.headers()['retry-after']);
+    expect(retryAfter).toBeGreaterThan(0);
+    expect(retryAfter).toBeLessThanOrEqual(900);
+    await expect(page.getByRole('alert')).toContainText('Too many sign-in attempts. Try again in 15 minutes');
     await expectNoViolations(page);
 });
