@@ -142,6 +142,18 @@ abstract class AbstractOrderScenarios extends AbstractPageScenarios
     }
 
     #[Test]
+    public function saysTheConfirmationIsOnlyADemo(): void
+    {
+        $token = $this->token($this->request('GET', '/order')['body']);
+        $this->request('POST', '/order', $this->input($token));
+
+        static::assertStringContainsString(
+            'Demo only',
+            $this->element($this->request('GET', '/order')['body'], '.demo-note')->textContent ?? '',
+        );
+    }
+
+    #[Test]
     #[DataProvider('accessibleAttributes')]
     public function showsTheStoredOrder(string $selector, string $attribute, string $expected): void
     {

@@ -59,6 +59,18 @@ abstract class AbstractChangePasswordScenarios extends AbstractPageScenarios
     }
 
     #[Test]
+    public function saysTheConfirmationIsOnlyADemo(): void
+    {
+        $token = $this->token($this->request('GET', '/change-password')['body']);
+        $this->request('POST', '/change-password', $this->input($token, 'correct horse battery staple'));
+
+        static::assertStringContainsString(
+            'Demo only',
+            $this->element($this->request('GET', '/change-password')['body'], '.demo-note')->textContent ?? '',
+        );
+    }
+
+    #[Test]
     #[DataProvider('passwordPurposes')]
     public function tellsPasswordManagersWhatEachFieldIsFor(string $selector, string $purpose): void
     {

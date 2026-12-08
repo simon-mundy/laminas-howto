@@ -51,4 +51,16 @@ abstract class AbstractForgotPasswordScenarios extends AbstractPageScenarios
         static::assertSame('#email', $this->attribute($page['body'], '.error-summary a', 'href'));
         static::assertSame('sam', $this->attribute($page['body'], '#email', 'value'));
     }
+
+    #[Test]
+    public function saysTheConfirmationIsOnlyADemo(): void
+    {
+        $token = $this->token($this->request('GET', '/forgot-password')['body']);
+        $this->request('POST', '/forgot-password', ['csrf' => $token, 'email' => 'sam@example.com']);
+
+        static::assertStringContainsString(
+            'Demo only',
+            $this->element($this->request('GET', '/forgot-password')['body'], '.demo-note')->textContent ?? '',
+        );
+    }
 }

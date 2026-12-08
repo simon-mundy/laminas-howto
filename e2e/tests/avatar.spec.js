@@ -42,6 +42,13 @@ test('a photo within the limits is received', async ({ page }) => {
     await expectNoViolations(page);
 });
 
+test('the demo says the received photo was only checked', async ({ page }) => {
+    await page.goto('/avatar');
+    await upload(page, png(200, 200));
+
+    await expect(page.locator('.demo-note')).toContainText('Demo only: the photo passed its checks');
+});
+
 for (const name of ['photo.jpg', 'photo.webp']) {
     test(`${name} is received`, async ({ page }) => {
         await page.goto('/avatar');

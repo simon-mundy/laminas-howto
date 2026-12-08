@@ -105,6 +105,18 @@ abstract class AbstractProfileScenarios extends AbstractPageScenarios
     }
 
     #[Test]
+    public function saysTheConfirmationIsOnlyADemo(): void
+    {
+        $token = $this->token($this->request('GET', '/profile')['body']);
+        $this->request('POST', '/profile', [...$this->input($token), 'name' => 'Samantha']);
+
+        static::assertStringContainsString(
+            'Demo only',
+            $this->element($this->request('GET', '/profile')['body'], '.demo-note')->textContent ?? '',
+        );
+    }
+
+    #[Test]
     #[DataProvider('accessibleAttributes')]
     public function showsTheStoredDetails(string $selector, string $attribute, string $expected): void
     {

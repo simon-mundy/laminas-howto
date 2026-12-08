@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 $children = $this->viewModel()->getRoot()?->getChildren() ?? [];
 $page = $children === [] ? null : $children[0]->getTemplate();
+$succeeded = $children !== [] && $children[0]->getVariable('status') !== null;
 
 $intro = match ($page) {
     'forms::contact' => 'Demo of a contact form: filtering, validation and accessible errors. Nothing is sent.',
@@ -32,6 +33,20 @@ $intro = match ($page) {
 
 if ($intro === null) {
     return;
+}
+
+if ($succeeded) {
+    $intro = match ($page) {
+        'forms::contact' => 'Demo only: the message passed its checks, but nothing was sent.',
+        'forms::login' => 'Demo only: the details were accepted, but nobody is signed in and no password was changed.',
+        'forms::register' => 'Demo only: the details passed their checks, but no account was created.',
+        'forms::profile' => 'Demo only: the changes passed their checks, but nothing was saved, so the original details are back.',
+        'forms::forgot-password' => 'Demo only: nothing was emailed. Every address gets this same answer.',
+        'forms::change-password' => 'Demo only: the new password passed its checks, but nothing was changed.',
+        'forms::order' => 'Demo only: the order passed its checks, but nothing was saved.',
+        'forms::avatar' => 'Demo only: the photo passed its checks, and was then thrown away.',
+        default => $intro,
+    };
 }
 
 $chapter = match ($page) {
