@@ -6,7 +6,7 @@ This is an independent project, not affiliated with the Laminas Project.
 
 Read the [preface](preface.md) for why these examples exist.
 
-Start with [Forms](forms/index.md). [Authentication](authentication/index.md) builds on it.
+Start with [Laminas Form](forms/index.md). [Laminas Auth](authentication/index.md) builds on it.
 
 ## Tested with
 

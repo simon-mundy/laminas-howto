@@ -46,7 +46,7 @@ The [handler][handler] or [controller][controller] checks the form, then asks th
 
 Then it stores a [flash message][flash-message] and redirects back to `/change-password` with a `303`. If they don't match, it calls `rejectCurrentPassword()` and shows the form again.
 
-Two more comments mark work for your application. The first, at the top, is to require a signed-in person. The [Authentication](../../authentication/index.md) chapters cover that. The second is to limit repeated attempts, so that someone holding the session can't guess the current password.
+Two more comments mark work for your application. The first, at the top, is to require a signed-in person. The [Laminas Auth](../../authentication/index.md) chapters cover that. The second is to limit repeated attempts, so that someone holding the session can't guess the current password.
 
 The factory passes in the credential checker and the profile provider.
 

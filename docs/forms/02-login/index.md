@@ -13,7 +13,7 @@ By the end, you'll have a form that:
 - Stops other websites signing a visitor in to an account they didn't choose
 - Works for people using a keyboard or screen reader
 
-The form checks what's typed and asks your application whether it's right. Looking up accounts and keeping someone signed in depend on your application, so the code marks where they go. A stand-in account lets you try it in the meantime. To sign people in and out for real, carry on to [Authentication](../../authentication/01-sign-in/index.md).
+The form checks what's typed and asks your application whether it's right. Looking up accounts and keeping someone signed in depend on your application, so the code marks where they go. A stand-in account lets you try it in the meantime. To sign people in and out for real, carry on to [Laminas Auth](../../authentication/01-sign-in/index.md).
 
 !!! info ""
 
