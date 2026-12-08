@@ -1,15 +1,15 @@
 # Finish the limiter
 
-The limiter now protects each account, but it has two gaps. Someone can try one common password against many accounts, and never reach any account's limit. And because successful sign-ins count too, you could lock yourself out just by signing in often. In this stage, you'll close both gaps. By the end, one IP address is refused after 30 attempts in 15 minutes, and signing in gives your account a fresh start.
+The limiter now protects each account, but it has two gaps. Someone can try one common password against many accounts, and never reach any account's limit. And because successful sign-ins count too, you could lock yourself out just by signing in often. In this stage, you'll close both gaps. By the end, one IP address is refused after 30 attempts within 15 minutes of its first, and signing in gives your account a fresh start.
 
 ## Step 4: Limit one IP address too
 
 The limiter now keeps a second count for each IP address, and refuses once an address passes 30 attempts.
 
 - **The address limit is higher** because many people can share one address, such as everyone in an office, a school or on some mobile networks. 30 still allows each of them a few mistakes
-- **The address is counted first.** `&&` stops at the first `false`, so once an address is refused, its attempts no longer count against the accounts it tries. Otherwise, someone refused for guessing could keep using up other people's attempts and lock them out
+- **The address is counted first.** Once it's over its limit, `wait()` answers with the address count's time left, without counting the account. Otherwise, someone refused for guessing could keep using up other people's attempts and lock them out
 
-```php title="shared/src/SignInThrottle.php" hl_lines="11 17 29-30 32 34-37"
+```php title="shared/src/SignInThrottle.php" hl_lines="13 19 44-45 47 49-53"
 --8<-- "examples/authentication/steps/03-limit-attempts/shared/SignInThrottle.2.php"
 ```
 
@@ -39,7 +39,7 @@ A new `succeeded()` method runs once the password is right.
 - **It takes one attempt back from the address count**, so people signing in successfully don't use up the address limit for others sharing it
 - **It doesn't clear the address count.** If it did, someone with an account of their own could sign in between guesses, and keep guessing at other accounts without ever reaching the limit
 
-```php title="shared/src/SignInThrottle.php" hl_lines="40-44"
+```php title="shared/src/SignInThrottle.php" hl_lines="41-45"
 --8<-- "examples/authentication/steps/03-limit-attempts/shared/SignInThrottle.3.php"
 ```
 
@@ -47,13 +47,13 @@ The sign-in page calls `succeeded()` straight after the password is accepted.
 
 === "Mezzio"
 
-    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="75"
+    ```php title="mezzio/src/App/Handler/LoginHandler.php" hl_lines="77"
     --8<-- "examples/authentication/steps/03-limit-attempts/mezzio/LoginHandler.3.php"
     ```
 
 === "Laminas MVC"
 
-    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="79"
+    ```php title="mvc/module/Application/src/Controller/LoginController.php" hl_lines="81"
     --8<-- "examples/authentication/steps/03-limit-attempts/mvc/LoginController.3.php"
     ```
 

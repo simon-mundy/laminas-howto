@@ -25,6 +25,6 @@ final class PdoAttemptStoreFactoryTest extends TestCase
 
         $store = new PdoAttemptStoreFactory()($container);
 
-        static::assertSame(1, $store->record('key'));
+        static::assertSame(1, $store->record('key')->attempts);
     }
 }

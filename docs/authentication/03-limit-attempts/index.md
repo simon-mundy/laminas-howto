@@ -6,8 +6,8 @@ For this exercise, you will slow down people who try to guess passwords on your 
 
 By the end, you'll have:
 
-- A limit of 5 attempts for each account, and 30 from each IP address, in any 15 minutes
-- A clear message when the limit is reached, with an answer that tells browsers and other clients how long to wait
+- A limit of 5 attempts for each account, and 30 from each IP address, within 15 minutes of the first
+- A clear message when the limit is reached, saying how long to wait, which browsers and other clients can read too
 - The same answer for every email address, so the limit doesn't reveal who has an account
 - Counts kept on your server, so clearing cookies doesn't start someone afresh
 - A fresh start for an account once its owner signs in

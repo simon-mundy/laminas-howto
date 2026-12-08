@@ -4,6 +4,7 @@ The limit stops fast guessing, but it can be made harder to wait out, and more h
 
 | Opportunity | Where | How |
 |---|---|---|
+| Count a rolling window | The store | Keep the time of each attempt, and count those in the last 15 minutes, so saved-up guesses can't be made either side of a count's end |
 | Wait longer each time | The store | Lengthen a count's lifetime each time it's refused, so someone who keeps guessing waits longer and longer |
 | Refuse leaked passwords | Registration and changing a password | Check new passwords against a list of ones known to have leaked, so the guesses most likely to work fail |
 | Tell the account owner | Where an account is first refused | Send one email saying someone tried to sign in, with a link to reset the password |

@@ -59,13 +59,15 @@ final readonly class LoginHandler implements RequestHandlerInterface
                 /** @var array{email: string, password: string, remember: string} $data */
                 $data = $form->getData();
 
-                if (! $this->throttle->allows($data['email'])) {
-                    $form->get('email')->setMessages([SignInThrottle::REFUSED]);
+                $wait = $this->throttle->wait($data['email']);
+
+                if ($wait > 0) {
+                    $form->get('email')->setMessages([SignInThrottle::refusal($wait)]);
 
                     return new HtmlResponse(
                         $this->renderer->render('forms::login', ['form' => $form, 'status' => null]),
                         429,
-                        ['Retry-After' => (string) SignInThrottle::LIFETIME],
+                        ['Retry-After' => (string) $wait],
                     );
                 }
 

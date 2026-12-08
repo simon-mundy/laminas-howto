@@ -62,13 +62,15 @@ final readonly class LoginHandler implements RequestHandlerInterface
                 /** @var string $address */
                 $address = $request->getServerParams()['REMOTE_ADDR'] ?? '';
 
-                if (! $this->throttle->allows($data['email'], $address)) {
-                    $form->get('email')->setMessages([SignInThrottle::REFUSED]);
+                $wait = $this->throttle->wait($data['email'], $address);
+
+                if ($wait > 0) {
+                    $form->get('email')->setMessages([SignInThrottle::refusal($wait)]);
 
                     return new HtmlResponse(
                         $this->renderer->render('forms::login', ['form' => $form, 'status' => null]),
                         429,
-                        ['Retry-After' => (string) SignInThrottle::LIFETIME],
+                        ['Retry-After' => (string) $wait],
                     );
                 }
 
