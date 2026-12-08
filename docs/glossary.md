@@ -2,6 +2,10 @@
 
 Short explanations of the terms used in these tutorials.
 
+## Collection
+
+A form element that repeats a fieldset, once for each item in a list.
+
 ## ConfigProvider
 
 A class that hands your application a package’s settings, including how to build its objects.
@@ -26,6 +30,10 @@ Cross-site request forgery: another website making a visitor’s browser submit 
 
 A small class that creates another object, fetching everything it needs and passing it in.
 
+## Fieldset
+
+A group of related fields within a form, with rules of its own. It can fill in and read an object of its own.
+
 ## Filter
 
 A rule that tidies a value before it’s checked, such as trimming spaces.
@@ -37,6 +45,14 @@ A short message kept just long enough to appear on the next page, such as a conf
 ## Handler
 
 In Mezzio, a class that takes a request and returns a response.
+
+## Hydrator
+
+An object that copies values between an array, such as a form’s data, and an object’s properties, in both directions.
+
+## Identity
+
+What your application remembers about who is signed in, such as an email address or account ID.
 
 ## Input filter
 
@@ -57,6 +73,10 @@ A rule that connects an address, such as /contact, to the code that responds to 
 ## Service manager
 
 The Laminas container. It creates objects when you ask for them, using factories you register.
+
+## Session
+
+What your application remembers about one visitor between requests. The visitor’s browser keeps only a random ID, in a cookie.
 
 ## Validator
 

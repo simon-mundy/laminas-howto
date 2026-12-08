@@ -6,7 +6,6 @@ namespace AppTest\Forms\Unit\Profile;
 
 use App\Forms\Profile\Profile;
 use App\Forms\Profile\ProfileForm;
-use App\Forms\Register\EmailAvailableValidator;
 use AppTest\Forms\TestAsset\FakeCsrfGuard;
 use AppTest\Forms\TestAsset\SpyEmailAvailability;
 use Laminas\Form\Element;
@@ -44,13 +43,14 @@ final class ProfileFormTest extends TestCase
             'long name'        => ['name', str_repeat('a', 101), 'Your name must be 100 characters or fewer'],
             'blank email'      => ['email', '', $format],
             'malformed email'  => ['email', 'sam', $format],
-            'taken email'      => ['email', SpyEmailAvailability::TAKEN, EmailAvailableValidator::MESSAGE],
+            'taken email'      => ['email', SpyEmailAvailability::TAKEN, ProfileForm::EMAIL_TAKEN],
             'no country'       => ['country', '', 'Choose your country'],
             'unknown country'  => ['country', 'XX', 'Choose your country'],
             'script address'   => ['website', 'javascript:alert(1)', $website],
             'data address'     => ['website', 'data:text/html,hello', $website],
             'other protocol'   => ['website', 'ftp://example.com', $website],
             'no protocol'      => ['website', 'example.com', $website],
+            'long address'     => ['website', 'https://example.com/' . str_repeat('a', 2029), $website],
             'long description' => ['bio', str_repeat('a', 501), 'Your description must be 500 characters or fewer'],
             'no preference'    => ['contact', '', 'Choose how we should contact you'],
             'unknown choice'   => ['contact', 'pigeon', 'Choose how we should contact you'],

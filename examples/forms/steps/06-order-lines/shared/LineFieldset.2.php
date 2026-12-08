@@ -50,7 +50,6 @@ final class LineFieldset extends Fieldset implements InputFilterProviderInterfac
             ],
             'quantity'    => $this->matching('/\A[1-9][0-9]{0,3}\z/', self::QUANTITY),
             'price'       => $this->matching('/\A(0|[1-9][0-9]{0,5})(\.[0-9]{1,2})?\z/', self::PRICE),
-            'remove'      => ['required' => false],
         ];
     }
 

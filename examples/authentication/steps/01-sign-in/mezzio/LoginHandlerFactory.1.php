@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Handler;
 
+use App\Forms\Login\CredentialCheckerInterface;
 use Laminas\Form\FormElementManager;
 use Mezzio\Authentication\AuthenticationInterface;
 use Mezzio\Template\TemplateRendererInterface;
@@ -17,6 +18,7 @@ final class LoginHandlerFactory
         return new LoginHandler(
             $container->get(FormElementManager::class),
             $container->get(TemplateRendererInterface::class),
+            $container->get(CredentialCheckerInterface::class),
             $container->get(AuthenticationInterface::class),
         );
     }

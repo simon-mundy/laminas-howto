@@ -34,12 +34,14 @@ final readonly class ResetPasswordHandler implements RequestHandlerInterface
     #[Override]
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
+        // The token is in the address, so stop browsers passing it on to other pages
+        $headers = ['Referrer-Policy' => 'no-referrer'];
         /** @var mixed $token */
         $token   = $request->getQueryParams()['token'] ?? null;
         $account = is_string($token) ? $this->tokens->accountFor($token) : null;
 
         if (null === $account) {
-            return new HtmlResponse($this->renderer->render('forms::reset-expired'), 400);
+            return new HtmlResponse($this->renderer->render('forms::reset-expired'), 400, $headers);
         }
 
         /** @var CsrfGuardInterface $guard */
@@ -60,10 +62,10 @@ final readonly class ResetPasswordHandler implements RequestHandlerInterface
                 // End the account's other sessions and email it to say the password has changed
                 $flash->flash('status', 'Your password has been changed. Sign in with your new password.');
 
-                return new RedirectResponse('/login', 303);
+                return new RedirectResponse('/login', 303, $headers);
             }
         }
 
-        return new HtmlResponse($this->renderer->render('forms::reset-password', ['form' => $form]));
+        return new HtmlResponse($this->renderer->render('forms::reset-password', ['form' => $form]), 200, $headers);
     }
 }

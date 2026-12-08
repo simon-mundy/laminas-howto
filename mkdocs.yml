@@ -7,6 +7,7 @@ exclude_docs: |
   adr/
 nav:
   - Home: index.md
+  - Preface: preface.md
   - Forms:
       - Overview: forms/index.md
       - Setup: forms/00-setup.md
@@ -22,27 +23,82 @@ nav:
           - Check sign-ins: forms/02-login/sign-ins.md
           - Polish: forms/02-login/polish.md
           - Next steps: forms/02-login/next-steps.md
-      - "3. Registration form": forms/03-register.md
-      - "4. Edit profile form": forms/04-profile.md
-      - "5. Password forms": forms/05-passwords.md
-      - "6. Order lines": forms/06-order-lines.md
-      - "7. Photo upload": forms/07-avatar-upload.md
-      - "8. Search and filter": forms/08-search.md
+      - "3. Registration form":
+          - Overview: forms/03-register/index.md
+          - Build the form: forms/03-register/build.md
+          - Reject a taken address: forms/03-register/check-email.md
+          - Choose a password: forms/03-register/passwords.md
+          - Polish: forms/03-register/polish.md
+          - Next steps: forms/03-register/next-steps.md
+      - "4. Edit profile form":
+          - Overview: forms/04-profile/index.md
+          - Build the form: forms/04-profile/build.md
+          - Fill it from the profile: forms/04-profile/bind.md
+          - Add more fields: forms/04-profile/fields.md
+          - Polish: forms/04-profile/polish.md
+          - Next steps: forms/04-profile/next-steps.md
+      - "5. Password forms":
+          - Overview: forms/05-passwords/index.md
+          - Ask for a link: forms/05-passwords/forgot.md
+          - Choose a new password: forms/05-passwords/reset.md
+          - Change a password: forms/05-passwords/change.md
+          - Polish: forms/05-passwords/polish.md
+          - Next steps: forms/05-passwords/next-steps.md
+      - "6. Order lines":
+          - Overview: forms/06-order-lines/index.md
+          - Edit the lines: forms/06-order-lines/build.md
+          - Add and remove lines: forms/06-order-lines/lines.md
+          - Polish: forms/06-order-lines/polish.md
+          - Next steps: forms/06-order-lines/next-steps.md
+      - "7. Photo upload":
+          - Overview: forms/07-avatar-upload/index.md
+          - Show the form: forms/07-avatar-upload/build.md
+          - Receive the photo: forms/07-avatar-upload/receive.md
+          - Polish: forms/07-avatar-upload/polish.md
+          - Next steps: forms/07-avatar-upload/next-steps.md
+      - "8. Search and filter":
+          - Overview: forms/08-search/index.md
+          - Show the form: forms/08-search/build.md
+          - Add the filters: forms/08-search/filters.md
+          - Show the results: forms/08-search/results.md
+          - Polish: forms/08-search/polish.md
+          - Next steps: forms/08-search/next-steps.md
       - Styling forms (front end): forms/styling.md
   - Authentication:
       - Overview: authentication/index.md
       - "0. Wire up authentication": authentication/00-setup.md
-      - "1. Sign in and out": authentication/01-sign-in.md
-      - "2. Protect pages": authentication/02-protect-pages.md
-      - "3. Limit sign-in attempts": authentication/03-limit-attempts.md
+      - "1. Sign in and out":
+          - Overview: authentication/01-sign-in/index.md
+          - Sign in: authentication/01-sign-in/sign-in.md
+          - Sign out: authentication/01-sign-in/sign-out.md
+          - Polish: authentication/01-sign-in/polish.md
+          - Next steps: authentication/01-sign-in/next-steps.md
+      - "2. Protect pages":
+          - Overview: authentication/02-protect-pages/index.md
+          - Guard a page: authentication/02-protect-pages/guard.md
+          - Return after signing in: authentication/02-protect-pages/return.md
+          - Polish: authentication/02-protect-pages/polish.md
+          - Next steps: authentication/02-protect-pages/next-steps.md
+      - "3. Limit sign-in attempts":
+          - Overview: authentication/03-limit-attempts/index.md
+          - Limit one account: authentication/03-limit-attempts/account.md
+          - Finish the limiter: authentication/03-limit-attempts/finish.md
+          - Polish: authentication/03-limit-attempts/polish.md
+          - Next steps: authentication/03-limit-attempts/next-steps.md
   - Prerequisites:
       - Set up a Mezzio handler: prerequisites/mezzio/handler.md
       - Set up an MVC controller: prerequisites/mvc/controller.md
       - Register routes: prerequisites/routes.md
       - Set up sessions: prerequisites/sessions.md
   - Glossary: glossary.md
+  - About:
+      - About the author: about.md
+      - Colophon: colophon.md
+      - Credits: credits.md
 theme:
   language: en
+  favicon: assets/images/logo.svg
+  logo: assets/images/logo.svg
   features:
     - content.code.copy
     - content.tabs.link

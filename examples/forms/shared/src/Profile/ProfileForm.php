@@ -50,7 +50,11 @@ final class ProfileForm extends AbstractCsrfProtectedForm implements InputFilter
         'none'  => 'Do not contact me',
     ];
 
+    public const string EMAIL_TAKEN = 'Another account already uses this email address';
+
     private const string EMAIL_FORMAT = 'Enter an email address in the format name@example.com';
+
+    private const int WEBSITE_MAX = 2048;
 
     public function __construct(
         private readonly EmailAvailabilityInterface $emails,
@@ -66,6 +70,9 @@ final class ProfileForm extends AbstractCsrfProtectedForm implements InputFilter
         $profile = $this->getObject();
         $emails  = new OwnAddressAvailability($this->emails, $profile instanceof Profile ? $profile->email : null);
 
+        $available = new EmailAvailableValidator($emails, $this->email()->getEmailValidator());
+        $available->setMessage(self::EMAIL_TAKEN, EmailAvailableValidator::TAKEN);
+
         return [
             'name'    => [
                 'required'   => true,
@@ -79,7 +86,7 @@ final class ProfileForm extends AbstractCsrfProtectedForm implements InputFilter
                 'required'   => true,
                 'validators' => [
                     [...$this->notEmpty(self::EMAIL_FORMAT), 'priority' => 100],
-                    new EmailAvailableValidator($emails, $this->email()->getEmailValidator()),
+                    $available,
                 ],
             ],
             'country' => [
@@ -89,13 +96,22 @@ final class ProfileForm extends AbstractCsrfProtectedForm implements InputFilter
             // The Url element also accepts "javascript:" addresses, which are dangerous in a link
             'website' => [
                 'required'      => false,
-                'filters'       => [['name' => StringTrim::class], $this->emptyToNull()],
-                'validators'    => [['name' => Regex::class, 'options' => ['pattern' => '#\Ahttps?://#i']]],
+                'filters'       => [
+                    ['name' => StringTrim::class],
+                    ['name' => ToNull::class, 'options' => ['type' => ToNull::TYPE_STRING]],
+                ],
+                'validators'    => [
+                    ['name' => Regex::class, 'options' => ['pattern' => '#\Ahttps?://#i']],
+                    ['name' => StringLength::class, 'options' => ['max' => self::WEBSITE_MAX]],
+                ],
                 'error_message' => 'Enter a web address that starts with http:// or https://',
             ],
             'bio'     => [
                 'required'   => false,
-                'filters'    => [['name' => StringTrim::class], $this->emptyToNull()],
+                'filters'    => [
+                    ['name' => StringTrim::class],
+                    ['name' => ToNull::class, 'options' => ['type' => ToNull::TYPE_STRING]],
+                ],
                 'validators' => [$this->maxLength(500, 'Your description must be 500 characters or fewer')],
             ],
             'contact' => [
@@ -154,7 +170,7 @@ final class ProfileForm extends AbstractCsrfProtectedForm implements InputFilter
             'name'       => 'website',
             'type'       => Url::class,
             'options'    => ['label' => 'Website (optional)', 'hint' => 'For example, https://example.com.'],
-            'attributes' => ['id' => 'website', 'maxlength' => 2048, 'autocomplete' => 'url'],
+            'attributes' => ['id' => 'website', 'maxlength' => self::WEBSITE_MAX, 'autocomplete' => 'url'],
         ]);
 
         $this->add([
@@ -184,12 +200,6 @@ final class ProfileForm extends AbstractCsrfProtectedForm implements InputFilter
         $element = $this->get('email');
 
         return $element instanceof Email ? $element : throw new LogicException('The email element is missing');
-    }
-
-    /** @return array{name: class-string<ToNull>, options: array{type: int}} */
-    private function emptyToNull(): array
-    {
-        return ['name' => ToNull::class, 'options' => ['type' => ToNull::TYPE_STRING]];
     }
 
     /** @return array{name: class-string<StringLength>, options: array{max: int, messages: array<string, string>}} */

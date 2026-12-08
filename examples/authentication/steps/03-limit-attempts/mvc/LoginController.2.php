@@ -77,7 +77,6 @@ final class LoginController extends AbstractActionController
                 );
 
                 if ($result->isValid()) {
-                    $this->throttle->succeeded($data['email'], $address);
                     $this->session->regenerateId();
                     $flash->addMessage('You are signed in.');
 

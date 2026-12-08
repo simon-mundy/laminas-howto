@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace AppTest\Forms\TestAsset;
 
-use App\Forms\Register\EmailAvailableValidator;
+use App\Forms\Profile\ProfileForm;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use SensitiveParameter;
@@ -34,7 +34,7 @@ abstract class AbstractProfileScenarios extends AbstractPageScenarios
     public static function failures(): array
     {
         return [
-            'taken address'  => ['email', 'pat@example.com', EmailAvailableValidator::MESSAGE, '#email'],
+            'taken address'  => ['email', 'pat@example.com', ProfileForm::EMAIL_TAKEN, '#email'],
             'no country'     => ['country', '', 'Choose your country', '#country'],
             'script address' => ['website', 'javascript:alert(1)', 'starts with http', '#website'],
             'no preference'  => ['contact', '', 'Choose how we should contact you', '#contact'],

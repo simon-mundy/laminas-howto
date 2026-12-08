@@ -72,15 +72,8 @@ final class AvatarForm extends AbstractCsrfProtectedForm implements InputFilterP
         $this->add([
             'name'       => 'avatar',
             'type'       => File::class,
-            'options'    => [
-                'label' => 'Profile photo',
-                'hint'  => 'JPEG, PNG or WebP, up to 1MB, and between 100 and 4000 pixels on each side.',
-            ],
-            'attributes' => [
-                'id'       => 'avatar',
-                'accept'   => 'image/jpeg,image/png,image/webp',
-                'required' => true,
-            ],
+            'options'    => ['label' => 'Profile photo'],
+            'attributes' => ['id' => 'avatar', 'required' => true],
         ]);
 
         $this->add([

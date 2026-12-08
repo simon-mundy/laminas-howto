@@ -30,8 +30,8 @@ Tick the box, type three spaces as the password and sign in. The form comes back
 
 Your form checks sign-ins, but a real one has more to do. The comments in the [handler][handler] and [controller][controller] mark where most of it goes.
 
-- **Limit repeated attempts,** per account and per IP address, so that nobody can keep guessing passwords. [Limit sign-in attempts](../../authentication/03-limit-attempts.md) builds this.
-- **Regenerate the session ID when someone signs in.** Otherwise, someone who planted a session ID in a visitor's browser could use it afterwards. This is called session fixation, and [Sign in and out](../../authentication/01-sign-in.md) deals with it.
+- **Limit repeated attempts,** per account and per IP address, so that nobody can keep guessing passwords. [Limit sign-in attempts](../../authentication/03-limit-attempts/index.md) builds this.
+- **Regenerate the session ID when someone signs in.** Otherwise, someone who planted a session ID in a visitor's browser could use it afterwards. This is called session fixation, and [Sign in and out](../../authentication/01-sign-in/index.md) deals with it.
 - **Honour "Keep me signed in",** or remove the box until you do.
 - **Serve the page over HTTPS** and set `cookie_secure` to `true`, so that passwords and session cookies can't be read on the way. See [Set up sessions](../../prerequisites/sessions.md).
 

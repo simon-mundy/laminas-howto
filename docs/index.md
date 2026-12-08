@@ -4,6 +4,8 @@ Practical examples for Laminas and Mezzio. Every PHP and template listing on thi
 
 This is an independent project, not affiliated with the Laminas Project.
 
+Read the [preface](preface.md) for why these examples exist.
+
 Start with [Forms](forms/index.md). [Authentication](authentication/index.md) builds on it.
 
 ## Tested with

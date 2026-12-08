@@ -25,7 +25,7 @@ use function sprintf;
 /**
  * Edits an Order and its lines. Bind one before validating
  *
- * Lines are added and removed with submit buttons, so no JavaScript is needed. After setData(), ask
+ * Lines are added with a submit button, so no JavaScript is needed. After setData(), ask
  * linesWereChanged(): if it is true, show the form again instead of validating it.
  *
  * @api
@@ -86,12 +86,9 @@ final class OrderForm extends AbstractCsrfProtectedForm implements InputFilterPr
             'name'    => 'lines',
             'type'    => Collection::class,
             'options' => [
-                'count'        => 1,
-                'allow_add'    => true,
-                'allow_remove' => true,
-                // A line is only its fields, so build new objects instead of reusing them by position
-                'create_new_objects' => true,
-                'target_element'     => ['type' => LineFieldset::class],
+                'count'          => 1,
+                'allow_add'      => true,
+                'target_element' => ['type' => LineFieldset::class],
             ],
         ]);
 
@@ -136,7 +133,7 @@ final class OrderForm extends AbstractCsrfProtectedForm implements InputFilterPr
         return $lines;
     }
 
-    /** True when the last data asked to add or remove a line, rather than to save */
+    /** True when the last data asked to add a line, rather than to save */
     public function linesWereChanged(): bool
     {
         return $this->linesChanged;
@@ -168,7 +165,7 @@ final class OrderForm extends AbstractCsrfProtectedForm implements InputFilterPr
             $lines = $lines->withBlankRow(self::MAX_LINES);
         }
 
-        $this->linesChanged = $add || null !== $lines->removed;
+        $this->linesChanged = $add;
 
         // The buttons keep their own labels
         unset($data['add_line'], $data['save']);

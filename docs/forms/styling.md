@@ -1,22 +1,28 @@
 # Styling forms (front end)
 
-`laminas-form` produces HTML. How it looks is up to your CSS. These examples use one small SCSS stylesheet of our own, with no CSS framework and nothing loaded from a CDN.
+`laminas-form` writes HTML, and how it looks is up to your CSS. These examples share one small stylesheet of our own, written in SCSS. It uses no CSS framework, and loads nothing from another site. It's styled through the classes our partials add, so you can use it as it is, change it, or borrow from it.
 
-## You do not need Node to use it
+## Use the stylesheet as it is
 
-The compiled file is included in each example application. Copy it to `public/css/app.css` in yours and link it from your layout.
+You don't need any build tools. The compiled stylesheet is committed with each example application. Copy `public/css/app.css` from either one into the same place in yours.
 
-Add the stylesheet's `<link>` line to your own layout, rather than copying ours. Our layouts also print a note for the running examples, in the `demo::intro` line, which will fail in your application.
+Then add three things to your layout, highlighted below:
 
-=== "Layout (Mezzio)"
+- **The `<link>` to the stylesheet**
+- **A skip link,** which lets keyboard users jump past everything before the main content. The stylesheet keeps it off screen until it has focus.
+- **`id="main"` on your `<main>` element,** for the skip link to point to. `tabindex="-1"` lets it take focus.
 
-    ```php+html title="mezzio/templates/layout/default.phtml"
+Leave out the `demo::intro` line. It prints a note that only the running examples need.
+
+=== "Mezzio layout"
+
+    ```php+html title="mezzio/templates/layout/default.phtml" hl_lines="7 10 12"
     --8<-- "examples/forms/mezzio/templates/layout/default.phtml"
     ```
 
-=== "Layout (MVC)"
+=== "Laminas MVC layout"
 
-    ```php+html title="mvc/module/Application/view/layout/layout.phtml"
+    ```php+html title="mvc/module/Application/view/layout/layout.phtml" hl_lines="7 10 12"
     --8<-- "examples/forms/mvc/module/Application/view/layout/layout.phtml"
     ```
 
@@ -26,17 +32,29 @@ Add the stylesheet's `<link>` line to your own layout, rather than copying ours.
     --8<-- "examples/forms/mezzio/public/css/app.css"
     ```
 
-## Changing the styles
+## Change it in your own project
 
-To edit the SCSS you need Node. From `examples/forms/assets`:
+To change the styles, you need Node, and a `package.json` in your project (`npm init -y` creates one). Copy the `scss/` folder to the top of your project, then run:
 
-```bash
-npm ci
-npm run watch   # rebuild while you edit
-npm run build   # build once for both applications
+```bash title="assets/bin/install.sh"
+--8<-- "examples/forms/assets/bin/install.sh"
 ```
 
-Edit the `.scss` files, never the compiled CSS. The sources use `@use`, because Sass has deprecated `@import`.
+Run the second command again after each change, or add `--watch` to rebuild automatically:
+
+```bash
+npx sass --watch --no-source-map scss/app.scss:public/css/app.css
+```
+
+Edit the `.scss` files, never the compiled CSS. Each file has one job:
+
+- **`_tokens.scss`** holds the sizes and colours, with a second set of colours for dark mode.
+- **`_base.scss`** sets up the page, links, focus outlines and the two ways of hiding something.
+- **`_forms.scss`** styles fields, labels, buttons and groups of choices.
+- **`_errors.scss`** styles the error summary and invalid fields.
+- **`_demo.scss`** is only for the running examples. Remove it and its `@use` line from `app.scss`.
+
+The files use `@use` rather than `@import`, which Sass has deprecated.
 
 === "app.scss"
 
@@ -70,49 +88,35 @@ Edit the `.scss` files, never the compiled CSS. The sources use `@use`, because 
 
 === "Demo note"
 
-    Only for the running examples. Remove it and its `@use` line in your project.
-
     ```scss title="assets/scss/_demo.scss"
     --8<-- "examples/forms/assets/scss/_demo.scss"
     ```
-
-## Using the SCSS in your own project
-
-Copy the `scss/` directory to the root of your project, then run these commands there. You need Node and a `package.json` (`npm init -y` creates one).
-
-```bash title="assets/bin/install.sh"
---8<-- "examples/forms/assets/bin/install.sh"
-```
-
-Run the second command again after each change, or add `--watch` to rebuild automatically:
-
-```bash
-npx sass --watch --no-source-map scss/app.scss:public/css/app.css
-```
 
 ## Which markup the styles hook into
 
 | Selector | Comes from |
 |---|---|
-| `.field` | The field partial from [chapter 0](00-setup.md) |
+| `.field` | The field partial, from your [component setup](00-setup.md) |
 | `.hint` | The element's `hint` option, printed by the field partial |
-| `.error` | `formElementErrors`, given this class by the field partial |
-| `.checkbox` | Added to `.field` by the checkbox partial, first used in [chapter 2](02-login/index.md) |
-| `[aria-invalid="true"]` | Set on the element by `prepareFormPresentation()` |
-| `.radios` | The radio group partial from [chapter 4](04-profile.md) |
-| `.checkboxes` | The checkbox group partial from [chapter 8](08-search.md) |
-| `.line` | The repeated fieldset in [chapter 6](06-order-lines.md) |
-| `.secondary` | Buttons that change a form without sending it, in [chapter 6](06-order-lines.md) |
-| `.visually-hidden` | The extra save button in [chapter 6](06-order-lines.md) |
-| `.error-summary` | The error summary partial |
-| `.skip-link` | The layout |
+| `.error` | `formElementErrors()`, given this class by the field, checkbox and group partials |
+| `.checkbox` | Added to `.field` by the checkbox partial, from your component setup |
+| `[aria-invalid="true"]` | Set on invalid elements by `prepareFormPresentation()` |
+| `.radios` | The radio group partial, from [step 9](04-profile/fields.md#step-9-offer-a-choice-of-contact) of the profile tutorial |
+| `.checkboxes` | The checkbox group partial, from [step 7](08-search/filters.md#step-7-show-them) of the search tutorial |
+| `.line` | Each line's fieldset, from [step 4](06-order-lines/build.md#step-4-write-the-template) of the order lines tutorial |
+| `.secondary` | Buttons that change a form without sending it, from [step 7](06-order-lines/lines.md#step-7-add-a-line) of the order lines tutorial |
+| `.visually-hidden` | The hidden save button, from [step 8](06-order-lines/lines.md#step-8-remove-a-line) of the order lines tutorial |
+| `.error-summary` | The error summary partial, from your component setup |
+| `.skip-link` | Your layout |
 
 Because the error styles follow `aria-invalid`, what people see and what assistive technology announces stay in step.
 
 ## Accessibility choices
 
-- Text, borders and errors have their own colours for light and dark mode.
+- Text, borders and errors have their own colours in light and dark mode. Automated checks test the contrast in both.
 - Keyboard focus always has a visible outline.
-- Inputs and buttons are at least 44 pixels tall. Checkboxes and radio buttons are 24 pixels, with labels 44 pixels tall.
-- Invalid fields have a bar and a message, not only a colour change.
-- The layout fits a 320 pixel wide screen.
+- Inputs and buttons are at least 44 pixels tall. Checkboxes and radio buttons are 24 pixels, with labels 44 pixels tall, so the label is part of what people can tap.
+- Invalid fields have a bar and a message, not only a change of colour.
+- Text in fields is at least 1rem, which stops iOS zooming in when a field takes focus.
+- In forced colours mode, such as Windows High Contrast, selects go back to the browser's own arrow, which the mode can recolour.
+- The layout fits a screen 320 pixels wide.

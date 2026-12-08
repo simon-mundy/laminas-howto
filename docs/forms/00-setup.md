@@ -38,7 +38,7 @@ Run this from the top of your project. It adds `laminas-form`, along with what's
     --8<-- "examples/forms/mvc/bin/install.sh:4"
     ```
 
-`laminas-hydrator` and `laminas-uri` are first needed in the [edit profile form](04-profile.md).
+`laminas-hydrator` and `laminas-uri` are first needed in the [edit profile form](04-profile/index.md).
 
 Composer may do two things that look alarming but are expected. In the current Mezzio skeleton, it moves `mezzio-template` back from version 3 to 2, which the view renderer needs. It may also warn that `laminas-json` is abandoned, and for Laminas MVC `laminas-config` and `laminas-loader` too. The libraries above still require them.
 
@@ -198,7 +198,7 @@ You've already copied the code, so there's nothing to type here. Read on to see 
     --8<-- "examples/forms/shared/src/Csrf/AbstractCsrfProtectedForm.php"
     ```
 
-**Why discard lists?** A request can send `name[]=x` where a field expects text. `laminas-form` can't print that back, so the page fails or shows "Array". The base form treats such a value as not sent, and a required field shows its usual message. Checkbox groups, multiple selects, fields for several files, CAPTCHAs and date selects still receive lists, and a field for one file still accepts the array PHP uses to describe it. Fields inside fieldsets aren't checked, so tidy those yourself, as the [order lines](06-order-lines.md) tutorial does. A form that doesn't extend this class needs the same care, as the [search form](08-search.md) shows.
+**Why discard lists?** A request can send `name[]=x` where a field expects text. `laminas-form` can't print that back, so the page fails or shows "Array". The base form treats such a value as not sent, and a required field shows its usual message. Checkbox groups, multiple selects, fields for several files, CAPTCHAs and date selects still receive lists, and a field for one file still accepts the array PHP uses to describe it. Fields inside fieldsets aren't checked, so tidy those yourself, as the [order lines](06-order-lines/build.md#step-3-tidy-what-is-sent) tutorial does. A form that doesn't extend this class needs the same care, as the [search form](08-search/build.md#step-2-tidy-the-query-string) shows.
 
 ### Connect it to your framework
 

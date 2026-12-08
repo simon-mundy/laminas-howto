@@ -6,13 +6,17 @@ namespace Application\Controller;
 
 use App\Forms\Csrf\CsrfGuardInterface;
 use App\Forms\Password\ResetPasswordForm;
+use App\Forms\Password\ResetTokenLookupInterface;
 use Laminas\Form\FormElementManager;
 use Laminas\Http\Request;
 use Laminas\Http\Response;
 use Laminas\Mvc\Controller\AbstractActionController;
+use Laminas\Mvc\Controller\Plugin\Params;
 use Laminas\Mvc\Plugin\FlashMessenger\FlashMessenger;
 use Laminas\Stdlib\Parameters;
 use Laminas\View\Model\ViewModel;
+
+use function is_string;
 
 /** @api */
 final class ResetPasswordController extends AbstractActionController
@@ -20,10 +24,26 @@ final class ResetPasswordController extends AbstractActionController
     public function __construct(
         private readonly FormElementManager $forms,
         private readonly CsrfGuardInterface $guard,
+        private readonly ResetTokenLookupInterface $tokens,
     ) {}
 
     public function formAction(): Response|ViewModel
     {
+        /** @var Response $response */
+        $response = $this->getResponse();
+
+        /** @var Params $params */
+        $params = $this->plugin('params');
+        /** @var mixed $token */
+        $token   = $params->fromQuery('token');
+        $account = is_string($token) ? $this->tokens->accountFor($token) : null;
+
+        if (null === $account) {
+            $response->setStatusCode(400);
+
+            return new ViewModel()->setTemplate('forms::reset-expired');
+        }
+
         $form = $this->forms->get(ResetPasswordForm::class);
         $form->setCsrfGuard($this->guard);
 
@@ -38,7 +58,7 @@ final class ResetPasswordController extends AbstractActionController
             $form->setData($post->toArray());
 
             if ($form->isValid()) {
-                // Hash and save the password here
+                // Hash and save the password for $account here, then cancel this token and any others
                 // End the account's other sessions and email it to say the password has changed
                 $flash->addSuccessMessage('Your password has been changed. Sign in with your new password.');
 

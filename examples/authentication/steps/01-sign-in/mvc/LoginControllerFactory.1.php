@@ -8,7 +8,6 @@ use App\Forms\Csrf\CsrfGuardInterface;
 use App\Forms\Login\CredentialCheckerInterface;
 use Laminas\Authentication\AuthenticationService;
 use Laminas\Form\FormElementManager;
-use Laminas\Session\ManagerInterface;
 use Psr\Container\ContainerInterface;
 
 /** @api */
@@ -21,7 +20,6 @@ final class LoginControllerFactory
             $container->get(CsrfGuardInterface::class),
             $container->get(CredentialCheckerInterface::class),
             $container->get(AuthenticationService::class),
-            $container->get(ManagerInterface::class),
         );
     }
 }
