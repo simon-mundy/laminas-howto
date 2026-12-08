@@ -1,4 +1,4 @@
-# 0. Wire up authentication
+# Setup
 
 ## Objectives
 
@@ -16,12 +16,12 @@ There's nothing new to see in your browser yet. Signing in arrives in [Sign in a
 
 Make sure you:
 
-- Have completed your Forms [component setup](../forms/00-setup.md), which sets up [sessions][session], protection against forged submissions, and the field templates
+- Have completed your Laminas Form [component setup](../forms/00-setup.md), which sets up [sessions][session], protection against forged submissions, and the field templates
 - Have built the [sign-in form](../forms/02-login/index.md), as these chapters use its form, template and credential checker
 
 ## Install
 
-Run this from the top of your project. The two frameworks use different libraries for authentication, so their code differs more here than in Forms.
+Run this from the top of your project. The two frameworks use different libraries for authentication, so their code differs more here than in Laminas Form.
 
 - **Mezzio:** `mezzio-authentication` describes what an authentication service does, and `mezzio-authentication-session` keeps the signed-in person in the session
 - **Laminas MVC:** `laminas-authentication` does both, and `laminas-mvc-plugin-identity` adds `identity()`, a [controller plugin][controller-plugin] that tells a controller who is signed in
@@ -60,7 +60,7 @@ You already have the sign-in form's files: `LoginForm`, `CredentialCheckerInterf
 
     Put the templates in `module/Application/view/auth/`.
 
-As in Forms, each listing is titled with its path in the repository. Read `shared/src/` as your `Auth` folder, and `shared/templates/` as your `auth` template folder.
+As in Laminas Form, each listing is titled with its path in the repository. Read `shared/src/` as your `Auth` folder, and `shared/templates/` as your `auth` template folder.
 
 ## Register the components
 

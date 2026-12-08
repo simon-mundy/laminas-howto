@@ -8,7 +8,7 @@ exclude_docs: |
 nav:
   - Home: index.md
   - Preface: preface.md
-  - Forms:
+  - Laminas Form:
       - Overview: forms/index.md
       - Setup: forms/00-setup.md
       - "1. Contact form":
@@ -64,9 +64,9 @@ nav:
           - Polish: forms/08-search/polish.md
           - Next steps: forms/08-search/next-steps.md
       - Styling forms (front end): forms/styling.md
-  - Authentication:
+  - Laminas Auth:
       - Overview: authentication/index.md
-      - "0. Wire up authentication": authentication/00-setup.md
+      - Setup: authentication/00-setup.md
       - "1. Sign in and out":
           - Overview: authentication/01-sign-in/index.md
           - Sign in: authentication/01-sign-in/sign-in.md

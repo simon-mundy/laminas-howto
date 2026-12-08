@@ -1,4 +1,4 @@
-# Forms
+# Laminas Form
 
 These chapters build the forms most websites need, from a simple contact form to a search page with filters. Each chapter adds one idea, and shows it for both Mezzio and Laminas MVC. The form classes and form templates are identical in both, so only the handlers, controllers and configuration differ.
 
