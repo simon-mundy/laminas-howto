@@ -113,6 +113,18 @@ abstract class AbstractContactScenarios extends AbstractPageScenarios
     }
 
     #[Test]
+    public function saysTheConfirmationIsOnlyADemo(): void
+    {
+        $token = $this->token($this->request('GET', '/contact')['body']);
+        $this->request('POST', '/contact', $this->input($token));
+
+        static::assertStringContainsString(
+            'Demo only',
+            $this->element($this->request('GET', '/contact')['body'], '.demo-note')->textContent ?? '',
+        );
+    }
+
+    #[Test]
     public function showsAnEmptyForm(): void
     {
         $page = $this->request('GET', '/contact');

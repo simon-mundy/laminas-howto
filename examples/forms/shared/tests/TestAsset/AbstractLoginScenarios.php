@@ -145,6 +145,18 @@ abstract class AbstractLoginScenarios extends AbstractPageScenarios
     }
 
     #[Test]
+    public function saysTheConfirmationIsOnlyADemo(): void
+    {
+        $token = $this->token($this->request('GET', '/login')['body']);
+        $this->request('POST', '/login', $this->input($token));
+
+        static::assertStringContainsString(
+            'Demo only',
+            $this->element($this->request('GET', '/login')['body'], '.demo-note')->textContent ?? '',
+        );
+    }
+
+    #[Test]
     public function signsInOnASecondAttemptThenRedirects(): void
     {
         $first  = $this->token($this->request('GET', '/login')['body']);

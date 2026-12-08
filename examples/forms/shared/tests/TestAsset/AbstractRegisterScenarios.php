@@ -98,6 +98,18 @@ abstract class AbstractRegisterScenarios extends AbstractPageScenarios
         static::assertSame('Alex', $this->attribute($page['body'], '#name', 'value'));
     }
 
+    #[Test]
+    public function saysTheConfirmationIsOnlyADemo(): void
+    {
+        $token = $this->token($this->request('GET', '/register')['body']);
+        $this->request('POST', '/register', $this->input($token));
+
+        static::assertStringContainsString(
+            'Demo only',
+            $this->element($this->request('GET', '/register')['body'], '.demo-note')->textContent ?? '',
+        );
+    }
+
     /** @return array<string, string> */
     private function input(
         #[SensitiveParameter]

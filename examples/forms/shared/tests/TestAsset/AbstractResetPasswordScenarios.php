@@ -78,6 +78,18 @@ abstract class AbstractResetPasswordScenarios extends AbstractPageScenarios
     }
 
     #[Test]
+    public function saysTheConfirmationIsOnlyADemo(): void
+    {
+        $token = $this->token($this->request('GET', self::PAGE)['body']);
+        $this->request('POST', self::PAGE, $this->input($token, 'a quite long new password'));
+
+        static::assertStringContainsString(
+            'Demo only',
+            $this->element($this->request('GET', '/login')['body'], '.demo-note')->textContent ?? '',
+        );
+    }
+
+    #[Test]
     public function sendsPeopleToSignInAfterwards(): void
     {
         $token = $this->token($this->request('GET', self::PAGE)['body']);
