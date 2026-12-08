@@ -134,7 +134,7 @@ The library also starts a fresh session when someone signs in. Without that, som
     --8<-- "examples/authentication/steps/01-sign-in/mvc/LoginControllerFactory.2.php"
     ```
 
-The comment about limiting repeated attempts stays, as a reminder until [Limit sign-in attempts](../03-limit-attempts.md) does it.
+The comment about limiting repeated attempts stays, as a reminder until [Limit sign-in attempts](../03-limit-attempts/index.md) does it.
 
 Sign in as `sam@example.com` with the password `correct horse battery staple`. You'll arrive at the home page, with "You are signed in." and "Signed in as sam@example.com". Open `/login` again, and you're sent straight back. A wrong password gets the same message as before.
 

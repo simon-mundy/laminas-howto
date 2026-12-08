@@ -73,7 +73,6 @@ final readonly class LoginHandler implements RequestHandlerInterface
                 }
 
                 if (null !== $this->authentication->authenticate($request->withParsedBody($data))) {
-                    $this->throttle->succeeded($data['email'], $address);
                     $flash->flash('status', 'You are signed in.');
 
                     /** @var SessionInterface $session */

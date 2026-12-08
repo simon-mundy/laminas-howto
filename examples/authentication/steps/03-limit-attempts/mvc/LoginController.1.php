@@ -13,7 +13,7 @@ use Application\Authentication\CredentialAdapter;
 use Laminas\Authentication\AuthenticationService;
 use Laminas\Authentication\Exception\RuntimeException;
 use Laminas\Form\FormElementManager;
-use Laminas\Http\PhpEnvironment\Request;
+use Laminas\Http\Request;
 use Laminas\Http\Response;
 use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\Mvc\Plugin\FlashMessenger\FlashMessenger;
@@ -58,10 +58,7 @@ final class LoginController extends AbstractActionController
                 /** @var array{email: string, password: string, remember: string} $data */
                 $data = $form->getData();
 
-                /** @var string $address */
-                $address = $request->getServer('REMOTE_ADDR', '');
-
-                if (! $this->throttle->allows($data['email'], $address)) {
+                if (! $this->throttle->allows($data['email'])) {
                     $form->get('email')->setMessages([SignInThrottle::REFUSED]);
 
                     /** @var Response $response */

@@ -79,7 +79,12 @@ nav:
           - Return after signing in: authentication/02-protect-pages/return.md
           - Polish: authentication/02-protect-pages/polish.md
           - Next steps: authentication/02-protect-pages/next-steps.md
-      - "3. Limit sign-in attempts": authentication/03-limit-attempts.md
+      - "3. Limit sign-in attempts":
+          - Overview: authentication/03-limit-attempts/index.md
+          - Limit one account: authentication/03-limit-attempts/account.md
+          - Finish the limiter: authentication/03-limit-attempts/finish.md
+          - Polish: authentication/03-limit-attempts/polish.md
+          - Next steps: authentication/03-limit-attempts/next-steps.md
   - Prerequisites:
       - Set up a Mezzio handler: prerequisites/mezzio/handler.md
       - Set up an MVC controller: prerequisites/mvc/controller.md

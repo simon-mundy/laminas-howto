@@ -5,7 +5,7 @@ Signing in and out now work. This page covers what to do before real people use 
 ## Before you use this for real
 
 - **Serve the site over HTTPS, and set `cookie_secure` to `true`,** as your [component setup](../../forms/00-setup.md) mentioned. Otherwise the session cookie travels unprotected, and anyone on the same network can copy it and be signed in as your visitor
-- **Limit repeated attempts,** per account and per IP address. [Limit sign-in attempts](../03-limit-attempts.md) does this
+- **Limit repeated attempts,** per account and per IP address. [Limit sign-in attempts](../03-limit-attempts/index.md) does this
 - **Honour "Keep me signed in", or remove it.** The box does nothing yet. Either issue a long-lived token, as the sign-in form's [next steps](../../forms/02-login/next-steps.md) describe, or take the box out of `LoginForm`, its rules and the template
 - **Decide how long an idle session lasts.** PHP may delete a session nobody has used for 24 minutes (its `session.gc_maxlifetime` setting), but only when its clean-up happens to run, so a session can last much longer. The session cookie lasts until the browser closes, and many browsers restore it when they reopen. For a firm limit, store the time of each request in the session, and sign out anyone who has been idle for too long
 - **Protect your pages.** Signing in doesn't keep anyone out of anything yet. [Protect pages](../02-protect-pages/index.md) does that
