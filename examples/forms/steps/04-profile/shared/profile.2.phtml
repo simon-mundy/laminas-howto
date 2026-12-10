@@ -8,23 +8,21 @@ declare(strict_types=1);
  * @var string|null $status
  */
 
-$this->prepareFormPresentation($form);
+$form->prepare();
 $this->headTitle($form->getMessages() === [] ? 'Edit your profile' : 'Error: Edit your profile', 'SET');
+
+echo $this->partial('forms::error-summary', ['form' => $form]);
 ?>
-<?= $this->partial('forms::error-summary', ['form' => $form]) ?>
-
 <h1>Edit your profile</h1>
-
 <?php if ($status !== null): ?>
-    <p role="status" tabindex="-1" autofocus><?= $this->escapeHtml($status) ?></p>
+<p role="status" tabindex="-1" autofocus><?= $this->escapeHtml($status) ?></p>
 <?php endif; ?>
-
 <p>All fields are required.</p>
-
-<?= $this->form()->openTag($form) ?>
-    <?= $this->formElement($form->get('csrf')) ?>
-    <?= $this->partial('forms::field', ['element' => $form->get('name')]) ?>
-    <?= $this->partial('forms::field', ['element' => $form->get('email')]) ?>
-    <?= $this->partial('forms::field', ['element' => $form->get('country')]) ?>
-    <?= $this->formElement($form->get('save')) ?>
-<?= $this->form()->closeTag() ?>
+<?php
+echo $this->form()->openTag($form);
+echo $this->formElement($form->get('csrf'));
+echo $this->formRow($form->get('name'), partial: 'forms::field');
+echo $this->formRow($form->get('email'), partial: 'forms::field');
+echo $this->formRow($form->get('country'), partial: 'forms::field');
+echo $this->formElement($form->get('save'));
+echo $this->form()->closeTag();

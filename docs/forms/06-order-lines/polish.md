@@ -18,7 +18,7 @@ If a line was both added and removed in one request, adding wins, and focus move
 --8<-- "examples/forms/steps/06-order-lines/shared/OrderForm.5.php"
 ```
 
-```php+html title="shared/templates/order.phtml" hl_lines="44-46"
+```php+html title="shared/templates/order.phtml" hl_lines="42-44"
 --8<-- "examples/forms/steps/06-order-lines/shared/order.4.phtml"
 ```
 

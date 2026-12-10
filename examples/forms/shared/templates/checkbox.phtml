@@ -8,9 +8,13 @@ declare(strict_types=1);
  */
 
 $id = (string) $element->getAttribute('id');
+
+if ($element->getMessages() !== []):
+    $element->setAttribute('aria-invalid', 'true');
+    $element->setAttribute('aria-describedby', "{$id}-error");
+endif;
 ?>
 <div class="field checkbox">
-    <?= $this->formElementErrors($element, ['class' => 'error', 'id' => $id . '-error']) ?>
-    <?= $this->formElement($element) ?>
-    <?= $this->formLabel($element) ?>
+<?= $this->formElementErrors($element, ['class' => 'error', 'id' => $id . '-error']) ?>
+<?= $this->formElement($element) ?> <?= $this->formLabel($element) ?>
 </div>

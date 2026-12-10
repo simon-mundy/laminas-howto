@@ -20,7 +20,7 @@ A checkbox reads best with the box before its label, so it has its own partial. 
 
 Now add it to your template.
 
-```php+html title="shared/templates/login.phtml" hl_lines="26"
+```php+html title="shared/templates/login.phtml" hl_lines="25"
 --8<-- "examples/forms/steps/02-login/shared/login.3.phtml"
 ```
 

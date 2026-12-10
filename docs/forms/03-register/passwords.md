@@ -46,7 +46,7 @@ Its rules now come from two places. `setInputFilter()` supplies the password rul
 
 Then show both fields in your template.
 
-```php+html title="shared/templates/register.phtml" hl_lines="28-29"
+```php+html title="shared/templates/register.phtml" hl_lines="26-27"
 --8<-- "examples/forms/steps/03-register/shared/register.2.phtml"
 ```
 

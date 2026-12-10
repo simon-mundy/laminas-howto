@@ -102,7 +102,7 @@ We then want the visitor to know it worked. We store a short confirmation as a [
 
 Finally, show the confirmation in your template. The `role="status"` and `autofocus` attributes make sure people using a screen reader or keyboard are taken to it.
 
-```php+html title="shared/templates/contact.phtml" hl_lines="8 16-18"
+```php+html title="shared/templates/contact.phtml" hl_lines="8 15-17"
 --8<-- "examples/forms/steps/01-contact/shared/contact.2.phtml"
 ```
 

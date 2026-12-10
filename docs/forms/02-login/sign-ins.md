@@ -62,7 +62,7 @@ If they do match, this is where your application signs the person in. The code h
 
 Finally, show the confirmation in your template.
 
-```php+html title="shared/templates/login.phtml" hl_lines="8 18-20"
+```php+html title="shared/templates/login.phtml" hl_lines="8 17-19"
 --8<-- "examples/forms/steps/02-login/shared/login.2.phtml"
 ```
 

@@ -16,7 +16,7 @@ The `Password` type hides what's typed. The attributes are mostly there for pass
 
 This time we can start with the finished approach. In the contact form, we began with `formRow()` and improved on it later. Here we use the error summary and field partial from your [component setup](../00-setup.md) straight away, so the form is accessible from the start.
 
-`prepareFormPresentation()` prepares the form and connects each field to any error message. The error summary lists every problem at the top of the page, and the page title starts with "Error:" when there is one. Neither shows until we start checking submissions in [step 7](sign-ins.md#step-7-check-the-submission). The hidden CSRF value and the button need no label, so `formElement()` renders just the control for each.
+`prepare()` gets the form ready to be shown, and `formRow()` hands each field to the field partial, which connects it to any error message. The error summary lists every problem at the top of the page, and the page title starts with "Error:" when there is one. Neither shows until we start checking submissions in [step 7](sign-ins.md#step-7-check-the-submission). The hidden CSRF value and the button need no label, so `formElement()` renders just the control for each.
 
 Save it as `templates/forms/login.phtml` in Mezzio, or `module/Application/view/forms/login.phtml` in Laminas MVC.
 

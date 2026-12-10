@@ -8,22 +8,20 @@ declare(strict_types=1);
  * @var string|null $status
  */
 
-$this->prepareFormPresentation($form);
+$form->prepare();
 $this->headTitle($form->getMessages() === [] ? 'Create an account' : 'Error: Create an account', 'SET');
+
+echo $this->partial('forms::error-summary', ['form' => $form]);
 ?>
-<?= $this->partial('forms::error-summary', ['form' => $form]) ?>
-
 <h1>Create an account</h1>
-
 <?php if ($status !== null): ?>
-    <p role="status" tabindex="-1" autofocus><?= $this->escapeHtml($status) ?></p>
+<p role="status" tabindex="-1" autofocus><?= $this->escapeHtml($status) ?></p>
 <?php endif; ?>
-
 <p>All fields are required. <a href="/login">Sign in</a> if you already have an account.</p>
-
-<?= $this->form()->openTag($form) ?>
-    <?= $this->formElement($form->get('csrf')) ?>
-    <?= $this->partial('forms::field', ['element' => $form->get('name')]) ?>
-    <?= $this->partial('forms::field', ['element' => $form->get('email')]) ?>
-    <?= $this->formElement($form->get('register')) ?>
-<?= $this->form()->closeTag() ?>
+<?php
+echo $this->form()->openTag($form);
+echo $this->formElement($form->get('csrf'));
+echo $this->formRow($form->get('name'), partial: 'forms::field');
+echo $this->formRow($form->get('email'), partial: 'forms::field');
+echo $this->formElement($form->get('register'));
+echo $this->form()->closeTag();

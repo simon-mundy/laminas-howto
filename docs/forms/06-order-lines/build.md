@@ -55,7 +55,7 @@ Then the form. A [collection][collection] element repeats a fieldset, once for e
 
 By default, a collection accepts however many lines a request sends, including none. `count` isn't a minimum. Step 3 deals with both.
 
-`lines()` is a method of our own that returns the line fieldsets, for the template. Laminas forms have a `prepare()` method that gets them ready to show, for example by giving each field its nested name. Ours also numbers the lines, so the numbers always match the order on screen. Your `prepareFormPresentation()` helper calls it.
+`lines()` is a method of our own that returns the line fieldsets, for the template. Laminas forms have a `prepare()` method that gets them ready to show, for example by giving each field its nested name. Ours also numbers the lines, so the numbers always match the order on screen. Your template calls it before showing the form.
 
 The form needs no [factory][factory]. The form element manager creates it, and each copy of the fieldset, and calls their `init()` methods.
 

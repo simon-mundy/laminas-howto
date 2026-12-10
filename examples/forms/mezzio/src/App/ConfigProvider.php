@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace App;
 
-use App\Forms\View\PrepareFormPresentation;
-use Laminas\ServiceManager\Factory\InvokableFactory;
-
 /**
  * Settings every form needs. Each example adds its own provider
  *
@@ -19,10 +16,6 @@ final class ConfigProvider
     {
         return [
             'view_helper_config' => ['doctype' => 'HTML5'],
-            'view_helpers'       => [
-                'aliases'   => ['prepareFormPresentation' => PrepareFormPresentation::class],
-                'factories' => [PrepareFormPresentation::class => InvokableFactory::class],
-            ],
             'session'            => [
                 'cookie_httponly' => true,
                 'cookie_samesite' => 'Lax',

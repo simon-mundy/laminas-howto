@@ -20,7 +20,7 @@ Save it in a new `Forms/Avatar/` folder.
 
 The template follows the ones you've written before, with the error summary, a heading and a place for a confirmation, which step 8 provides.
 
-A form that sends a file must say so, with `enctype="multipart/form-data"` on its `<form>` element. Without it, the browser sends only the file's name. You don't write the attribute yourself. The `File` element adds it to the form when the form is prepared, and your `prepareFormPresentation()` helper prepares it. So the template calls the helper first, before it opens the form.
+A form that sends a file must say so, with `enctype="multipart/form-data"` on its `<form>` element. Without it, the browser sends only the file's name. You don't write the attribute yourself. The `File` element adds it to the form when the form is prepared. So the template calls `prepare()` first, before it opens the form.
 
 Save it as `templates/forms/avatar.phtml` in Mezzio, or `module/Application/view/forms/avatar.phtml` in Laminas MVC.
 

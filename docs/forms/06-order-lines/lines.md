@@ -27,7 +27,7 @@ The `secondary` class lets the stylesheet show the button as less important than
 
 The template shows the button only while there's room for another line.
 
-```php+html title="shared/templates/order.phtml" hl_lines="38-40"
+```php+html title="shared/templates/order.phtml" hl_lines="37-39"
 --8<-- "examples/forms/steps/06-order-lines/shared/order.2.phtml"
 ```
 
@@ -78,7 +78,7 @@ The template shows the remove buttons only when there's more than one line, as a
 
 It also adds a second "Save order" button, at the very start of the form. Pressing Enter in a field sends the form using its first submit button. Without this one, that would be "Remove line 1", so Enter would delete a line. The extra button is hidden from view and from screen readers, and left out of the tab order, so only Enter uses it.
 
-```php+html title="shared/templates/order.phtml" hl_lines="26-27 38-40"
+```php+html title="shared/templates/order.phtml" hl_lines="22-24 36-38"
 --8<-- "examples/forms/steps/06-order-lines/shared/order.3.phtml"
 ```
 
