@@ -29,7 +29,7 @@ Both stop the checks when they fail too.
 
 Now that the form checks these rules, the field can describe them:
 
-- **The hint** appears under the label. Your `prepareFormPresentation()` helper ties it to the field with `aria-describedby`, so a screen reader reads it along with the label.
+- **The hint** appears under the label. The field partial ties it to the field with `aria-describedby`, so a screen reader reads it along with the label.
 - **`accept`** narrows what the file chooser offers, though people can usually still choose another file. It doesn't replace the validators.
 
 ```php title="shared/src/Avatar/AvatarForm.php" hl_lines="12-13 24 36 65-88 102-107"

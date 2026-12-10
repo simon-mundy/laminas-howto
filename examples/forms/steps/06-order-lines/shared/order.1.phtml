@@ -8,32 +8,32 @@ declare(strict_types=1);
  * @var string|null $status
  */
 
-$this->prepareFormPresentation($form);
+$form->prepare();
 $this->headTitle($form->getMessages() === [] ? 'Edit order' : 'Error: Edit order', 'SET');
 $lines = $form->lines();
+
+echo $this->partial('forms::error-summary', ['form' => $form]);
 ?>
-<?= $this->partial('forms::error-summary', ['form' => $form]) ?>
-
 <h1>Edit order</h1>
-
 <?php if ($status !== null): ?>
-    <p role="status" tabindex="-1" autofocus><?= $this->escapeHtml($status) ?></p>
+<p role="status" tabindex="-1" autofocus><?= $this->escapeHtml($status) ?></p>
 <?php endif; ?>
-
 <p>All fields are required.</p>
-
-<?= $this->form()->openTag($form) ?>
-    <?= $this->formElement($form->get('csrf')) ?>
-    <?= $this->partial('forms::field', ['element' => $form->get('reference')]) ?>
-
-    <?php foreach ($lines as $line): ?>
-        <fieldset class="line">
-            <legend><?= $this->escapeHtml($line->getLabel()) ?></legend>
-            <?= $this->partial('forms::field', ['element' => $line->get('description')]) ?>
-            <?= $this->partial('forms::field', ['element' => $line->get('quantity')]) ?>
-            <?= $this->partial('forms::field', ['element' => $line->get('price')]) ?>
-        </fieldset>
-    <?php endforeach; ?>
-
-    <?= $this->formElement($form->get('save')) ?>
-<?= $this->form()->closeTag() ?>
+<?php
+echo $this->form()->openTag($form);
+echo $this->formElement($form->get('csrf'));
+echo $this->formRow($form->get('reference'), partial: 'forms::field');
+?>
+<?php foreach ($lines as $line): ?>
+<fieldset class="line">
+<legend><?= $this->escapeHtml($line->getLabel()) ?></legend>
+<?php
+    echo $this->formRow($line->get('description'), partial: 'forms::field');
+    echo $this->formRow($line->get('quantity'), partial: 'forms::field');
+    echo $this->formRow($line->get('price'), partial: 'forms::field');
+?>
+</fieldset>
+<?php endforeach; ?>
+<?php
+echo $this->formElement($form->get('save'));
+echo $this->form()->closeTag();

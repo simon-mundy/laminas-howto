@@ -100,7 +100,7 @@ The files use `@use` rather than `@import`, which Sass has deprecated.
 | `.hint` | The element's `hint` option, printed by the field partial |
 | `.error` | `formElementErrors()`, given this class by the field, checkbox and group partials |
 | `.checkbox` | Added to `.field` by the checkbox partial, from your component setup |
-| `[aria-invalid="true"]` | Set on invalid elements by `prepareFormPresentation()` |
+| `[aria-invalid="true"]` | Set on invalid elements by the field, checkbox and group partials |
 | `.radios` | The radio group partial, from [step 9](04-profile/fields.md#step-9-offer-a-choice-of-contact) of the profile tutorial |
 | `.checkboxes` | The checkbox group partial, from [step 7](08-search/filters.md#step-7-show-them) of the search tutorial |
 | `.line` | Each line's fieldset, from [step 4](06-order-lines/build.md#step-4-write-the-template) of the order lines tutorial |

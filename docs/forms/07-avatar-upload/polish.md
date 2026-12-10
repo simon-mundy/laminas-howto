@@ -44,7 +44,7 @@ Your form works, but you'll probably want it to look at home on your site. [Styl
 
 If something isn't behaving, it's worth checking for these:
 
-- **"Choose an image to upload" even though a file was chosen:** the form isn't `multipart/form-data`, so the browser sent only the file's name. Call `prepareFormPresentation()` before opening the form, as in [step 2](build.md#step-2-write-a-template).
+- **"Choose an image to upload" even though a file was chosen:** the form isn't `multipart/form-data`, so the browser sent only the file's name. Call `prepare()` before opening the form, as in [step 2](build.md#step-2-write-a-template).
 - **"The uploaded file exceeds the upload_max_filesize directive in php.ini":** `UploadFile` isn't the first validator, so `FileInput` added its own. List it first, as in [step 5](receive.md#step-5-take-the-file-from-the-uploads).
 - **An SVG file is accepted:** the form uses `IsImage`. Use `MimeType` with the types you accept, as in [step 6](receive.md#step-6-limit-the-size-and-type).
 - **A file within your `Size` limit is turned away as too large:** `upload_max_filesize` is lower. Raise it, and keep `post_max_size` above it.

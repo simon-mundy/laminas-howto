@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types=1);
+
+use Laminas\Form\FieldsetInterface;
+
+/**
+ * List items for one level of a form's messages, which are nested the way its fields are
+ *
+ * It calls itself for each fieldset. A hidden field has no link, as there is nothing to jump to.
+ *
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var FieldsetInterface $fieldset
+ * @var array<array-key, mixed> $messages
+ * @var string $context Where these fields are, such as "Line 1: "
+ */
+
+foreach ($messages as $name => $found):
+    $field = $fieldset->get((string) $name);
+
+    if ($field instanceof FieldsetInterface):
+        $label = (string) $field->getLabel();
+        echo $this->partial('forms::error-list', [
+            'fieldset' => $field,
+            'messages' => $found,
+            'context' => $label === '' ? $context : "{$context}{$label}: ",
+        ]);
+        continue;
+    endif;
+
+    foreach ($found as $message):
+        $text = $this->escapeHtml($context . $message);
+
+        if ($field->getAttribute('type') !== 'hidden'):
+            $text = '<a href="#' . $this->escapeHtmlAttr($field->getAttribute('id')) . "\">{$text}</a>";
+        endif;
+?>
+<li><?= $text ?></li>
+<?php
+    endforeach;
+endforeach;

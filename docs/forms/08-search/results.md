@@ -44,7 +44,7 @@ The template sums up the search in a sentence, such as "2 products found for “
 
 Each product shows its name, category, price and stock. `CATEGORIES` turns the category's key into its label. The term came from the address, so it's escaped along with everything else. `headTitle()` escapes the title itself.
 
-```php+html title="shared/templates/search.phtml" hl_lines="5 9-11 15-31 50-67"
+```php+html title="shared/templates/search.phtml" hl_lines="5 9-11 15-31 49-65"
 --8<-- "examples/forms/steps/08-search/shared/search.3.phtml"
 ```
 

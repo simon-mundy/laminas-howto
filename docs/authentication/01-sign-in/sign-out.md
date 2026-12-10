@@ -12,7 +12,7 @@ Signing out changes something, so it shouldn't happen just because a page was op
 --8<-- "examples/authentication/shared/src/SignOutForm.php"
 ```
 
-The home page shows the button to signed-in visitors. The template now checks for the form rather than the identity, because the handler or controller creates the form only when someone is signed in. The form has no labelled fields or error messages, so the template calls `prepare()` itself rather than `prepareFormPresentation()`, and prints the hidden token and the button with `formElement()`.
+The home page shows the button to signed-in visitors. The template now checks for the form rather than the identity, because the handler or controller creates the form only when someone is signed in. The form has no labelled fields or error messages, so the template calls `prepare()`, and prints the hidden token and the button with `formElement()`.
 
 ```php+html title="shared/templates/home.phtml" hl_lines="8 20 24 26-29"
 --8<-- "examples/authentication/steps/01-sign-in/shared/home.2.phtml"

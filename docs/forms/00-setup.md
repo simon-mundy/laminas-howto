@@ -61,9 +61,8 @@ Copy these from its `examples/forms/` folder into your application.
     | Copy | Flat layout | Modular layout |
     |---|---|---|
     | `shared/src/Csrf/` | `src/App/Forms/Csrf/` | `src/App/src/Forms/Csrf/` |
-    | `shared/src/View/` | `src/App/Forms/View/` | `src/App/src/Forms/View/` |
     | `mezzio/src/App/Csrf/MezzioCsrfGuard.php` | `src/App/Csrf/` | `src/App/src/Csrf/` |
-    | `field.phtml`, `error-summary.phtml` and `checkbox.phtml` from `shared/templates/` | `templates/forms/` | `templates/forms/` |
+    | `field.phtml`, `error-summary.phtml`, `error-list.phtml` and `checkbox.phtml` from `shared/templates/` | `templates/forms/` | `templates/forms/` |
 
     Composer already looks for `App` classes in these folders, so there's nothing more to configure.
 
@@ -72,9 +71,8 @@ Copy these from its `examples/forms/` folder into your application.
     | Copy | To |
     |---|---|
     | `shared/src/Csrf/` | `src/Forms/Csrf/` |
-    | `shared/src/View/` | `src/Forms/View/` |
     | `mvc/module/Application/src/Csrf/` | `module/Application/src/Csrf/` |
-    | `field.phtml`, `error-summary.phtml` and `checkbox.phtml` from `shared/templates/` | `module/Application/view/forms/` |
+    | `field.phtml`, `error-summary.phtml`, `error-list.phtml` and `checkbox.phtml` from `shared/templates/` | `module/Application/view/forms/` |
 
     Composer doesn't yet know where to find classes in the `App\Forms` namespace. Add the second line below to the `autoload` section of your `composer.json`, keeping your existing entries:
 
@@ -118,12 +116,11 @@ Your application now has the code, but needs to be told about it. These are the 
     Next, add the highlighted lines to your `App\ConfigProvider`. Add them to what's there rather than replacing the file. If yours builds `templates` in a separate method, such as `getTemplates()`, add the `forms` path there. A second `templates` entry would silently replace the first.
 
     - `doctype` tells the view helpers to write HTML5. Without it they write older markup, including an empty `action` on forms, which HTML5 doesn't allow. The `<!DOCTYPE html>` in your layout isn't enough
-    - `view_helpers` registers `prepareFormPresentation()`, a view helper of our own that the [templates](#accessible-field-and-error-templates) rely on. Add its two `use` lines too
     - `cookie_httponly` stops scripts reading the session cookie, and `cookie_samesite` stops the browser sending it with forms posted from other sites. On a site served over HTTPS, also set `cookie_secure` to `true`
     - The `forms` path says where your copied templates are: `__DIR__ . '/../../templates/forms'` in the flat layout, or `__DIR__ . '/../../../templates/forms'` in the modular one
     - Leave out the `demo` path, which prints the note on our running examples, and keep your own `error` and `layout` paths
 
-    ```php title="mezzio/src/App/ConfigProvider.php" hl_lines="7-8 19-27 33"
+    ```php title="mezzio/src/App/ConfigProvider.php" hl_lines="16-20 26"
     --8<-- "examples/forms/mezzio/src/App/ConfigProvider.php"
     ```
 
@@ -144,11 +141,10 @@ Your application now has the code, but needs to be told about it. These are the 
     Next, add the settings below to your `module/Application/config/module.config.php`, with the `use` lines at the top. The file also needs `namespace Application;`, so that the class names resolve. Add them to what's there rather than replacing the file.
 
     - `service_manager` says how to build the CSRF guard, using a [factory][factory]
-    - `view_helpers` registers `prepareFormPresentation()`, a view helper of our own that the [templates](#accessible-field-and-error-templates) rely on
     - `cookie_httponly` stops scripts reading the session cookie, and `cookie_samesite` stops the browser sending it with forms posted from other sites. On a site served over HTTPS, also set `cookie_secure` to `true`
     - `session_storage` keeps session data in PHP's usual `$_SESSION`
     - `doctype` tells the view helpers to write HTML5. Without it they write older markup, including an empty `action` on forms, which HTML5 doesn't allow
-    - The three `forms::` entries say where your copied templates are, such as `__DIR__ . '/../view/forms/field.phtml'`
+    - The four `forms::` entries say where your copied templates are, such as `__DIR__ . '/../view/forms/field.phtml'`
     - Leave out `demo::intro`, which prints the note on our running examples, and keep your own layout and error entries
 
     ```php title="mvc/module/Application/config/module.config.php"
@@ -234,15 +230,12 @@ You copied these with the other files. Between them, they show each field so tha
 
 - **Field:** one field's label, hint, error message and control, connected for people using a screen reader
 - **Error summary:** a list of every problem at the top of the form, with a link to each field
+- **Error list:** the summary's items, including those for fields inside fieldsets
 - **Checkbox:** places the box before its label. You'll first need it in the [sign-in form](02-login/index.md)
 
 Keep the template names, such as `forms::field` and `forms::error-summary`, because the other templates use them.
 
-Before any of them are used, a form's template calls `prepareFormPresentation()`, our own view helper, in place of the form's `prepare()` method. It prepares the form, then goes through every field, including those inside fieldsets. A field with a problem is marked with `aria-invalid`, and `aria-describedby` connects each field to its hint and error message. That leaves the templates to deal only with layout.
-
-```php title="shared/src/View/PrepareFormPresentation.php"
---8<-- "examples/forms/shared/src/View/PrepareFormPresentation.php"
-```
+A form's template calls `prepare()`, then gives each field to one of these with `formRow()`. `formRow()` adds no accessibility wiring itself. Our templates mark a field that has a problem with `aria-invalid`, and use `aria-describedby` to connect it to its error message and any hint.
 
 === "Field"
 
@@ -254,6 +247,12 @@ Before any of them are used, a form's template calls `prepareFormPresentation()`
 
     ```php+html title="shared/templates/error-summary.phtml"
     --8<-- "examples/forms/shared/templates/error-summary.phtml"
+    ```
+
+=== "Error list"
+
+    ```php+html title="shared/templates/error-list.phtml"
+    --8<-- "examples/forms/shared/templates/error-list.phtml"
     ```
 
 === "Checkbox"

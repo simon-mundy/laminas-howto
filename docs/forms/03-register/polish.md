@@ -16,7 +16,7 @@ The `required` attribute lets the browser point out an unticked box before anyth
 
 The box goes before its label, using the checkbox partial from your [component setup](../00-setup.md), as in the sign-in form.
 
-```php+html title="shared/templates/register.phtml" hl_lines="30"
+```php+html title="shared/templates/register.phtml" hl_lines="28"
 --8<-- "examples/forms/steps/03-register/shared/register.3.phtml"
 ```
 

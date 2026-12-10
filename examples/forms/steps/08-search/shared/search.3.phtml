@@ -11,7 +11,7 @@ use App\Forms\Search\ProductSearchForm;
  * @var string $term The term that was searched for
  */
 
-$this->prepareFormPresentation($form);
+$form->prepare();
 $summary = 'Search products';
 
 if ($products !== null) {
@@ -29,39 +29,37 @@ if ($products !== null) {
 
 // The title is the first thing read after a search, so it carries the result
 $this->headTitle($products === null ? 'Error: Search products' : $summary . ' - Search products', 'SET');
+
+echo $this->partial('forms::error-summary', ['form' => $form]);
 ?>
-<?= $this->partial('forms::error-summary', ['form' => $form]) ?>
-
 <h1>Search products</h1>
-
 <search>
-    <?= $this->form()->openTag($form) ?>
-        <?= $this->partial('forms::field', ['element' => $form->get('q')]) ?>
-        <?= $this->partial('forms::checkboxes', ['element' => $form->get('categories')]) ?>
-        <?= $this->partial('forms::checkbox', ['element' => $form->get('in_stock')]) ?>
-        <?= $this->partial('forms::field', ['element' => $form->get('sort')]) ?>
-        <?php // A named button would add itself to the address ?>
-        <input type="submit" value="Search">
-    <?= $this->form()->closeTag() ?>
+<?php
+echo $this->form()->openTag($form);
+echo $this->formRow($form->get('q'), partial: 'forms::field');
+echo $this->formRow($form->get('categories'), partial: 'forms::checkboxes');
+echo $this->formRow($form->get('in_stock'), partial: 'forms::checkbox');
+echo $this->formRow($form->get('sort'), partial: 'forms::field');
+// A named button would add itself to the address
+?>
+<input type="submit" value="Search">
+<?= $this->form()->closeTag() ?>
 </search>
-
 <p><a href="/search">Clear the search</a></p>
-
 <?php if ($products !== null): ?>
-    <h2><?= $this->escapeHtml($summary) ?></h2>
-
-    <?php if ($products === []): ?>
-        <p>Try a shorter name, or remove some filters.</p>
-    <?php else: ?>
-        <ul class="results">
-            <?php foreach ($products as $product): ?>
-                <li>
-                    <?= $this->escapeHtml($product->name) ?>,
-                    <?= $this->escapeHtml(ProductSearchForm::CATEGORIES[$product->category] ?? $product->category) ?>,
-                    <?= $this->escapeHtml($product->price()) ?>,
-                    <?= $product->inStock ? 'in stock' : 'out of stock' ?>
-                </li>
-            <?php endforeach; ?>
-        </ul>
-    <?php endif; ?>
+<h2><?= $this->escapeHtml($summary) ?></h2>
+<?php if ($products === []): ?>
+<p>Try a shorter name, or remove some filters.</p>
+<?php else: ?>
+<ul class="results">
+<?php foreach ($products as $product): ?>
+<li>
+<?= $this->escapeHtml($product->name) ?>,
+<?= $this->escapeHtml(ProductSearchForm::CATEGORIES[$product->category] ?? $product->category) ?>,
+<?= $this->escapeHtml($product->price()) ?>,
+<?= $product->inStock ? 'in stock' : 'out of stock' ?>
+</li>
+<?php endforeach; ?>
+</ul>
+<?php endif; ?>
 <?php endif; ?>

@@ -8,42 +8,40 @@ declare(strict_types=1);
  * @var string|null $status
  */
 
-$this->prepareFormPresentation($form);
+$form->prepare();
 $this->headTitle($form->getMessages() === [] ? 'Edit order' : 'Error: Edit order', 'SET');
 $lines = $form->lines();
+
+echo $this->partial('forms::error-summary', ['form' => $form]);
 ?>
-<?= $this->partial('forms::error-summary', ['form' => $form]) ?>
-
 <h1>Edit order</h1>
-
 <?php if ($status !== null): ?>
-    <p role="status" tabindex="-1" autofocus><?= $this->escapeHtml($status) ?></p>
+<p role="status" tabindex="-1" autofocus><?= $this->escapeHtml($status) ?></p>
 <?php endif; ?>
-
 <p>All fields are required.</p>
-
 <?= $this->form()->openTag($form) ?>
-    <?php /* Pressing Enter uses the first button in a form, which must not be one that removes a line */ ?>
-    <input type="submit" name="save" value="Save order" class="visually-hidden" tabindex="-1" aria-hidden="true">
-
-    <?= $this->formElement($form->get('csrf')) ?>
-    <?= $this->partial('forms::field', ['element' => $form->get('reference')]) ?>
-
-    <?php foreach ($lines as $line): ?>
-        <fieldset class="line">
-            <legend><?= $this->escapeHtml($line->getLabel()) ?></legend>
-            <?= $this->partial('forms::field', ['element' => $line->get('description')]) ?>
-            <?= $this->partial('forms::field', ['element' => $line->get('quantity')]) ?>
-            <?= $this->partial('forms::field', ['element' => $line->get('price')]) ?>
-            <?php if (count($lines) > 1): ?>
-                <?= $this->formElement($line->get('remove')) ?>
-            <?php endif; ?>
-        </fieldset>
-    <?php endforeach; ?>
-
-    <?php if (count($lines) < $form::MAX_LINES): ?>
-        <p><?= $this->formElement($form->get('add_line')) ?></p>
-    <?php endif; ?>
-
-    <?= $this->formElement($form->get('save')) ?>
-<?= $this->form()->closeTag() ?>
+<?php /* Pressing Enter uses the first button in a form, which must not be one that removes a line */ ?>
+<input type="submit" name="save" value="Save order" class="visually-hidden" tabindex="-1" aria-hidden="true">
+<?php
+echo $this->formElement($form->get('csrf'));
+echo $this->formRow($form->get('reference'), partial: 'forms::field');
+?>
+<?php foreach ($lines as $line): ?>
+<fieldset class="line">
+<legend><?= $this->escapeHtml($line->getLabel()) ?></legend>
+<?php
+    echo $this->formRow($line->get('description'), partial: 'forms::field');
+    echo $this->formRow($line->get('quantity'), partial: 'forms::field');
+    echo $this->formRow($line->get('price'), partial: 'forms::field');
+    if (count($lines) > 1):
+        echo $this->formElement($line->get('remove'));
+    endif;
+?>
+</fieldset>
+<?php endforeach; ?>
+<?php if (count($lines) < $form::MAX_LINES): ?>
+<p><?= $this->formElement($form->get('add_line')) ?></p>
+<?php endif; ?>
+<?php
+echo $this->formElement($form->get('save'));
+echo $this->form()->closeTag();

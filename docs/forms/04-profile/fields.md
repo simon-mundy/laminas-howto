@@ -16,7 +16,7 @@ The `Select` element brings its own check that the value sent is one of the list
 
 Add the field to your template. The field partial works for a list too.
 
-```php+html title="shared/templates/profile.phtml" hl_lines="28"
+```php+html title="shared/templates/profile.phtml" hl_lines="26"
 --8<-- "examples/forms/steps/04-profile/shared/profile.2.phtml"
 ```
 
@@ -38,7 +38,7 @@ The description is a `Textarea`, limited to 500 characters, enough for a short p
 --8<-- "examples/forms/steps/04-profile/shared/ProfileForm.3.php"
 ```
 
-```php+html title="shared/templates/profile.phtml" hl_lines="22 29-30"
+```php+html title="shared/templates/profile.phtml" hl_lines="20 27-28"
 --8<-- "examples/forms/steps/04-profile/shared/profile.3.phtml"
 ```
 
@@ -60,7 +60,7 @@ Save it as `templates/forms/radios.phtml` in Mezzio, or `module/Application/view
 --8<-- "examples/forms/steps/04-profile/shared/ProfileForm.4.php"
 ```
 
-```php+html title="shared/templates/profile.phtml" hl_lines="31"
+```php+html title="shared/templates/profile.phtml" hl_lines="29"
 --8<-- "examples/forms/steps/04-profile/shared/profile.4.phtml"
 ```
 

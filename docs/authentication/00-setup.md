@@ -73,7 +73,7 @@ As in Laminas Form, each listing is titled with its path in the repository. Read
 
     Then add the highlighted `auth` template path to your `App\ConfigProvider`, beside the `forms` path from your component setup. Use `__DIR__ . '/../../templates/auth'` in the flat layout, or `__DIR__ . '/../../../templates/auth'` in the modular one. As before, leave out the `demo` path.
 
-    ```php title="mezzio/src/App/ConfigProvider.php" hl_lines="31"
+    ```php title="mezzio/src/App/ConfigProvider.php" hl_lines="24"
     --8<-- "examples/authentication/mezzio/src/App/ConfigProvider.php"
     ```
 

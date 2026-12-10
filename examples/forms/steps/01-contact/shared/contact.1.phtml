@@ -11,11 +11,11 @@ $form->prepare();
 $this->headTitle('Contact us', 'SET');
 ?>
 <h1>Contact us</h1>
-
-<?= $this->form()->openTag($form) ?>
-    <?= $this->formElement($form->get('csrf')) ?>
-    <?= $this->formRow($form->get('name')) ?>
-    <?= $this->formRow($form->get('email')) ?>
-    <?= $this->formRow($form->get('message')) ?>
-    <?= $this->formElement($form->get('send')) ?>
-<?= $this->form()->closeTag() ?>
+<?php
+echo $this->form()->openTag($form);
+echo $this->formElement($form->get('csrf'));
+echo $this->formRow($form->get('name'));
+echo $this->formRow($form->get('email'));
+echo $this->formRow($form->get('message'));
+echo $this->formElement($form->get('send'));
+echo $this->form()->closeTag();
